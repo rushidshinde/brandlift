@@ -1,9 +1,8 @@
 import type { GlobalConfig } from 'payload'
-
 import { link } from '@/fields/link'
 import { anyone } from '@/access/anyone'
-import { authenticated } from '@/access/authenticated'
-import { revalidateHeader } from './hooks/revalidateHeader'
+import { isEditorOrAbove } from '@/access/isEditorOrAbove'
+import { revalidateHeader } from '@/navigation/header/hooks/revalidateHeader'
 
 export const Header: GlobalConfig = {
   slug: 'header',
@@ -15,7 +14,7 @@ export const Header: GlobalConfig = {
   },
   access: {
     read: anyone,
-    update: authenticated,
+    update: isEditorOrAbove,
   },
   hooks: {
     afterChange: [revalidateHeader],

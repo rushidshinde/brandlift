@@ -92,10 +92,12 @@ export interface Config {
   globals: {
     'global-settings': GlobalSetting;
     header: Header;
+    footer: Footer;
   };
   globalsSelect: {
     'global-settings': GlobalSettingsSelect<false> | GlobalSettingsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
   };
   locale: null;
   widgets: {
@@ -986,6 +988,115 @@ export interface Header {
   createdAt?: string | null;
 }
 /**
+ * Configure the site footer: brand info, navigation columns, and bottom bar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  /**
+   * Choose whether to use an uploaded image or raw SVG code for the brand logo.
+   */
+  logoType?: ('image' | 'svg') | null;
+  /**
+   * The brand logo displayed in the footer.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Paste your raw SVG code here. Make sure it contains valid SVG markup.
+   */
+  logoSvgCode?: string | null;
+  description: string;
+  poweredByLabel?: string | null;
+  poweredByUrl?: string | null;
+  columns?:
+    | {
+        heading: string;
+        links?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?: {
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null;
+                url?: string | null;
+                label: string;
+                /**
+                 * Choose the size of the link button.
+                 */
+                size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+                /**
+                 * Optionally attach an icon to this link.
+                 */
+                iconType?: ('none' | 'lucide' | 'media') | null;
+                /**
+                 * Select a built-in icon to display.
+                 */
+                iconName?:
+                  | (
+                      | 'ArrowRight'
+                      | 'ArrowLeft'
+                      | 'ArrowUp'
+                      | 'ArrowDown'
+                      | 'ExternalLink'
+                      | 'Download'
+                      | 'Upload'
+                      | 'Plus'
+                      | 'Minus'
+                      | 'Check'
+                      | 'X'
+                      | 'Mail'
+                      | 'Phone'
+                      | 'Search'
+                      | 'Settings'
+                      | 'Star'
+                      | 'Heart'
+                      | 'Share'
+                      | 'Trash'
+                      | 'Edit'
+                      | 'Eye'
+                      | 'Link'
+                      | 'Globe'
+                      | 'User'
+                      | 'Users'
+                      | 'Calendar'
+                      | 'Clock'
+                      | 'MapPin'
+                      | 'Info'
+                      | 'AlertCircle'
+                      | 'ChevronRight'
+                      | 'ChevronLeft'
+                      | 'ChevronRightCircle'
+                      | 'ChevronLeftCircle'
+                      | 'Play'
+                    )
+                  | null;
+                /**
+                 * Upload an SVG or image to use as the icon.
+                 */
+                iconUpload?: (number | null) | Media;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * If enabled, global default social links are hidden so you can manually create a custom Link Column for them instead.
+   */
+  showCustomSocialLinks?: boolean | null;
+  copyrightStart?: string | null;
+  bottomPoweredByLabel?: string | null;
+  bottomPoweredByUrl?: string | null;
+  tagline?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "global-settings_select".
  */
@@ -1205,6 +1316,50 @@ export interface HeaderSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  logoType?: T;
+  logo?: T;
+  logoSvgCode?: T;
+  description?: T;
+  poweredByLabel?: T;
+  poweredByUrl?: T;
+  columns?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    size?: T;
+                    iconType?: T;
+                    iconName?: T;
+                    iconUpload?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  showCustomSocialLinks?: T;
+  copyrightStart?: T;
+  bottomPoweredByLabel?: T;
+  bottomPoweredByUrl?: T;
+  tagline?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,9 +1,9 @@
 import type { GlobalConfig } from 'payload'
 
-import { linkField } from '@/fields/link'
+import { link } from '@/fields/link'
 import { anyone } from '@/access/anyone'
-import { authenticated } from '@/access/authenticated'
-import { revalidateFooter } from './hooks/revalidateFooter'
+import { isEditorOrAbove } from '@/access/isEditorOrAbove'
+import { revalidateFooter } from '@/navigation/footer/hooks/revalidateFooter'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
@@ -15,7 +15,7 @@ export const Footer: GlobalConfig = {
   },
   access: {
     read: anyone,
-    update: authenticated,
+    update: isEditorOrAbove,
   },
   hooks: {
     afterChange: [revalidateFooter],
@@ -76,13 +76,13 @@ export const Footer: GlobalConfig = {
               name: 'poweredByLabel',
               type: 'text',
               label: 'Powered By Label',
-              defaultValue: 'Powered by Nukleus Coworking & Managed Offices',
+              defaultValue: 'Powered by Rushikesh Shinde',
             },
             {
               name: 'poweredByUrl',
               type: 'text',
               label: 'Powered By URL',
-              defaultValue: 'https://www.nukleus.work/',
+              defaultValue: 'https://rushideshinde.webflow.io',
             },
           ],
         },
@@ -124,7 +124,7 @@ export const Footer: GlobalConfig = {
                     initCollapsed: true,
                   },
                   fields: [
-                    linkField({ appearances: false, dbName: 'ftr_col_lnk' }),
+                    link({ appearances: false, dbName: 'ftr_col_lnk' }),
                   ],
                 },
               ],
@@ -150,19 +150,19 @@ export const Footer: GlobalConfig = {
               name: 'copyrightStart',
               type: 'text',
               label: 'Copyright Prefix',
-              defaultValue: '© 2026 GCC Insights · All rights reserved · Powered by ',
+              defaultValue: '© 2026 BrandLift · All rights reserved · Powered by ',
             },
             {
               name: 'bottomPoweredByLabel',
               type: 'text',
               label: 'Powered By Label',
-              defaultValue: 'Nukleus Coworking & Managed Offices',
+              defaultValue: 'Rushikesh Shinde',
             },
             {
               name: 'bottomPoweredByUrl',
               type: 'text',
               label: 'Powered By URL',
-              defaultValue: 'https://www.nukleus.work/',
+              defaultValue: 'https://rushideshinde.webflow.io/',
             },
             {
               name: 'tagline',

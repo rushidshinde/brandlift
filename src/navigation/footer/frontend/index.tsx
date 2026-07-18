@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Footer, GlobalSetting } from '@/payload-types'
-import { ImageMedia } from '@/components/media/imageMedia'
+import { ImageMedia } from '@/components/Media/ImageMedia'
 import { CMSLink } from '@/components/Link'
 
 type FooterProps = {
@@ -26,7 +26,7 @@ function FooterLinkColumn({
         {links?.map((linkItem, idx) => (
           <li key={idx}>
              <CMSLink 
-               link={linkItem.link} 
+               {...linkItem} 
                className="text-sm text-slate-400 hover:text-primary transition-colors" 
              />
           </li>
@@ -70,7 +70,7 @@ export function FooterNav({ footerData, siteSetting }: FooterProps) {
             <Link href="/" className="inline-block">
               {logoType === 'svg' && logoSvgCode ? (
                 <div
-                  className="h-10 w-auto object-contain [&>svg]:h-full [&>svg]:w-auto"
+                  className="h-10 object-contain [&>svg]:w-auto"
                   dangerouslySetInnerHTML={{ __html: logoSvgCode }}
                 />
               ) : logo && typeof logo === 'object' ? (
@@ -78,8 +78,6 @@ export function FooterNav({ footerData, siteSetting }: FooterProps) {
                   resource={logo}
                   alt="GCC Insights"
                   imgClassName="h-10 w-auto object-contain"
-                  width={120}
-                  height={40}
                   priority
                 />
               ) : (
