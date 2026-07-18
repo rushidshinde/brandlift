@@ -1,5 +1,6 @@
 import { anyone } from '@/access/anyone';
-import { authenticated } from '@/access/authenticated';
+import { isAdminOrAbove } from '@/access/isAdminOrAbove';
+import { isEditorOrAbove } from '@/access/isEditorOrAbove';
 import { CollectionConfig, slugField } from 'payload';
 
 export const Pages: CollectionConfig = {
@@ -19,10 +20,10 @@ export const Pages: CollectionConfig = {
     maxPerDoc: 10,
   },
   access: {
-    create: authenticated,
-    delete: authenticated,
+    create: isEditorOrAbove,
+    delete: isAdminOrAbove,
     read: anyone,
-    update: authenticated,
+    update: isEditorOrAbove,
   },
   fields: [
     {
