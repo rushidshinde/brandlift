@@ -1,9 +1,9 @@
-import { ImageMedia } from '@/components/media/imageMedia'
+import { ImageMedia } from '@/components/Media/ImageMedia'
 import { Header as HeaderType } from '@/payload-types'
 import Link from 'next/link'
 import { CMSLink } from '@/components/Link'
-import { DesktopNav } from './DesktopNav'
-import { MobileNav } from './MobileNav'
+import { DesktopNav } from '@/navigation/header/frontend/DesktopNav'
+import { MobileNav } from '@/navigation/header/frontend/MobileNav'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
 

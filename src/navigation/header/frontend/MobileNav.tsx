@@ -12,7 +12,7 @@ import {
   SheetDescription,
 } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
-import { ImageMedia } from '@/components/media/imageMedia'
+import { ImageMedia } from '@/components/Media/ImageMedia'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import '@/app/(frontend)/globals.css'
 import {Playfair_Display, Montserrat, Roboto_Slab } from 'next/font/google'
+import { HeaderNav } from '@/navigation/header/frontend'
 
 const fontheading = Playfair_Display({
   weight: ['400', '500', '600', '700', '800', '900'],

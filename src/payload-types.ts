@@ -602,6 +602,8 @@ export interface Header {
                 | 'AlertCircle'
                 | 'ChevronRight'
                 | 'ChevronLeft'
+                | 'ChevronRightCircle'
+                | 'ChevronLeftCircle'
                 | 'Play'
               )
             | null;
@@ -674,6 +676,8 @@ export interface Header {
                       | 'AlertCircle'
                       | 'ChevronRight'
                       | 'ChevronLeft'
+                      | 'ChevronRightCircle'
+                      | 'ChevronLeftCircle'
                       | 'Play'
                     )
                   | null;
@@ -740,6 +744,8 @@ export interface Header {
                             | 'AlertCircle'
                             | 'ChevronRight'
                             | 'ChevronLeft'
+                            | 'ChevronRightCircle'
+                            | 'ChevronLeftCircle'
                             | 'Play'
                           )
                         | null;
@@ -805,6 +811,8 @@ export interface Header {
                                   | 'AlertCircle'
                                   | 'ChevronRight'
                                   | 'ChevronLeft'
+                                  | 'ChevronRightCircle'
+                                  | 'ChevronLeftCircle'
                                   | 'Play'
                                 )
                               | null;
@@ -872,6 +880,8 @@ export interface Header {
                                         | 'AlertCircle'
                                         | 'ChevronRight'
                                         | 'ChevronLeft'
+                                        | 'ChevronRightCircle'
+                                        | 'ChevronLeftCircle'
                                         | 'Play'
                                       )
                                     | null;
@@ -959,6 +969,8 @@ export interface Header {
                 | 'AlertCircle'
                 | 'ChevronRight'
                 | 'ChevronLeft'
+                | 'ChevronRightCircle'
+                | 'ChevronLeftCircle'
                 | 'Play'
               )
             | null;
