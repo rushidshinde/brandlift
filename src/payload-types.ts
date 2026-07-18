@@ -91,9 +91,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'global-settings': GlobalSetting;
+    header: Header;
   };
   globalsSelect: {
     'global-settings': GlobalSettingsSelect<false> | GlobalSettingsSelect<true>;
+    header: HeaderSelect<false> | HeaderSelect<true>;
   };
   locale: null;
   widgets: {
@@ -518,6 +520,460 @@ export interface GlobalSetting {
   createdAt?: string | null;
 }
 /**
+ * Configure the site header: brand logo, navigation links, CTA buttons, and search bar visibility.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  /**
+   * Choose whether to use an uploaded image or raw SVG code for the brand logo.
+   */
+  logoType?: ('image' | 'svg') | null;
+  /**
+   * The brand logo displayed in the header.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Paste your raw SVG code here. Make sure it contains valid SVG markup.
+   */
+  logoSvgCode?: string | null;
+  /**
+   * Toggle the visibility of the search bar in the top menu.
+   */
+  showSearchBar?: boolean | null;
+  /**
+   * Top-level navigation items visible in the header bar.
+   */
+  navLinks?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose the size of the link button.
+           */
+          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          /**
+           * Optionally attach an icon to this link.
+           */
+          iconType?: ('none' | 'lucide' | 'media') | null;
+          /**
+           * Select a built-in icon to display.
+           */
+          iconName?:
+            | (
+                | 'ArrowRight'
+                | 'ArrowLeft'
+                | 'ArrowUp'
+                | 'ArrowDown'
+                | 'ExternalLink'
+                | 'Download'
+                | 'Upload'
+                | 'Plus'
+                | 'Minus'
+                | 'Check'
+                | 'X'
+                | 'Mail'
+                | 'Phone'
+                | 'Search'
+                | 'Settings'
+                | 'Star'
+                | 'Heart'
+                | 'Share'
+                | 'Trash'
+                | 'Edit'
+                | 'Eye'
+                | 'Link'
+                | 'Globe'
+                | 'User'
+                | 'Users'
+                | 'Calendar'
+                | 'Clock'
+                | 'MapPin'
+                | 'Info'
+                | 'AlertCircle'
+                | 'ChevronRight'
+                | 'ChevronLeft'
+                | 'Play'
+              )
+            | null;
+          /**
+           * Upload an SVG or image to use as the icon.
+           */
+          iconUpload?: (number | null) | Media;
+        };
+        /**
+         * Optional description shown on hover or in mega-menus.
+         */
+        description?: string | null;
+        /**
+         * Optional icon for the nav item.
+         */
+        icon?: (number | null) | Media;
+        l1Items?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?: {
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null;
+                url?: string | null;
+                label: string;
+                /**
+                 * Choose the size of the link button.
+                 */
+                size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+                /**
+                 * Optionally attach an icon to this link.
+                 */
+                iconType?: ('none' | 'lucide' | 'media') | null;
+                /**
+                 * Select a built-in icon to display.
+                 */
+                iconName?:
+                  | (
+                      | 'ArrowRight'
+                      | 'ArrowLeft'
+                      | 'ArrowUp'
+                      | 'ArrowDown'
+                      | 'ExternalLink'
+                      | 'Download'
+                      | 'Upload'
+                      | 'Plus'
+                      | 'Minus'
+                      | 'Check'
+                      | 'X'
+                      | 'Mail'
+                      | 'Phone'
+                      | 'Search'
+                      | 'Settings'
+                      | 'Star'
+                      | 'Heart'
+                      | 'Share'
+                      | 'Trash'
+                      | 'Edit'
+                      | 'Eye'
+                      | 'Link'
+                      | 'Globe'
+                      | 'User'
+                      | 'Users'
+                      | 'Calendar'
+                      | 'Clock'
+                      | 'MapPin'
+                      | 'Info'
+                      | 'AlertCircle'
+                      | 'ChevronRight'
+                      | 'ChevronLeft'
+                      | 'Play'
+                    )
+                  | null;
+                /**
+                 * Upload an SVG or image to use as the icon.
+                 */
+                iconUpload?: (number | null) | Media;
+              };
+              description?: string | null;
+              icon?: (number | null) | Media;
+              l2Items?:
+                | {
+                    link: {
+                      type?: ('reference' | 'custom') | null;
+                      newTab?: boolean | null;
+                      reference?: {
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null;
+                      url?: string | null;
+                      label: string;
+                      /**
+                       * Choose the size of the link button.
+                       */
+                      size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+                      /**
+                       * Optionally attach an icon to this link.
+                       */
+                      iconType?: ('none' | 'lucide' | 'media') | null;
+                      /**
+                       * Select a built-in icon to display.
+                       */
+                      iconName?:
+                        | (
+                            | 'ArrowRight'
+                            | 'ArrowLeft'
+                            | 'ArrowUp'
+                            | 'ArrowDown'
+                            | 'ExternalLink'
+                            | 'Download'
+                            | 'Upload'
+                            | 'Plus'
+                            | 'Minus'
+                            | 'Check'
+                            | 'X'
+                            | 'Mail'
+                            | 'Phone'
+                            | 'Search'
+                            | 'Settings'
+                            | 'Star'
+                            | 'Heart'
+                            | 'Share'
+                            | 'Trash'
+                            | 'Edit'
+                            | 'Eye'
+                            | 'Link'
+                            | 'Globe'
+                            | 'User'
+                            | 'Users'
+                            | 'Calendar'
+                            | 'Clock'
+                            | 'MapPin'
+                            | 'Info'
+                            | 'AlertCircle'
+                            | 'ChevronRight'
+                            | 'ChevronLeft'
+                            | 'Play'
+                          )
+                        | null;
+                      /**
+                       * Upload an SVG or image to use as the icon.
+                       */
+                      iconUpload?: (number | null) | Media;
+                    };
+                    description?: string | null;
+                    l3Items?:
+                      | {
+                          link: {
+                            type?: ('reference' | 'custom') | null;
+                            newTab?: boolean | null;
+                            reference?: {
+                              relationTo: 'pages';
+                              value: number | Page;
+                            } | null;
+                            url?: string | null;
+                            label: string;
+                            /**
+                             * Choose the size of the link button.
+                             */
+                            size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+                            /**
+                             * Optionally attach an icon to this link.
+                             */
+                            iconType?: ('none' | 'lucide' | 'media') | null;
+                            /**
+                             * Select a built-in icon to display.
+                             */
+                            iconName?:
+                              | (
+                                  | 'ArrowRight'
+                                  | 'ArrowLeft'
+                                  | 'ArrowUp'
+                                  | 'ArrowDown'
+                                  | 'ExternalLink'
+                                  | 'Download'
+                                  | 'Upload'
+                                  | 'Plus'
+                                  | 'Minus'
+                                  | 'Check'
+                                  | 'X'
+                                  | 'Mail'
+                                  | 'Phone'
+                                  | 'Search'
+                                  | 'Settings'
+                                  | 'Star'
+                                  | 'Heart'
+                                  | 'Share'
+                                  | 'Trash'
+                                  | 'Edit'
+                                  | 'Eye'
+                                  | 'Link'
+                                  | 'Globe'
+                                  | 'User'
+                                  | 'Users'
+                                  | 'Calendar'
+                                  | 'Clock'
+                                  | 'MapPin'
+                                  | 'Info'
+                                  | 'AlertCircle'
+                                  | 'ChevronRight'
+                                  | 'ChevronLeft'
+                                  | 'Play'
+                                )
+                              | null;
+                            /**
+                             * Upload an SVG or image to use as the icon.
+                             */
+                            iconUpload?: (number | null) | Media;
+                          };
+                          description?: string | null;
+                          l4Items?:
+                            | {
+                                link: {
+                                  type?: ('reference' | 'custom') | null;
+                                  newTab?: boolean | null;
+                                  reference?: {
+                                    relationTo: 'pages';
+                                    value: number | Page;
+                                  } | null;
+                                  url?: string | null;
+                                  label: string;
+                                  /**
+                                   * Choose the size of the link button.
+                                   */
+                                  size?:
+                                    | ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg')
+                                    | null;
+                                  /**
+                                   * Optionally attach an icon to this link.
+                                   */
+                                  iconType?: ('none' | 'lucide' | 'media') | null;
+                                  /**
+                                   * Select a built-in icon to display.
+                                   */
+                                  iconName?:
+                                    | (
+                                        | 'ArrowRight'
+                                        | 'ArrowLeft'
+                                        | 'ArrowUp'
+                                        | 'ArrowDown'
+                                        | 'ExternalLink'
+                                        | 'Download'
+                                        | 'Upload'
+                                        | 'Plus'
+                                        | 'Minus'
+                                        | 'Check'
+                                        | 'X'
+                                        | 'Mail'
+                                        | 'Phone'
+                                        | 'Search'
+                                        | 'Settings'
+                                        | 'Star'
+                                        | 'Heart'
+                                        | 'Share'
+                                        | 'Trash'
+                                        | 'Edit'
+                                        | 'Eye'
+                                        | 'Link'
+                                        | 'Globe'
+                                        | 'User'
+                                        | 'Users'
+                                        | 'Calendar'
+                                        | 'Clock'
+                                        | 'MapPin'
+                                        | 'Info'
+                                        | 'AlertCircle'
+                                        | 'ChevronRight'
+                                        | 'ChevronLeft'
+                                        | 'Play'
+                                      )
+                                    | null;
+                                  /**
+                                   * Upload an SVG or image to use as the icon.
+                                   */
+                                  iconUpload?: (number | null) | Media;
+                                };
+                                description?: string | null;
+                                id?: string | null;
+                              }[]
+                            | null;
+                          id?: string | null;
+                        }[]
+                      | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Call-to-action buttons displayed on the right side of the header.
+   */
+  buttons?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline' | 'ghost') | null;
+          /**
+           * Choose the size of the link button.
+           */
+          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          /**
+           * Optionally attach an icon to this link.
+           */
+          iconType?: ('none' | 'lucide' | 'media') | null;
+          /**
+           * Select a built-in icon to display.
+           */
+          iconName?:
+            | (
+                | 'ArrowRight'
+                | 'ArrowLeft'
+                | 'ArrowUp'
+                | 'ArrowDown'
+                | 'ExternalLink'
+                | 'Download'
+                | 'Upload'
+                | 'Plus'
+                | 'Minus'
+                | 'Check'
+                | 'X'
+                | 'Mail'
+                | 'Phone'
+                | 'Search'
+                | 'Settings'
+                | 'Star'
+                | 'Heart'
+                | 'Share'
+                | 'Trash'
+                | 'Edit'
+                | 'Eye'
+                | 'Link'
+                | 'Globe'
+                | 'User'
+                | 'Users'
+                | 'Calendar'
+                | 'Clock'
+                | 'MapPin'
+                | 'Info'
+                | 'AlertCircle'
+                | 'ChevronRight'
+                | 'ChevronLeft'
+                | 'Play'
+              )
+            | null;
+          /**
+           * Upload an SVG or image to use as the icon.
+           */
+          iconUpload?: (number | null) | Media;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "global-settings_select".
  */
@@ -608,6 +1064,135 @@ export interface GlobalSettingsSelect<T extends boolean = true> {
         youtube?: T;
       };
   canonical?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  logoType?: T;
+  logo?: T;
+  logoSvgCode?: T;
+  showSearchBar?: T;
+  navLinks?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              size?: T;
+              iconType?: T;
+              iconName?: T;
+              iconUpload?: T;
+            };
+        description?: T;
+        icon?: T;
+        l1Items?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    size?: T;
+                    iconType?: T;
+                    iconName?: T;
+                    iconUpload?: T;
+                  };
+              description?: T;
+              icon?: T;
+              l2Items?:
+                | T
+                | {
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          label?: T;
+                          size?: T;
+                          iconType?: T;
+                          iconName?: T;
+                          iconUpload?: T;
+                        };
+                    description?: T;
+                    l3Items?:
+                      | T
+                      | {
+                          link?:
+                            | T
+                            | {
+                                type?: T;
+                                newTab?: T;
+                                reference?: T;
+                                url?: T;
+                                label?: T;
+                                size?: T;
+                                iconType?: T;
+                                iconName?: T;
+                                iconUpload?: T;
+                              };
+                          description?: T;
+                          l4Items?:
+                            | T
+                            | {
+                                link?:
+                                  | T
+                                  | {
+                                      type?: T;
+                                      newTab?: T;
+                                      reference?: T;
+                                      url?: T;
+                                      label?: T;
+                                      size?: T;
+                                      iconType?: T;
+                                      iconName?: T;
+                                      iconUpload?: T;
+                                    };
+                                description?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  buttons?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+              size?: T;
+              iconType?: T;
+              iconName?: T;
+              iconUpload?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

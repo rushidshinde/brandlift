@@ -10,6 +10,7 @@ import { Media } from '@/collections/Media'
 import { Pages } from '@/collections/Pages'
 import { plugins } from '@/Plugins'
 import { GlobalSettings } from '@/globalSettings/config'
+import { Header } from '@/navigation/header/config'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -22,7 +23,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Pages],
-  globals: [GlobalSettings],
+  globals: [GlobalSettings, Header],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -1,0 +1,90 @@
+import { ImageMedia } from '@/components/media/imageMedia'
+import { Header as HeaderType } from '@/payload-types'
+import Link from 'next/link'
+import { CMSLink } from '@/components/Link'
+import { DesktopNav } from './DesktopNav'
+import { MobileNav } from './MobileNav'
+import { Input } from '@/components/ui/input'
+import { Search } from 'lucide-react'
+
+type HeaderProps = {
+  headerData: HeaderType
+}
+
+export async function HeaderNav({ headerData }: HeaderProps) {
+  if (!headerData) return null
+
+  const { logo, navLinks, buttons, showSearchBar, logoType, logoSvgCode } = headerData
+
+  return (
+    <header className="bg-[#0D1B2A] text-[#94a3b8] sticky top-0 left-0 right-0 z-50 w-full border-b border-slate-800">
+      {/* Main nav bar */}
+      <div className="container">
+        <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-start gap-10">
+            {/* Logo */}
+            <div className="shrink-0 flex items-center">
+              <Link href="/" className="flex items-center">
+                {logoType === 'svg' && logoSvgCode ? (
+                  <div
+                    className="max-w-24 object-contain [&>svg]:w-full [&>svg]:h-full"
+                    dangerouslySetInnerHTML={{ __html: logoSvgCode }}
+                  />
+                ) : logo && typeof logo === 'object' ? (
+                  <ImageMedia
+                    resource={logo}
+                    alt="GCC Insights"
+                    imgClassName="w-auto h-auto max-w-24 object-contain"
+                    priority
+                  />
+                ) : (
+                  <img
+                    src="/gcc_insights_logo.svg"
+                    alt="GCC Insights"
+                    width={96}
+                    height={54}
+                    className="w-auto h-auto max-w-24 object-contain"
+                  />
+                )}
+              </Link>
+            </div>
+
+            {/* Center: Desktop Navigation */}
+            <div className="flex-1 flex justify-center">
+              <DesktopNav navLinks={navLinks} />
+            </div>
+          </div>
+
+          {/* Right side: Search, CTA Buttons, Mobile Menu */}
+          <div className="flex items-center gap-4">
+            {/* Search Bar */}
+            {showSearchBar && (
+              <form action="/search" method="GET" className="hidden xl:flex items-center relative group">
+                <Search className="absolute left-3 h-4 w-4 text-slate-400 pointer-events-none z-10" />
+                <Input
+                  type="search"
+                  name="q"
+                  placeholder="Search..."
+                  className="bg-slate-800 text-white pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 transition-all duration-300 w-48"
+                  aria-label="Search"
+                />
+              </form>
+            )}
+
+            {/* Desktop CTA Buttons */}
+            {buttons && buttons.length > 0 && (
+              <div className="hidden xl:flex items-center gap-3">
+                {buttons.map((btn, idx) => (
+                  <CMSLink key={idx} {...btn.link} />
+                ))}
+              </div>
+            )}
+
+            {/* Mobile Navigation Trigger */}
+            <MobileNav navLinks={navLinks} buttons={buttons} logo={logo} logoType={logoType} logoSvgCode={logoSvgCode} />
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}

@@ -1,0 +1,258 @@
+'use client'
+
+import React from 'react'
+import { Header } from '@/payload-types'
+import { CMSLink } from '@/components/Link'
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from '@/components/ui/sheet'
+import { Button } from '@/components/ui/button'
+import { ImageMedia } from '@/components/media/imageMedia'
+import { Input } from '@/components/ui/input'
+import { Search } from 'lucide-react'
+
+export function MobileNav({ navLinks, buttons, logo, logoType, logoSvgCode }: { navLinks: Header['navLinks'], buttons: Header['buttons'], logo: Header['logo'], logoType?: Header['logoType'], logoSvgCode?: Header['logoSvgCode'] }) {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <div className="xl:hidden">
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-slate-300 hover:text-white hover:bg-slate-800"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <span className="sr-only">Toggle navigation menu</span>
+          </Button>
+        </SheetTrigger>
+        <SheetContent
+          side="right"
+          className="bg-[#0D1B2A] border-slate-800 text-slate-300 overflow-y-auto w-full! max-w-[320px] sm:max-w-[400px] px-4"
+        >
+          <SheetHeader>
+            <SheetTitle className="text-left text-white mb-4">
+              <span className="sr-only">GCC Insights</span>
+              {logoType === 'svg' && logoSvgCode ? (
+                <div
+                  className="max-w-24 object-contain [&>svg]:w-full [&>svg]:h-full"
+                  dangerouslySetInnerHTML={{ __html: logoSvgCode }}
+                />
+              ) : logo && typeof logo === 'object' ? (
+                <ImageMedia
+                  resource={logo}
+                  alt="GCC Insights"
+                  imgClassName="w-auto h-auto max-w-24 object-contain"
+                  priority
+                />
+              ) : (
+                <img
+                  src="/gcc_insights_logo.svg"
+                  alt="GCC Insights"
+                  width={96}
+                  height={54}
+                  className="w-auto h-auto max-w-24 object-contain"
+                />
+              )}
+            </SheetTitle>
+            <SheetDescription className="sr-only">Mobile navigation menu</SheetDescription>
+          </SheetHeader>
+          <div className="flex flex-col justify-between grow gap-6 my-4 pb-5">
+            <div className='flex flex-col gap-6'>
+              {/* Mobile Search Bar */}
+              <form action="/search" method="GET" className="relative px-4">
+                <Search className="absolute left-7 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
+                <Input
+                  type="search"
+                  name="q"
+                  placeholder="Search..."
+                  className="bg-slate-800 text-white rounded-md pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 w-full h-10"
+                  aria-label="Search"
+                />
+              </form>
+
+              {/* Nav Links */}
+              <nav className="flex flex-col space-y-2 px-4">
+                {navLinks?.map((l0, idx) => (
+                  <div key={idx} className="border-b border-slate-800 pb-2">
+                    {l0.l1Items && l0.l1Items.length > 0 ? (
+                      <details className="group">
+                        <summary className="flex items-center justify-between py-2 text-base font-medium text-white cursor-pointer list-none">
+                          <CMSLink {...l0.link} className="pointer-events-none" />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="transition-transform group-open:rotate-180"
+                          >
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                        </summary>
+                        <div className="pl-4 pb-2 flex flex-col space-y-2 mt-2">
+                          {l0.l1Items.map((l1, idx1) => (
+                            <div key={idx1}>
+                              {l1.l2Items && l1.l2Items.length > 0 ? (
+                                <details className="group/l1">
+                                  <summary className="flex items-center justify-between py-2 text-sm text-slate-300 cursor-pointer list-none">
+                                    <CMSLink {...l1.link} className="pointer-events-none" />
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="14"
+                                      height="14"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      className="transition-transform group-open/l1:rotate-180"
+                                    >
+                                      <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                  </summary>
+                                  <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-slate-800">
+                                    {l1.l2Items.map((l2, idx2) => (
+                                      <div key={idx2}>
+                                        {l2.l3Items && l2.l3Items.length > 0 ? (
+                                          <details className="group/l2">
+                                            <summary className="flex items-center justify-between py-1 text-sm text-slate-400 cursor-pointer list-none">
+                                              <CMSLink
+                                                {...l2.link}
+                                                className="pointer-events-none"
+                                              />
+                                              <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="14"
+                                                height="14"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="2"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                className="transition-transform group-open/l2:rotate-180"
+                                              >
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                              </svg>
+                                            </summary>
+                                            <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-slate-800">
+                                              {l2.l3Items.map((l3, idx3) => (
+                                                <div key={idx3}>
+                                                  {l3.l4Items && l3.l4Items.length > 0 ? (
+                                                    <details className="group/l3">
+                                                      <summary className="flex items-center justify-between py-1 text-sm text-slate-500 cursor-pointer list-none">
+                                                        <CMSLink
+                                                          {...l3.link}
+                                                          className="pointer-events-none"
+                                                        />
+                                                        <svg
+                                                          xmlns="http://www.w3.org/2000/svg"
+                                                          width="14"
+                                                          height="14"
+                                                          viewBox="0 0 24 24"
+                                                          fill="none"
+                                                          stroke="currentColor"
+                                                          strokeWidth="2"
+                                                          strokeLinecap="round"
+                                                          strokeLinejoin="round"
+                                                          className="transition-transform group-open/l3:rotate-180"
+                                                        >
+                                                          <polyline points="6 9 12 15 18 9"></polyline>
+                                                        </svg>
+                                                      </summary>
+                                                      <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-slate-800">
+                                                        {l3.l4Items.map((l4, idx4) => (
+                                                          <div key={idx4} className="py-1">
+                                                            <CMSLink
+                                                              {...l4.link}
+                                                              className="text-sm text-slate-500"
+                                                            />
+                                                          </div>
+                                                        ))}
+                                                      </div>
+                                                    </details>
+                                                  ) : (
+                                                    <div className="py-1">
+                                                      <CMSLink
+                                                        {...l3.link}
+                                                        className="text-sm text-slate-500"
+                                                      />
+                                                    </div>
+                                                  )}
+                                                </div>
+                                              ))}
+                                            </div>
+                                          </details>
+                                        ) : (
+                                          <div className="py-1">
+                                            <CMSLink
+                                              {...l2.link}
+                                              className="text-sm text-slate-400"
+                                            />
+                                          </div>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </details>
+                              ) : (
+                                <div className="py-2">
+                                  <CMSLink {...l1.link} className="text-sm text-slate-300" />
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    ) : (
+                      <div className="py-2">
+                        <CMSLink {...l0.link} className="text-base font-medium text-white" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </nav>
+            </div>
+
+            {/* CTA Buttons */}
+            {buttons && buttons.length > 0 && (
+              <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-slate-800">
+                {buttons.map((btn, idx) => (
+                  <div key={idx} onClick={() => setOpen(false)}>
+                    <CMSLink {...btn.link} className="w-full justify-center" />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  )
+}
