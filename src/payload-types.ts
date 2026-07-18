@@ -89,8 +89,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'global-settings': GlobalSetting;
+  };
+  globalsSelect: {
+    'global-settings': GlobalSettingsSelect<false> | GlobalSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -355,6 +359,258 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "global-settings".
+ */
+export interface GlobalSetting {
+  id: number;
+  general?: {
+    name?: string | null;
+    description?: string | null;
+    /**
+     * Select a 48 x 48 pixel ICO to display in browser tabs.
+     */
+    favicon?: (number | null) | Media;
+    /**
+     * Select a 16 x 16 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG
+     */
+    icon16?: (number | null) | Media;
+    /**
+     * Select a 32 x 32 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG
+     */
+    icon32?: (number | null) | Media;
+    /**
+     * Select a 96 x 96 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG
+     */
+    icon96?: (number | null) | Media;
+    /**
+     * Select a 180 x 180 pixel WEBP, AVIF, PNG, JPG or JPEG
+     */
+    appleTouchIcon180?: (number | null) | Media;
+  };
+  seo: {
+    /**
+     * Controls how search engines crawl and index this site.
+     */
+    robots: {
+      index: boolean;
+      follow: boolean;
+      nocache: boolean;
+    };
+    /**
+     * Controls how Google's search crawler (Googlebot) crawl and index this site.
+     */
+    googleBot: {
+      index: boolean;
+      follow: boolean;
+      noImageIndex: boolean;
+    };
+    /**
+     * Add structured data markup for search engines. Each schema should be valid JSON-LD. These schemas will be added on entire site
+     */
+    schemas?:
+      | {
+          /**
+           * Descriptive name for this schema (e.g., 'Organization', 'Article', 'Product')
+           */
+          name: string;
+          /**
+           * Valid JSON-LD structured data markup
+           */
+          schema: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Verify your site with Google to get access to your site’s Google search data, and submit your sitemap for indexing.
+     */
+    googleSiteVerification?: string | null;
+    /**
+     * Enter Facebook verification code to validate ownership of your domain for Meta services.
+     */
+    facebookSiteVerification?: string | null;
+  };
+  integrations?: {
+    /**
+     * Enter your Google Analytics Measurement ID to enable website traffic tracking via Google Analytics.
+     */
+    googleAnalyticsId?: string | null;
+    /**
+     * Enter your Google Tag Manager (GTM) container ID.
+     */
+    googleTagManagerId?: string | null;
+  };
+  robotsFile?: {
+    rules?:
+      | {
+          /**
+           * Select a bot
+           */
+          userAgent:
+            | '*'
+            | 'Googlebot'
+            | 'Googlebot-Image'
+            | 'Googlebot-News'
+            | 'Googlebot-Video'
+            | 'AdsBot-Google'
+            | 'Mediapartners-Google'
+            | 'Storebot-Google'
+            | 'Google-Extended'
+            | 'bingbot'
+            | 'msnbot'
+            | 'Slurp'
+            | 'Yandex'
+            | 'Baiduspider'
+            | 'Baiduspider-Image'
+            | 'DuckDuckBot'
+            | 'facebookexternalhit'
+            | 'Twitterbot'
+            | 'ClaudeBot'
+            | 'GPTBot'
+            | 'SemrushBot'
+            | 'AhrefsBot'
+            | 'MJ12bot';
+          allow?:
+            | {
+                /**
+                 * Add paths eg. '/', '/seo/'
+                 */
+                value: string;
+                id?: string | null;
+              }[]
+            | null;
+          disallow?:
+            | {
+                /**
+                 * Add paths eg. '/admin/', '/private/'
+                 */
+                value: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  sitemap: {
+    /**
+     * We automatically generate a sitemap for you
+     */
+    autoGenerateSitemap: boolean;
+    customSitemap?: {
+      /**
+       * Add valid xml data to generate Sitemap.xml file
+       */
+      xmlData: string;
+    };
+  };
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    x?: string | null;
+    linkedin?: string | null;
+    youtube?: string | null;
+  };
+  canonical?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "global-settings_select".
+ */
+export interface GlobalSettingsSelect<T extends boolean = true> {
+  general?:
+    | T
+    | {
+        name?: T;
+        description?: T;
+        favicon?: T;
+        icon16?: T;
+        icon32?: T;
+        icon96?: T;
+        appleTouchIcon180?: T;
+      };
+  seo?:
+    | T
+    | {
+        robots?:
+          | T
+          | {
+              index?: T;
+              follow?: T;
+              nocache?: T;
+            };
+        googleBot?:
+          | T
+          | {
+              index?: T;
+              follow?: T;
+              noImageIndex?: T;
+            };
+        schemas?:
+          | T
+          | {
+              name?: T;
+              schema?: T;
+              id?: T;
+            };
+        googleSiteVerification?: T;
+        facebookSiteVerification?: T;
+      };
+  integrations?:
+    | T
+    | {
+        googleAnalyticsId?: T;
+        googleTagManagerId?: T;
+      };
+  robotsFile?:
+    | T
+    | {
+        rules?:
+          | T
+          | {
+              userAgent?: T;
+              allow?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              disallow?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+      };
+  sitemap?:
+    | T
+    | {
+        autoGenerateSitemap?: T;
+        customSitemap?:
+          | T
+          | {
+              xmlData?: T;
+            };
+      };
+  social?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+        x?: T;
+        linkedin?: T;
+        youtube?: T;
+      };
+  canonical?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
