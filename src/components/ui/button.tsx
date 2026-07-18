@@ -53,4 +53,7 @@ function Button({
   )
 }
 
+type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>
+
 export { Button, buttonVariants }
+export type { ButtonProps }
