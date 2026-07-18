@@ -82,6 +82,8 @@ export const lucideIconOptions: { label: string; value: string }[] = [
   { label: 'Alert Circle', value: 'AlertCircle' },
   { label: 'Chevron Right', value: 'ChevronRight' },
   { label: 'Chevron Left', value: 'ChevronLeft' },
+  { label: 'Chevron Right Circle', value: 'ChevronRightCircle' },
+  { label: 'Chevron Left Circle', value: 'ChevronLeftCircle' },
   { label: 'Play', value: 'Play' },
 ]
 
