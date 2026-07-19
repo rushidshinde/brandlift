@@ -27,7 +27,7 @@ function FooterLinkColumn({
         {links?.map((linkItem, idx) => (
           <li key={idx}>
              <CMSLink 
-               {...linkItem} 
+               {...linkItem.link} 
                className="text-sm text-slate-400 hover:text-primary transition-colors" 
              />
           </li>

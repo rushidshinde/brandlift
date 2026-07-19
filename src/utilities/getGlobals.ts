@@ -4,9 +4,8 @@ import { cacheTag } from 'next/cache'
 
 // --- Global 1: global-settings ---
 const GLOBAL_SETTINGS_SLUG = 'global-settings' as const
-const GLOBAL_SETTINGS_DEPTH = 1
 
-export async function getCachedGlobalSettings() {
+export async function getCachedGlobalSettings(GLOBAL_SETTINGS_DEPTH: number = 1) {
   'use cache'
   cacheTag(`global_${GLOBAL_SETTINGS_SLUG}`)
  
@@ -20,9 +19,8 @@ export async function getCachedGlobalSettings() {
 
 // --- Global 2: header-nav ---
 const HEADER_NAV_SLUG = 'header' as const
-const HEADER_NAV_DEPTH = 1
 
-export async function getCachedHeaderNav() {
+export async function getCachedHeaderNav(HEADER_NAV_DEPTH: number = 1) {
   'use cache'
   cacheTag(`global_${HEADER_NAV_SLUG}`)
  
@@ -36,9 +34,8 @@ export async function getCachedHeaderNav() {
 
 // --- Global 3: footer-nav ---
 const FOOTER_NAV_SLUG = 'footer' as const
-const FOOTER_NAV_DEPTH = 1
 
-export async function getCachedFooterNav() {
+export async function getCachedFooterNav(FOOTER_NAV_DEPTH: number = 1) {
   'use cache'
   cacheTag(`global_${FOOTER_NAV_SLUG}`)
  

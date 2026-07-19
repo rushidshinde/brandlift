@@ -753,61 +753,6 @@ export interface Footer {
                 } | null;
                 url?: string | null;
                 label: string;
-                /**
-                 * Choose the size of the link button.
-                 */
-                size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
-                /**
-                 * Optionally attach an icon to this link.
-                 */
-                iconType?: ('none' | 'lucide' | 'media') | null;
-                /**
-                 * Select a built-in icon to display.
-                 */
-                iconName?:
-                  | (
-                      | 'ArrowRight'
-                      | 'ArrowLeft'
-                      | 'ArrowUp'
-                      | 'ArrowDown'
-                      | 'ExternalLink'
-                      | 'Download'
-                      | 'Upload'
-                      | 'Plus'
-                      | 'Minus'
-                      | 'Check'
-                      | 'X'
-                      | 'Mail'
-                      | 'Phone'
-                      | 'Search'
-                      | 'Settings'
-                      | 'Star'
-                      | 'Heart'
-                      | 'Share'
-                      | 'Trash'
-                      | 'Edit'
-                      | 'Eye'
-                      | 'Link'
-                      | 'Globe'
-                      | 'User'
-                      | 'Users'
-                      | 'Calendar'
-                      | 'Clock'
-                      | 'MapPin'
-                      | 'Info'
-                      | 'AlertCircle'
-                      | 'ChevronRight'
-                      | 'ChevronLeft'
-                      | 'ChevronRightCircle'
-                      | 'ChevronLeftCircle'
-                      | 'Play'
-                    )
-                  | null;
-                /**
-                 * Upload an SVG or image to use as the icon.
-                 */
-                iconUpload?: (number | null) | Media;
-                iconPosition?: ('before' | 'after') | null;
               };
               id?: string | null;
             }[]
@@ -1057,11 +1002,6 @@ export interface FooterSelect<T extends boolean = true> {
                     reference?: T;
                     url?: T;
                     label?: T;
-                    size?: T;
-                    iconType?: T;
-                    iconName?: T;
-                    iconUpload?: T;
-                    iconPosition?: T;
                   };
               id?: T;
             };
