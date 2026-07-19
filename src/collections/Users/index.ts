@@ -1,6 +1,8 @@
 import type { CollectionConfig } from 'payload'
-import { isSuperAdmin } from '@/access/isSuperAdmin'
 import { setSuperAdminOnFirstUser } from '@/collections/Users/hooks/setSuperAdminOnFirstUser'
+import { authenticated } from '@/access/authenticated'
+import { isSuperAdmin, isSuperAdminFieldLevel } from '@/access/isSuperAdmin'
+import { isSuperAdminOrSelf } from '@/access/isSuperAdminOrSelf'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -11,8 +13,8 @@ export const Users: CollectionConfig = {
   access: {
     create: isSuperAdmin,
     delete: isSuperAdmin,
-    read: isSuperAdmin,
-    update: isSuperAdmin,
+    read: authenticated,
+    update: isSuperAdminOrSelf,
   },
   hooks: {
     beforeChange: [setSuperAdminOnFirstUser],
@@ -33,6 +35,11 @@ export const Users: CollectionConfig = {
       defaultValue: 'viewer',
       required: true,
       saveToJWT: true,
+      access: {
+        // Only a superadmin may change the role value, regardless of
+        // whether the collection-level `update` access allowed the request.
+        update: isSuperAdminFieldLevel,
+      },
       admin: {
         // Hide the role field:
         //   - On the Create First User page (no logged-in user): hook assigns superadmin.
@@ -44,6 +51,9 @@ export const Users: CollectionConfig = {
           if (!user) return false // hide on create-first-user page
           if (siblingData?.role === 'superadmin') return false // hide when editing a superadmin
           return true
+        },
+        components: {
+          Field: '@/collections/Users/components/RoleSelectField#default',
         },
       },
     },
