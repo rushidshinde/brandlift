@@ -146,7 +146,7 @@ export const GlobalSettings: GlobalConfig = {
               relationTo: 'media',
               filterOptions: {
                 mimeType: {
-                  in: ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/avif'],
+                  in: ['image/png'],
                 },
                 width: {
                   in: [180],
@@ -156,7 +156,7 @@ export const GlobalSettings: GlobalConfig = {
                 },
               },
               admin: {
-                description: 'Select a 180 x 180 pixel WEBP, AVIF, PNG, JPG or JPEG',
+                description: 'Select a 180 x 180 pixel PNG',
                 allowCreate: false,
               },
             },

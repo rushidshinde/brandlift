@@ -76,17 +76,17 @@ export function FooterNav({ footerData, siteSetting }: FooterProps) {
               ) : logo && typeof logo === 'object' ? (
                 <ImageMedia
                   resource={logo}
-                  alt="GCC Insights"
+                  alt={siteSetting?.general?.name || 'Brand Logo'}
                   imgClassName="h-10 w-auto object-contain"
                   priority
                 />
               ) : (
                 <Image
-                  src="/gcc-insights-logo.png"
-                  alt="GCC Insights"
-                  width={120}
-                  height={40}
-                  className="h-10 w-auto object-contain"
+                  src="/brand_logo.svg"
+                  alt="Brand Logo"
+                  width={233}
+                  height={56}
+                  className="w-auto h-auto max-w-24 object-contain"
                 />
               )}
             </Link>

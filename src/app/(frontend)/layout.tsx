@@ -2,6 +2,12 @@ import React from 'react'
 import '@/app/(frontend)/globals.css'
 import {Playfair_Display, Montserrat, Roboto_Slab } from 'next/font/google'
 import { HeaderNav } from '@/navigation/header/frontend'
+import { getCachedFooterNav, getCachedGlobalSettings, getCachedHeaderNav } from '@/utilities/getGlobals'
+import { Footer, GlobalSetting, Header } from '@/payload-types'
+import { FooterNav } from '@/navigation/footer/frontend'
+import JsonLd from '@/utilities/jsonLd'
+import { Metadata } from 'next'
+import { getServerSideURL } from '@/utilities/getURL'
 
 const fontheading = Playfair_Display({
   weight: ['400', '500', '600', '700', '800', '900'],
@@ -23,18 +29,135 @@ const fontss = Montserrat({
 })
 
 
-export const metadata = {
-  title: 'Brandlift',
-  description: 'Brandlift Frontend',
+export async function generateMetadata(): Promise<Metadata> {
+  const siteSetting: GlobalSetting = await getCachedGlobalSettings()
+  const serverURL = getServerSideURL()
+  const favicon =
+    typeof siteSetting?.general?.favicon === 'object' && siteSetting?.general?.favicon?.url
+      ? siteSetting?.general?.favicon?.url
+      : '/favicon.ico'
+  const icon16Url =
+    typeof siteSetting?.general?.icon16 === 'object' && siteSetting?.general?.icon16?.url
+      ? siteSetting?.general?.icon16?.url
+      : ''
+  const icon16MimeType =
+    typeof siteSetting?.general?.icon16 === 'object' && siteSetting?.general?.icon16?.mimeType
+      ? siteSetting?.general?.icon16.mimeType
+      : ''
+  const icon32Url =
+    typeof siteSetting?.general?.icon32 === 'object' && siteSetting?.general?.icon32?.url
+      ? siteSetting?.general?.icon32?.url
+      : ''
+  const icon32MimeType =
+    typeof siteSetting?.general?.icon32 === 'object' && siteSetting?.general?.icon32?.mimeType
+      ? siteSetting?.general?.icon32?.mimeType
+      : ''
+  const icon96Url =
+    typeof siteSetting?.general?.icon96 === 'object' && siteSetting?.general?.icon96?.url
+      ? siteSetting?.general?.icon96?.url
+      : ''
+  const icon96MimeType =
+    typeof siteSetting?.general?.icon96 === 'object' && siteSetting?.general?.icon96?.mimeType
+      ? siteSetting?.general?.icon96?.mimeType
+      : ''
+  const appleTouchIconUrl =
+    typeof siteSetting?.general?.appleTouchIcon180 === 'object' &&
+    siteSetting?.general?.appleTouchIcon180?.url
+      ? siteSetting?.general?.appleTouchIcon180?.url
+      : ''
+  const appleTouchIconMimeType =
+    typeof siteSetting?.general?.appleTouchIcon180 === 'object' &&
+    siteSetting?.general?.appleTouchIcon180?.mimeType
+      ? siteSetting?.general?.appleTouchIcon180?.mimeType
+      : ''
+
+  return {
+    title: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
+    description: siteSetting?.general?.description
+      ? siteSetting.general?.description
+      : 'BrandLift',
+    metadataBase: new URL(serverURL),
+    alternates: {
+      canonical: siteSetting?.canonical ? siteSetting?.canonical : serverURL,
+    },
+    verification: {
+      google: siteSetting?.seo?.googleSiteVerification
+        ? siteSetting?.seo?.googleSiteVerification
+        : '',
+      other: {
+        'facebook-domain-verification': siteSetting?.seo?.facebookSiteVerification
+          ? siteSetting?.seo?.facebookSiteVerification
+          : '',
+      },
+    },
+    robots: {
+      index: siteSetting?.seo?.robots?.index ? siteSetting?.seo?.robots?.index : true,
+      follow: siteSetting?.seo?.robots?.follow ? siteSetting?.seo?.robots?.follow : true,
+      nocache: siteSetting?.seo?.robots?.nocache ? siteSetting?.seo?.robots?.nocache : true,
+      googleBot: {
+        index: siteSetting?.seo?.googleBot?.index ? siteSetting?.seo?.googleBot?.index : true,
+        follow: siteSetting?.seo?.googleBot?.follow ? siteSetting?.seo?.googleBot?.follow : true,
+        noimageindex: siteSetting?.seo?.googleBot?.noImageIndex
+          ? siteSetting?.seo?.googleBot?.noImageIndex
+          : true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
+    publisher: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
+    icons: {
+      icon: [
+        {
+          url: favicon,
+          type: 'image/x-icon',
+          sizes: '48x48',
+        },
+        ...(icon16Url ? [{
+          url: icon16Url,
+          type: icon16MimeType,
+          sizes: '16x16',
+        }] : []),
+        ...(icon32Url ? [{
+          url: icon32Url,
+          type: icon32MimeType,
+          sizes: '32x32',
+        }] : []),
+        ...(icon96Url ? [{
+          url: icon96Url,
+          type: icon96MimeType,
+          sizes: '96x96',
+        }] : []),
+      ],
+      ...(appleTouchIconUrl ? {
+        apple: {
+          url: appleTouchIconUrl,
+          type: appleTouchIconMimeType,
+          sizes: '180x180',
+        }
+      } : {}),
+    },
+  }
 }
+
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
+  const headerData: Header = await getCachedHeaderNav()
+  const footerData: Footer = await getCachedFooterNav()
+  const siteSetting: GlobalSetting = await getCachedGlobalSettings()
+  const schemas = siteSetting?.seo?.schemas ?? []
+
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" >
       <body className={`${fontheading.className} ${fontss.className} antialiased`}>
+        {schemas.map((schema, index) => (
+          <JsonLd key={index} schema={schema.schema} name={schema.name} />
+        ))}
+        <HeaderNav headerData={headerData}/>
         <main>{children}</main>
+        <FooterNav footerData={footerData} siteSetting={siteSetting}/>
       </body>
     </html>
   )

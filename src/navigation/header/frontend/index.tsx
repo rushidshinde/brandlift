@@ -1,17 +1,19 @@
 import { ImageMedia } from '@/components/Media/ImageMedia'
-import { Header as HeaderType } from '@/payload-types'
+import { GlobalSetting, Header as HeaderType } from '@/payload-types'
 import Link from 'next/link'
 import { CMSLink } from '@/components/Link'
 import { DesktopNav } from '@/navigation/header/frontend/DesktopNav'
 import { MobileNav } from '@/navigation/header/frontend/MobileNav'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
+import Image from 'next/image'
 
 type HeaderProps = {
   headerData: HeaderType
+  siteSetting?: GlobalSetting 
 }
 
-export async function HeaderNav({ headerData }: HeaderProps) {
+export async function HeaderNav({ headerData, siteSetting }: HeaderProps) {
   if (!headerData) return null
 
   const { logo, navLinks, buttons, showSearchBar, logoType, logoSvgCode } = headerData
@@ -33,16 +35,16 @@ export async function HeaderNav({ headerData }: HeaderProps) {
                 ) : logo && typeof logo === 'object' ? (
                   <ImageMedia
                     resource={logo}
-                    alt="GCC Insights"
+                    alt={siteSetting?.general?.name || 'Brand Logo'}
                     imgClassName="w-auto h-auto max-w-24 object-contain"
                     priority
                   />
                 ) : (
-                  <img
-                    src="/gcc_insights_logo.svg"
-                    alt="GCC Insights"
-                    width={96}
-                    height={54}
+                  <Image
+                    src="/brand_logo.svg"
+                    alt="Brand Logo"
+                    width={233}
+                    height={56}
                     className="w-auto h-auto max-w-24 object-contain"
                   />
                 )}

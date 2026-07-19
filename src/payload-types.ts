@@ -390,7 +390,7 @@ export interface GlobalSetting {
      */
     icon96?: (number | null) | Media;
     /**
-     * Select a 180 x 180 pixel WEBP, AVIF, PNG, JPG or JPEG
+     * Select a 180 x 180 pixel PNG
      */
     appleTouchIcon180?: (number | null) | Media;
   };
