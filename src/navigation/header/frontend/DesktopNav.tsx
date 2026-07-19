@@ -46,7 +46,7 @@ export function DesktopNav({ navLinks }: { navLinks: Header['navLinks'] }) {
                   {l0.l1Items.map((l1, idx1) => (
                     <li key={idx1} className="relative group/l1">
                       <div className="flex items-center justify-between px-4 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer">
-                        <CMSLink link={l1.link} />
+                        <CMSLink {...l1.link} />
                         {l1.l2Items && l1.l2Items.length > 0 && (
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -72,7 +72,7 @@ export function DesktopNav({ navLinks }: { navLinks: Header['navLinks'] }) {
                             {l1.l2Items.map((l2, idx2) => (
                               <li key={idx2} className="relative group/l2">
                                 <div className="flex items-center justify-between px-4 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer">
-                                  <CMSLink link={l2.link} />
+                                  <CMSLink {...l2.link} />
                                   {l2.l3Items && l2.l3Items.length > 0 && (
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
@@ -98,7 +98,7 @@ export function DesktopNav({ navLinks }: { navLinks: Header['navLinks'] }) {
                                       {l2.l3Items.map((l3, idx3) => (
                                         <li key={idx3} className="relative group/l3">
                                           <div className="flex items-center justify-between px-4 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer">
-                                            <CMSLink link={l3.link} />
+                                            <CMSLink {...l3.link} />
                                             {l3.l4Items && l3.l4Items.length > 0 && (
                                               <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -124,7 +124,7 @@ export function DesktopNav({ navLinks }: { navLinks: Header['navLinks'] }) {
                                                 {l3.l4Items.map((l4, idx4) => (
                                                   <li key={idx4}>
                                                     <div className="flex items-center px-4 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer">
-                                                      <CMSLink link={l4.link} />
+                                                      <CMSLink {...l4.link} />
                                                     </div>
                                                   </li>
                                                 ))}
