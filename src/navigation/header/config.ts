@@ -97,7 +97,7 @@ export const Header: GlobalConfig = {
                 description: 'Top-level navigation items visible in the header bar.',
               },
               fields: [
-                link({ appearances: false, dbName: 'hdr_l0_lnk' }),
+                link({ appearances: false, dbName: 'hdr_l0_lnk', sizes: false, icons: false }),
                 {
                   name: 'description',
                   type: 'textarea',
@@ -131,7 +131,7 @@ export const Header: GlobalConfig = {
                     initCollapsed: true,
                   },
                   fields: [
-                    link({ appearances: false, dbName: 'hdr_l1_lnk' }),
+                    link({ appearances: false, dbName: 'hdr_l1_lnk', sizes: false, icons: false }),
                     {
                       name: 'description',
                       type: 'textarea',
@@ -161,7 +161,7 @@ export const Header: GlobalConfig = {
                         initCollapsed: true,
                       },
                       fields: [
-                        link({ appearances: false, dbName: 'hdr_l2_lnk' }),
+                        link({ appearances: false, dbName: 'hdr_l2_lnk', sizes: false, icons: false }),
                         {
                           name: 'description',
                           type: 'textarea',
@@ -182,7 +182,7 @@ export const Header: GlobalConfig = {
                             initCollapsed: true,
                           },
                           fields: [
-                            link({ appearances: false, dbName: 'hdr_l3_lnk' }),
+                            link({ appearances: false, dbName: 'hdr_l3_lnk', sizes: false, icons: false }),
                             {
                               name: 'description',
                               type: 'textarea',
@@ -203,7 +203,7 @@ export const Header: GlobalConfig = {
                                 initCollapsed: true,
                               },
                               fields: [
-                                link({ appearances: false, dbName: 'hdr_l4_lnk' }),
+                                link({ appearances: false, dbName: 'hdr_l4_lnk', sizes: false, icons: false }),
                                 {
                                   name: 'description',
                                   type: 'textarea',
@@ -245,6 +245,7 @@ export const Header: GlobalConfig = {
                 link({
                   appearances: ['default', 'outline', 'ghost'],
                   dbName: 'hdr_btn_lnk',
+                  sizes: ['default', 'sm', 'lg']
                 }),
               ],
             },
