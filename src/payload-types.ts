@@ -613,6 +613,7 @@ export interface Header {
            * Upload an SVG or image to use as the icon.
            */
           iconUpload?: (number | null) | Media;
+          iconPosition?: ('before' | 'after') | null;
         };
         /**
          * Optional description shown on hover or in mega-menus.
@@ -687,6 +688,7 @@ export interface Header {
                  * Upload an SVG or image to use as the icon.
                  */
                 iconUpload?: (number | null) | Media;
+                iconPosition?: ('before' | 'after') | null;
               };
               description?: string | null;
               icon?: (number | null) | Media;
@@ -755,6 +757,7 @@ export interface Header {
                        * Upload an SVG or image to use as the icon.
                        */
                       iconUpload?: (number | null) | Media;
+                      iconPosition?: ('before' | 'after') | null;
                     };
                     description?: string | null;
                     l3Items?:
@@ -822,6 +825,7 @@ export interface Header {
                              * Upload an SVG or image to use as the icon.
                              */
                             iconUpload?: (number | null) | Media;
+                            iconPosition?: ('before' | 'after') | null;
                           };
                           description?: string | null;
                           l4Items?:
@@ -891,6 +895,7 @@ export interface Header {
                                    * Upload an SVG or image to use as the icon.
                                    */
                                   iconUpload?: (number | null) | Media;
+                                  iconPosition?: ('before' | 'after') | null;
                                 };
                                 description?: string | null;
                                 id?: string | null;
@@ -980,6 +985,7 @@ export interface Header {
            * Upload an SVG or image to use as the icon.
            */
           iconUpload?: (number | null) | Media;
+          iconPosition?: ('before' | 'after') | null;
         };
         id?: string | null;
       }[]
@@ -1078,6 +1084,7 @@ export interface Footer {
                  * Upload an SVG or image to use as the icon.
                  */
                 iconUpload?: (number | null) | Media;
+                iconPosition?: ('before' | 'after') | null;
               };
               id?: string | null;
             }[]
@@ -1215,6 +1222,7 @@ export interface HeaderSelect<T extends boolean = true> {
               iconType?: T;
               iconName?: T;
               iconUpload?: T;
+              iconPosition?: T;
             };
         description?: T;
         icon?: T;
@@ -1233,6 +1241,7 @@ export interface HeaderSelect<T extends boolean = true> {
                     iconType?: T;
                     iconName?: T;
                     iconUpload?: T;
+                    iconPosition?: T;
                   };
               description?: T;
               icon?: T;
@@ -1251,6 +1260,7 @@ export interface HeaderSelect<T extends boolean = true> {
                           iconType?: T;
                           iconName?: T;
                           iconUpload?: T;
+                          iconPosition?: T;
                         };
                     description?: T;
                     l3Items?:
@@ -1268,6 +1278,7 @@ export interface HeaderSelect<T extends boolean = true> {
                                 iconType?: T;
                                 iconName?: T;
                                 iconUpload?: T;
+                                iconPosition?: T;
                               };
                           description?: T;
                           l4Items?:
@@ -1285,6 +1296,7 @@ export interface HeaderSelect<T extends boolean = true> {
                                       iconType?: T;
                                       iconName?: T;
                                       iconUpload?: T;
+                                      iconPosition?: T;
                                     };
                                 description?: T;
                                 id?: T;
@@ -1313,6 +1325,7 @@ export interface HeaderSelect<T extends boolean = true> {
               iconType?: T;
               iconName?: T;
               iconUpload?: T;
+              iconPosition?: T;
             };
         id?: T;
       };
@@ -1350,6 +1363,7 @@ export interface FooterSelect<T extends boolean = true> {
                     iconType?: T;
                     iconName?: T;
                     iconUpload?: T;
+                    iconPosition?: T;
                   };
               id?: T;
             };

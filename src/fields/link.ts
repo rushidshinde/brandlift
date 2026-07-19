@@ -90,6 +90,7 @@ export const lucideIconOptions: { label: string; value: string }[] = [
 type LinkType = (options?: {
   appearances?: LinkAppearances[] | false
   sizes?: LinkSizes[] | false
+  icons?: 'lucide' | 'media' | 'both' | false
   disableLabel?: boolean
   dbName?: string
   overrides?: Partial<GroupField>
@@ -98,6 +99,7 @@ type LinkType = (options?: {
 export const link: LinkType = ({
   appearances,
   sizes,
+  icons = 'both',
   disableLabel = false,
   dbName,
   overrides = {},
@@ -239,6 +241,27 @@ export const link: LinkType = ({
       defaultValue: 'default',
       options: sizeOptionsToUse,
     })
+  }
+
+  if (icons !== false) {
+    const iconOptionsToUse: {
+      label: string
+      value: 'none' | 'lucide' | 'media'
+    }[] = [{ label: 'None', value: 'none' }]
+
+    if (icons === 'lucide' || icons === 'both') {
+      iconOptionsToUse.push({
+        label: 'Lucide Icon',
+        value: 'lucide',
+      })
+    }
+
+    if (icons === 'media' || icons === 'both') {
+      iconOptionsToUse.push({
+        label: 'Media Upload',
+        value: 'media',
+      })
+    }
 
     // ── Icon source toggle ──
     linkResult.fields.push({
@@ -246,11 +269,7 @@ export const link: LinkType = ({
       type: 'radio',
       label: 'Icon Source',
       defaultValue: 'none',
-      options: [
-        { label: 'None', value: 'none' },
-        { label: 'Lucide Icon', value: 'lucide' },
-        { label: 'Media Upload', value: 'media' },
-      ],
+      options: iconOptionsToUse,
       admin: {
         layout: 'horizontal',
         description: 'Optionally attach an icon to this link.',
@@ -258,28 +277,63 @@ export const link: LinkType = ({
       },
     })
 
-    // ── Lucide icon name select ──
-    linkResult.fields.push({
-      name: 'iconName',
-      type: 'select',
-      label: 'Icon',
-      options: lucideIconOptions,
-      admin: {
-        description: 'Select a built-in icon to display.',
-        condition: (_, siblingData) => siblingData?.iconType === 'lucide',
-      },
-    })
+    // Lucide icon
+    if (icons === 'lucide' || icons === 'both') {
+      linkResult.fields.push({
+        name: 'iconName',
+        type: 'select',
+        label: 'Icon',
+        options: lucideIconOptions,
+        admin: {
+          description: 'Select a built-in icon to display.',
+          condition:
+            icons === 'both'
+              ? (_, siblingData) => siblingData?.iconType === 'lucide'
+              : (_, siblingData) =>
+                  siblingData?.appearance !== 'inline' &&
+                  siblingData?.iconType !== 'none',
+        },
+      })
+    }
 
-    // ── Media upload ──
+    // Media upload
+    if (icons === 'media' || icons === 'both') {
+      linkResult.fields.push({
+        name: 'iconUpload',
+        type: 'upload',
+        relationTo: 'media',
+        label: 'Icon Image',
+        admin: {
+          allowCreate: false,
+          description: 'Upload an SVG or image to use as the icon.',
+          condition:
+            icons === 'both'
+              ? (_, siblingData) => siblingData?.iconType === 'media'
+              : (_, siblingData) =>
+                  siblingData?.appearance !== 'inline' &&
+                  siblingData?.iconType !== 'none',
+        },
+      })
+    }
+
     linkResult.fields.push({
-      name: 'iconUpload',
-      type: 'upload',
-      relationTo: 'media',
-      label: 'Icon Image',
+      name: 'iconPosition',
+      type: 'radio',
+      label: 'Icon Position',
+      defaultValue: 'after',
+      options: [
+        {
+          label: 'Before Text',
+          value: 'before',
+        },
+        {
+          label: 'After Text',
+          value: 'after',
+        },
+      ],
       admin: {
-        allowCreate: false,
-        description: 'Upload an SVG or image to use as the icon.',
-        condition: (_, siblingData) => siblingData?.iconType === 'media',
+        layout: 'horizontal',
+        condition: (_, siblingData) => siblingData?.iconType !== 'none',
       },
     })
   }

@@ -97,6 +97,7 @@ type CMSLinkType = {
   iconType?: 'none' | 'lucide' | 'media' | null
   iconName?: string | null
   iconUpload?: Media | number | null
+  iconPosition?: 'before' | 'after' | null
 }
 
 export const CMSLink: React.FC<CMSLinkType> = (props) => {
@@ -113,6 +114,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     iconType,
     iconName,
     iconUpload,
+    iconPosition = 'after',
   } = props
 
   const href =
@@ -159,9 +161,10 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
   return (
     <Button asChild className={className} size={size} variant={appearance}>
       <Link className={cn(className)} href={href || url || ''} {...newTabProps}>
-        {iconNode}
+        {iconPosition === 'before' && iconNode}
         {label && label}
         {children && children}
+        {iconPosition === 'after' && iconNode}
       </Link>
     </Button>
   )
