@@ -124,7 +124,7 @@ export const Footer: GlobalConfig = {
                     initCollapsed: true,
                   },
                   fields: [
-                    link({ appearances: false, dbName: 'ftr_col_lnk' }),
+                    link({ appearances: false, dbName: 'ftr_col_lnk', sizes: false, icons: false }),
                   ],
                 },
               ],
