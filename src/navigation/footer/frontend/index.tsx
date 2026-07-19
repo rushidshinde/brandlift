@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Footer, GlobalSetting } from '@/payload-types'
 import { ImageMedia } from '@/components/Media/ImageMedia'
 import { CMSLink } from '@/components/Link'
+import BottomBar from '@/navigation/footer/component/bottomBar'
 
 type FooterProps = {
   footerData: Footer
@@ -153,30 +154,12 @@ export function FooterNav({ footerData, siteSetting }: FooterProps) {
       </div>
 
       {/* Bottom bar */}
-      <div className="w-full">
-        <div className="container">
-          <div className="py-4 flex flex-wrap items-center lg:justify-between justify-center gap-2 border-t border-white/10">
-            <p className="text-xs text-slate-500 text-center sm:text-left">
-              {copyrightStart ? copyrightStart.replace('{year}', year.toString()) : `© ${year} GCC Insights · All rights reserved · Powered by `}
-              {bottomPoweredByLabel && bottomPoweredByUrl && (
-                <Link
-                  href={bottomPoweredByUrl || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-slate-400 transition-colors underline underline-offset-2"
-                >
-                  {bottomPoweredByLabel}
-                </Link>
-              )}
-            </p>
-            {tagline && (
-              <p className="text-xs text-primary/60 italic text-center sm:text-right">
-                {tagline}
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
+      <BottomBar
+        copyrightStart={copyrightStart}
+        bottomPoweredByLabel={bottomPoweredByLabel}
+        bottomPoweredByUrl={bottomPoweredByUrl}
+        tagline={tagline}
+      />
     </footer>
   )
 }
