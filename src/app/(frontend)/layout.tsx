@@ -1,6 +1,6 @@
 import React from 'react'
 import '@/app/(frontend)/globals.css'
-import {Playfair_Display, Montserrat, Roboto_Slab } from 'next/font/google'
+import {Playfair_Display, Montserrat } from 'next/font/google'
 import { HeaderNav } from '@/navigation/header/frontend'
 import { getCachedFooterNav, getCachedGlobalSettings, getCachedHeaderNav } from '@/utilities/getGlobals'
 import { Footer, GlobalSetting, Header } from '@/payload-types'

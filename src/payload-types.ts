@@ -559,61 +559,6 @@ export interface Header {
           } | null;
           url?: string | null;
           label: string;
-          /**
-           * Choose the size of the link button.
-           */
-          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
-          /**
-           * Optionally attach an icon to this link.
-           */
-          iconType?: ('none' | 'lucide' | 'media') | null;
-          /**
-           * Select a built-in icon to display.
-           */
-          iconName?:
-            | (
-                | 'ArrowRight'
-                | 'ArrowLeft'
-                | 'ArrowUp'
-                | 'ArrowDown'
-                | 'ExternalLink'
-                | 'Download'
-                | 'Upload'
-                | 'Plus'
-                | 'Minus'
-                | 'Check'
-                | 'X'
-                | 'Mail'
-                | 'Phone'
-                | 'Search'
-                | 'Settings'
-                | 'Star'
-                | 'Heart'
-                | 'Share'
-                | 'Trash'
-                | 'Edit'
-                | 'Eye'
-                | 'Link'
-                | 'Globe'
-                | 'User'
-                | 'Users'
-                | 'Calendar'
-                | 'Clock'
-                | 'MapPin'
-                | 'Info'
-                | 'AlertCircle'
-                | 'ChevronRight'
-                | 'ChevronLeft'
-                | 'ChevronRightCircle'
-                | 'ChevronLeftCircle'
-                | 'Play'
-              )
-            | null;
-          /**
-           * Upload an SVG or image to use as the icon.
-           */
-          iconUpload?: (number | null) | Media;
-          iconPosition?: ('before' | 'after') | null;
         };
         /**
          * Optional description shown on hover or in mega-menus.
@@ -634,61 +579,6 @@ export interface Header {
                 } | null;
                 url?: string | null;
                 label: string;
-                /**
-                 * Choose the size of the link button.
-                 */
-                size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
-                /**
-                 * Optionally attach an icon to this link.
-                 */
-                iconType?: ('none' | 'lucide' | 'media') | null;
-                /**
-                 * Select a built-in icon to display.
-                 */
-                iconName?:
-                  | (
-                      | 'ArrowRight'
-                      | 'ArrowLeft'
-                      | 'ArrowUp'
-                      | 'ArrowDown'
-                      | 'ExternalLink'
-                      | 'Download'
-                      | 'Upload'
-                      | 'Plus'
-                      | 'Minus'
-                      | 'Check'
-                      | 'X'
-                      | 'Mail'
-                      | 'Phone'
-                      | 'Search'
-                      | 'Settings'
-                      | 'Star'
-                      | 'Heart'
-                      | 'Share'
-                      | 'Trash'
-                      | 'Edit'
-                      | 'Eye'
-                      | 'Link'
-                      | 'Globe'
-                      | 'User'
-                      | 'Users'
-                      | 'Calendar'
-                      | 'Clock'
-                      | 'MapPin'
-                      | 'Info'
-                      | 'AlertCircle'
-                      | 'ChevronRight'
-                      | 'ChevronLeft'
-                      | 'ChevronRightCircle'
-                      | 'ChevronLeftCircle'
-                      | 'Play'
-                    )
-                  | null;
-                /**
-                 * Upload an SVG or image to use as the icon.
-                 */
-                iconUpload?: (number | null) | Media;
-                iconPosition?: ('before' | 'after') | null;
               };
               description?: string | null;
               icon?: (number | null) | Media;
@@ -703,61 +593,6 @@ export interface Header {
                       } | null;
                       url?: string | null;
                       label: string;
-                      /**
-                       * Choose the size of the link button.
-                       */
-                      size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
-                      /**
-                       * Optionally attach an icon to this link.
-                       */
-                      iconType?: ('none' | 'lucide' | 'media') | null;
-                      /**
-                       * Select a built-in icon to display.
-                       */
-                      iconName?:
-                        | (
-                            | 'ArrowRight'
-                            | 'ArrowLeft'
-                            | 'ArrowUp'
-                            | 'ArrowDown'
-                            | 'ExternalLink'
-                            | 'Download'
-                            | 'Upload'
-                            | 'Plus'
-                            | 'Minus'
-                            | 'Check'
-                            | 'X'
-                            | 'Mail'
-                            | 'Phone'
-                            | 'Search'
-                            | 'Settings'
-                            | 'Star'
-                            | 'Heart'
-                            | 'Share'
-                            | 'Trash'
-                            | 'Edit'
-                            | 'Eye'
-                            | 'Link'
-                            | 'Globe'
-                            | 'User'
-                            | 'Users'
-                            | 'Calendar'
-                            | 'Clock'
-                            | 'MapPin'
-                            | 'Info'
-                            | 'AlertCircle'
-                            | 'ChevronRight'
-                            | 'ChevronLeft'
-                            | 'ChevronRightCircle'
-                            | 'ChevronLeftCircle'
-                            | 'Play'
-                          )
-                        | null;
-                      /**
-                       * Upload an SVG or image to use as the icon.
-                       */
-                      iconUpload?: (number | null) | Media;
-                      iconPosition?: ('before' | 'after') | null;
                     };
                     description?: string | null;
                     l3Items?:
@@ -771,61 +606,6 @@ export interface Header {
                             } | null;
                             url?: string | null;
                             label: string;
-                            /**
-                             * Choose the size of the link button.
-                             */
-                            size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
-                            /**
-                             * Optionally attach an icon to this link.
-                             */
-                            iconType?: ('none' | 'lucide' | 'media') | null;
-                            /**
-                             * Select a built-in icon to display.
-                             */
-                            iconName?:
-                              | (
-                                  | 'ArrowRight'
-                                  | 'ArrowLeft'
-                                  | 'ArrowUp'
-                                  | 'ArrowDown'
-                                  | 'ExternalLink'
-                                  | 'Download'
-                                  | 'Upload'
-                                  | 'Plus'
-                                  | 'Minus'
-                                  | 'Check'
-                                  | 'X'
-                                  | 'Mail'
-                                  | 'Phone'
-                                  | 'Search'
-                                  | 'Settings'
-                                  | 'Star'
-                                  | 'Heart'
-                                  | 'Share'
-                                  | 'Trash'
-                                  | 'Edit'
-                                  | 'Eye'
-                                  | 'Link'
-                                  | 'Globe'
-                                  | 'User'
-                                  | 'Users'
-                                  | 'Calendar'
-                                  | 'Clock'
-                                  | 'MapPin'
-                                  | 'Info'
-                                  | 'AlertCircle'
-                                  | 'ChevronRight'
-                                  | 'ChevronLeft'
-                                  | 'ChevronRightCircle'
-                                  | 'ChevronLeftCircle'
-                                  | 'Play'
-                                )
-                              | null;
-                            /**
-                             * Upload an SVG or image to use as the icon.
-                             */
-                            iconUpload?: (number | null) | Media;
-                            iconPosition?: ('before' | 'after') | null;
                           };
                           description?: string | null;
                           l4Items?:
@@ -839,63 +619,6 @@ export interface Header {
                                   } | null;
                                   url?: string | null;
                                   label: string;
-                                  /**
-                                   * Choose the size of the link button.
-                                   */
-                                  size?:
-                                    | ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg')
-                                    | null;
-                                  /**
-                                   * Optionally attach an icon to this link.
-                                   */
-                                  iconType?: ('none' | 'lucide' | 'media') | null;
-                                  /**
-                                   * Select a built-in icon to display.
-                                   */
-                                  iconName?:
-                                    | (
-                                        | 'ArrowRight'
-                                        | 'ArrowLeft'
-                                        | 'ArrowUp'
-                                        | 'ArrowDown'
-                                        | 'ExternalLink'
-                                        | 'Download'
-                                        | 'Upload'
-                                        | 'Plus'
-                                        | 'Minus'
-                                        | 'Check'
-                                        | 'X'
-                                        | 'Mail'
-                                        | 'Phone'
-                                        | 'Search'
-                                        | 'Settings'
-                                        | 'Star'
-                                        | 'Heart'
-                                        | 'Share'
-                                        | 'Trash'
-                                        | 'Edit'
-                                        | 'Eye'
-                                        | 'Link'
-                                        | 'Globe'
-                                        | 'User'
-                                        | 'Users'
-                                        | 'Calendar'
-                                        | 'Clock'
-                                        | 'MapPin'
-                                        | 'Info'
-                                        | 'AlertCircle'
-                                        | 'ChevronRight'
-                                        | 'ChevronLeft'
-                                        | 'ChevronRightCircle'
-                                        | 'ChevronLeftCircle'
-                                        | 'Play'
-                                      )
-                                    | null;
-                                  /**
-                                   * Upload an SVG or image to use as the icon.
-                                   */
-                                  iconUpload?: (number | null) | Media;
-                                  iconPosition?: ('before' | 'after') | null;
                                 };
                                 description?: string | null;
                                 id?: string | null;
@@ -934,7 +657,7 @@ export interface Header {
           /**
            * Choose the size of the link button.
            */
-          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          size?: ('default' | 'sm' | 'lg') | null;
           /**
            * Optionally attach an icon to this link.
            */
@@ -1218,11 +941,6 @@ export interface HeaderSelect<T extends boolean = true> {
               reference?: T;
               url?: T;
               label?: T;
-              size?: T;
-              iconType?: T;
-              iconName?: T;
-              iconUpload?: T;
-              iconPosition?: T;
             };
         description?: T;
         icon?: T;
@@ -1237,11 +955,6 @@ export interface HeaderSelect<T extends boolean = true> {
                     reference?: T;
                     url?: T;
                     label?: T;
-                    size?: T;
-                    iconType?: T;
-                    iconName?: T;
-                    iconUpload?: T;
-                    iconPosition?: T;
                   };
               description?: T;
               icon?: T;
@@ -1256,11 +969,6 @@ export interface HeaderSelect<T extends boolean = true> {
                           reference?: T;
                           url?: T;
                           label?: T;
-                          size?: T;
-                          iconType?: T;
-                          iconName?: T;
-                          iconUpload?: T;
-                          iconPosition?: T;
                         };
                     description?: T;
                     l3Items?:
@@ -1274,11 +982,6 @@ export interface HeaderSelect<T extends boolean = true> {
                                 reference?: T;
                                 url?: T;
                                 label?: T;
-                                size?: T;
-                                iconType?: T;
-                                iconName?: T;
-                                iconUpload?: T;
-                                iconPosition?: T;
                               };
                           description?: T;
                           l4Items?:
@@ -1292,11 +995,6 @@ export interface HeaderSelect<T extends boolean = true> {
                                       reference?: T;
                                       url?: T;
                                       label?: T;
-                                      size?: T;
-                                      iconType?: T;
-                                      iconName?: T;
-                                      iconUpload?: T;
-                                      iconPosition?: T;
                                     };
                                 description?: T;
                                 id?: T;
