@@ -18,7 +18,7 @@ import {
   Globe,
   Heart,
   Info,
-  Link,
+  Link as LinkIcon,
   Mail,
   MapPin,
   Minus,
@@ -38,6 +38,7 @@ import {
 } from 'lucide-react'
 import React from 'react'
 
+import Link from 'next/link'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { Media, Page } from '@/payload-types'
@@ -62,7 +63,7 @@ const LUCIDE_ICON_MAP: Record<string, LucideIcon> = {
   Globe,
   Heart,
   Info,
-  Link,
+  LinkIcon,
   Mail,
   MapPin,
   Minus,
