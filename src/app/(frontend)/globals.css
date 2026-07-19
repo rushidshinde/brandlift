@@ -130,3 +130,9 @@
     @apply font-heading;
   }
 }
+
+@layer utilities {
+  .container {
+    @apply mx-auto px-4;
+  }
+}
