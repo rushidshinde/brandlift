@@ -40,8 +40,6 @@ function FooterLinkColumn({
 export function FooterNav({ footerData, siteSetting }: FooterProps) {
   if (!footerData) return null
 
-  const year = new Date().getFullYear()
-
   const {
     logoType,
     logo,
