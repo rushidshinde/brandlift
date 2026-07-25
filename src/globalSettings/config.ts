@@ -23,6 +23,7 @@ export const GlobalSettings: GlobalConfig = {
               label: 'Site title',
               type: 'text',
               maxLength: 70,
+              localized: true,
             },
             {
               name: 'description',
@@ -30,6 +31,7 @@ export const GlobalSettings: GlobalConfig = {
               label: 'Description',
               minLength: 70,
               maxLength: 160,
+              localized: true,
             },
             {
               name: 'favicon',
@@ -253,6 +255,7 @@ export const GlobalSettings: GlobalConfig = {
                   type: "code",
                   label: "JSON-LD Code",
                   required: true,
+                  localized: true,
                   admin: {
                     language: "json",
                     description: "Valid JSON-LD structured data markup",
@@ -545,28 +548,6 @@ export const GlobalSettings: GlobalConfig = {
     //     {
     //       label: 'Dark',
     //       value: 'dark',
-    //     },
-    //   ],
-    // },
-    // {
-    //   name: 'language',
-    //   type: 'select',
-    //   defaultValue: 'en-US',
-    //   admin: {
-    //     position: 'sidebar',
-    //   },
-    //   options: [
-    //     {
-    //       label: 'English (India)',
-    //       value: 'en-IN',
-    //     },
-    //     {
-    //       label: 'English (United Kingdom)',
-    //       value: 'en-GB',
-    //     },
-    //     {
-    //       label: 'English (United States)',
-    //       value: 'en-US',
     //     },
     //   ],
     // },

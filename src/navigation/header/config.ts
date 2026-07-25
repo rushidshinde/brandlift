@@ -102,6 +102,7 @@ export const Header: GlobalConfig = {
                   name: 'description',
                   type: 'textarea',
                   label: 'Description',
+                  localized: true,
                   admin: {
                     description: 'Optional description shown on hover or in mega-menus.',
                   },
@@ -136,6 +137,7 @@ export const Header: GlobalConfig = {
                       name: 'description',
                       type: 'textarea',
                       label: 'Description',
+                      localized: true,
                     },
                     {
                       name: 'icon',
@@ -166,6 +168,7 @@ export const Header: GlobalConfig = {
                           name: 'description',
                           type: 'textarea',
                           label: 'Description',
+                          localized: true,
                         },
                         // ── L3 Children ──
                         {
@@ -187,6 +190,7 @@ export const Header: GlobalConfig = {
                               name: 'description',
                               type: 'textarea',
                               label: 'Description',
+                              localized: true,
                             },
                             // ── L4 Children ──
                             {
@@ -208,6 +212,7 @@ export const Header: GlobalConfig = {
                                   name: 'description',
                                   type: 'textarea',
                                   label: 'Description',
+                                  localized: true,
                                 },
                               ],
                             },

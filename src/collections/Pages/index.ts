@@ -30,11 +30,13 @@ export const Pages: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      localized: true,
     },
     slugField(),
     {
       name: 'fullPath',
       type: 'text',
+      localized: true,
       admin: {
         position: 'sidebar',
         readOnly: true,

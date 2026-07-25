@@ -24,6 +24,15 @@ export default buildConfig({
   },
   collections: [Users, Media, Pages],
   globals: [GlobalSettings, Header, Footer],
+  localization: {
+    locales: [
+      { label: 'English (India)', code: 'en-IN' },
+      { label: 'English (US)', code: 'en-US' },
+      { label: 'Spanish (Spain)', code: 'es-ES' },
+    ],
+    defaultLocale: 'en-IN',
+    fallback: true,
+  },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
