@@ -1,13 +1,27 @@
 import React from 'react'
 import '@/app/(frontend)/globals.css'
-import {Playfair_Display, Montserrat } from 'next/font/google'
+import { Playfair_Display, Montserrat } from 'next/font/google'
+import { cookies } from 'next/headers'
 import { HeaderNav } from '@/navigation/header/frontend'
-import { getCachedFooterNav, getCachedGlobalSettings, getCachedHeaderNav } from '@/utilities/getGlobals'
+import { getCachedFooterNav, getCachedGlobalSettings, getCachedHeaderNav, type TypedLocale } from '@/utilities/getGlobals'
 import { Footer, GlobalSetting, Header } from '@/payload-types'
 import { FooterNav } from '@/navigation/footer/frontend'
 import JsonLd from '@/utilities/jsonLd'
 import { Metadata } from 'next'
 import { getServerSideURL } from '@/utilities/getURL'
+
+async function getLocaleFromCookies(): Promise<TypedLocale> {
+  try {
+    const cookieStore = await cookies()
+    const val = cookieStore.get('payload_locale')?.value as TypedLocale
+    if (val && ['en-IN', 'en-US', 'es-ES'].includes(val)) {
+      return val
+    }
+  } catch {
+    // Fall back during static page generation / prerender
+  }
+  return 'en-IN'
+}
 
 const fontheading = Playfair_Display({
   weight: ['400', '500', '600', '700', '800', '900'],
@@ -30,7 +44,7 @@ const fontss = Montserrat({
 
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteSetting: GlobalSetting = await getCachedGlobalSettings()
+  const siteSetting: GlobalSetting = await getCachedGlobalSettings('en-IN')
   const serverURL = getServerSideURL()
   const favicon =
     typeof siteSetting?.general?.favicon === 'object' && siteSetting?.general?.favicon?.url
@@ -141,23 +155,41 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
+async function HeaderWrapper() {
+  const currentLocale = await getLocaleFromCookies()
+  const headerData: Header = await getCachedHeaderNav(currentLocale)
+  return <HeaderNav headerData={headerData} currentLocale={currentLocale} />
+}
 
-  const headerData: Header = await getCachedHeaderNav()
-  const footerData: Footer = await getCachedFooterNav()
-  const siteSetting: GlobalSetting = await getCachedGlobalSettings()
+async function FooterWrapper() {
+  const currentLocale = await getLocaleFromCookies()
+  const footerData: Footer = await getCachedFooterNav(currentLocale)
+  const siteSetting: GlobalSetting = await getCachedGlobalSettings(currentLocale)
   const schemas = siteSetting?.seo?.schemas ?? []
 
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" >
+    <>
+      {schemas.map((schema, index) => (
+        <JsonLd key={index} schema={schema.schema} name={schema.name} />
+      ))}
+      <FooterNav footerData={footerData} siteSetting={siteSetting} />
+    </>
+  )
+}
+
+export default async function RootLayout(props: { children: React.ReactNode }) {
+  const { children } = props
+
+  return (
+    <html lang="en-IN" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${fontheading.className} ${fontss.className} antialiased`}>
-        {schemas.map((schema, index) => (
-          <JsonLd key={index} schema={schema.schema} name={schema.name} />
-        ))}
-        <HeaderNav headerData={headerData}/>
+        <React.Suspense fallback={null}>
+          <HeaderWrapper />
+        </React.Suspense>
         <main>{children}</main>
-        <FooterNav footerData={footerData} siteSetting={siteSetting}/>
+        <React.Suspense fallback={null}>
+          <FooterWrapper />
+        </React.Suspense>
       </body>
     </html>
   )

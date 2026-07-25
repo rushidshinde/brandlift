@@ -31,11 +31,11 @@ const generateSitemap = async (): Promise<MetadataRoute.Sitemap> => {
         fullPath: true,
         updatedAt: true,
       },
-      where:{
-        'advanced.robots.index': {
-          equals: true,
-        },
-      },
+      // where:{
+      //   'advanced.robots.index': {
+      //     equals: true,
+      //   },
+      // },
       sort: 'createdAt'
     })
     // const blogs = await payload.find({

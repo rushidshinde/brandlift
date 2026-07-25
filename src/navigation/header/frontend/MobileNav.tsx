@@ -15,8 +15,23 @@ import { Button } from '@/components/ui/button'
 import { ImageMedia } from '@/components/Media/ImageMedia'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
+import { LanguageSwitcher } from '@/navigation/header/frontend/LanguageSwitcher'
 
-export function MobileNav({ navLinks, buttons, logo, logoType, logoSvgCode }: { navLinks: Header['navLinks'], buttons: Header['buttons'], logo: Header['logo'], logoType?: Header['logoType'], logoSvgCode?: Header['logoSvgCode'] }) {
+export function MobileNav({
+  navLinks,
+  buttons,
+  logo,
+  logoType,
+  logoSvgCode,
+  currentLocale,
+}: {
+  navLinks: Header['navLinks']
+  buttons: Header['buttons']
+  logo: Header['logo']
+  logoType?: Header['logoType']
+  logoSvgCode?: Header['logoSvgCode']
+  currentLocale?: string
+}) {
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -48,7 +63,7 @@ export function MobileNav({ navLinks, buttons, logo, logoType, logoSvgCode }: { 
         </SheetTrigger>
         <SheetContent
           side="right"
-          className="bg-[#0D1B2A] border-slate-800 text-slate-300 overflow-y-auto w-full! max-w-[320px] sm:max-w-[400px] px-4"
+          className="bg-[#0D1B2A] border-slate-800 text-slate-300 overflow-y-auto w-full! max-w-[320px] sm:max-w-100 px-4"
         >
           <SheetHeader>
             <SheetTitle className="text-left text-white mb-4">
@@ -78,18 +93,24 @@ export function MobileNav({ navLinks, buttons, logo, logoType, logoSvgCode }: { 
             <SheetDescription className="sr-only">Mobile navigation menu</SheetDescription>
           </SheetHeader>
           <div className="flex flex-col justify-between grow gap-6 my-4 pb-5">
-            <div className='flex flex-col gap-6'>
+            <div className="flex flex-col gap-6">
+              {/* Language Switcher */}
+              <div className="px-4">
+                <LanguageSwitcher currentLocale={currentLocale} className="w-full justify-between" />
+              </div>
               {/* Mobile Search Bar */}
-              <form action="/search" method="GET" className="relative px-4">
-                <Search className="absolute left-7 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
-                <Input
-                  type="search"
-                  name="q"
-                  placeholder="Search..."
-                  className="bg-slate-800 text-white rounded-md pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 w-full h-10"
-                  aria-label="Search"
-                />
-              </form>
+              <div className="flex flex-col gap-3 px-4">
+                <form action="/search" method="GET" className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
+                  <Input
+                    type="search"
+                    name="q"
+                    placeholder="Search..."
+                    className="bg-slate-800 text-white rounded-md pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 w-full h-10"
+                    aria-label="Search"
+                  />
+                </form>
+              </div>
 
               {/* Nav Links */}
               <nav className="flex flex-col space-y-2 px-4">
@@ -239,6 +260,7 @@ export function MobileNav({ navLinks, buttons, logo, logoType, logoSvgCode }: { 
                 ))}
               </nav>
             </div>
+
 
             {/* CTA Buttons */}
             {buttons && buttons.length > 0 && (

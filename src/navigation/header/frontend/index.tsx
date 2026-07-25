@@ -4,16 +4,18 @@ import Link from 'next/link'
 import { CMSLink } from '@/components/Link'
 import { DesktopNav } from '@/navigation/header/frontend/DesktopNav'
 import { MobileNav } from '@/navigation/header/frontend/MobileNav'
+import { LanguageSwitcher } from '@/navigation/header/frontend/LanguageSwitcher'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
 import Image from 'next/image'
 
 type HeaderProps = {
   headerData: HeaderType
-  siteSetting?: GlobalSetting 
+  siteSetting?: GlobalSetting
+  currentLocale?: string
 }
 
-export async function HeaderNav({ headerData, siteSetting }: HeaderProps) {
+export async function HeaderNav({ headerData, siteSetting, currentLocale }: HeaderProps) {
   if (!headerData) return null
 
   const { logo, navLinks, buttons, showSearchBar, logoType, logoSvgCode } = headerData
@@ -57,8 +59,8 @@ export async function HeaderNav({ headerData, siteSetting }: HeaderProps) {
             </div>
           </div>
 
-          {/* Right side: Search, CTA Buttons, Mobile Menu */}
-          <div className="flex items-center gap-4">
+          {/* Right side: Search, Language Switcher, CTA Buttons, Mobile Menu */}
+          <div className="flex items-center gap-3 sm:gap-4">
             {/* Search Bar */}
             {showSearchBar && (
               <form action="/search" method="GET" className="hidden xl:flex items-center relative group">
@@ -73,6 +75,11 @@ export async function HeaderNav({ headerData, siteSetting }: HeaderProps) {
               </form>
             )}
 
+            {/* Language Switcher */}
+            <div className="hidden sm:flex items-center">
+              <LanguageSwitcher currentLocale={currentLocale} />
+            </div>
+
             {/* Desktop CTA Buttons */}
             {buttons && buttons.length > 0 && (
               <div className="hidden xl:flex items-center gap-3">
@@ -83,7 +90,14 @@ export async function HeaderNav({ headerData, siteSetting }: HeaderProps) {
             )}
 
             {/* Mobile Navigation Trigger */}
-            <MobileNav navLinks={navLinks} buttons={buttons} logo={logo} logoType={logoType} logoSvgCode={logoSvgCode} />
+            <MobileNav
+              navLinks={navLinks}
+              buttons={buttons}
+              logo={logo}
+              logoType={logoType}
+              logoSvgCode={logoSvgCode}
+              currentLocale={currentLocale}
+            />
           </div>
         </div>
       </div>
