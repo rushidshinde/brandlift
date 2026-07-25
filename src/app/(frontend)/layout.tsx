@@ -9,7 +9,7 @@ import { FooterNav } from '@/navigation/footer/frontend'
 import JsonLd from '@/utilities/jsonLd'
 import { Metadata } from 'next'
 import { getServerSideURL } from '@/utilities/getURL'
-import { DEFAULT_LOCALE, isSupportedLocale } from '@/utilities/locale'
+import { DEFAULT_LOCALE, isSupportedLocale, getLocalizedCanonicalAndAlternates } from '@/utilities/locale'
 
 async function getActiveLocale(): Promise<TypedLocale> {
   try {
@@ -93,15 +93,19 @@ export async function generateMetadata(): Promise<Metadata> {
       ? siteSetting?.general?.appleTouchIcon180?.mimeType
       : ''
 
+  const alternatesMetadata = getLocalizedCanonicalAndAlternates(
+    siteSetting?.canonical || '/',
+    activeLocale,
+    serverURL
+  )
+
   return {
     title: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
     description: siteSetting?.general?.description
       ? siteSetting.general?.description
       : 'BrandLift',
     metadataBase: new URL(serverURL),
-    alternates: {
-      canonical: siteSetting?.canonical ? siteSetting?.canonical : serverURL,
-    },
+    alternates: alternatesMetadata,
     verification: {
       google: siteSetting?.seo?.googleSiteVerification
         ? siteSetting?.seo?.googleSiteVerification

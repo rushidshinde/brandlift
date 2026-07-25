@@ -5,14 +5,16 @@ import { getServerSideURL } from '@/utilities/getURL'
 import { Page } from '@/payload-types'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { revalidateRedirects } from '@/Plugins/hooks/revalidateRedirects'
+import { formatLocalizedUrl } from '@/utilities/locale'
 
 const generateTitle: GenerateTitle<Page> = ({ doc }) => {
   return doc?.title ? `${doc.title} | BrandLift` : 'BrandLift'
 }
 
-const generateURL: GenerateURL<Page> = ({ doc }) => {
-    const url = getServerSideURL()
-  return doc?.fullPath ? `${url}${doc.fullPath}` : url
+const generateURL: GenerateURL<Page> = ({ doc, locale }) => {
+  const serverURL = getServerSideURL()
+  const path = formatLocalizedUrl(doc?.fullPath || '/', locale)
+  return `${serverURL}${path}`
 }
 
 export const plugins: Plugin[] = [
@@ -24,7 +26,7 @@ export const plugins: Plugin[] = [
     collections: ['pages'],
     overrides: {
       admin: {
-        defaultColumns: ['from', 'to.type', 'to.reference', 'to.url']
+        defaultColumns: ['from', 'to.type', 'to.reference', 'to.url'],
       },
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {

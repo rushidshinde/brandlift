@@ -3,8 +3,16 @@ import type { Config } from '@/payload-types'
 export type TypedLocale = Config['locale'] // 'en-IN' | 'en-US' | 'es-ES'
 
 export const DEFAULT_LOCALE: TypedLocale = 'en-IN'
+
+// Single Source of Truth for all supported locales in the application
 export const SUPPORTED_LOCALES: TypedLocale[] = ['en-IN', 'en-US', 'es-ES']
-export const NON_DEFAULT_LOCALES: TypedLocale[] = ['en-US', 'es-ES']
+
+// Automatically derived from SUPPORTED_LOCALES
+export const NON_DEFAULT_LOCALES: TypedLocale[] = SUPPORTED_LOCALES.filter(
+  (locale) => locale !== DEFAULT_LOCALE,
+)
+
+export const HAS_MULTIPLE_LOCALES: boolean = SUPPORTED_LOCALES.length > 1
 
 export function isSupportedLocale(locale?: string | null): locale is TypedLocale {
   if (!locale) return false
@@ -102,4 +110,100 @@ export function formatLocalizedUrl(url: string | null | undefined, locale?: stri
   }
 
   return `/${targetLocale}${cleanPath === '/' ? '' : cleanPath}`
+}
+
+/**
+ * Helper to build canonical URL and language alternates metadata for Next.js.
+ */
+export function getLocalizedCanonicalAndAlternates(
+  rawPath: string | null | undefined,
+  currentLocale: string = DEFAULT_LOCALE,
+  serverURL: string = '',
+): {
+  canonical: string
+  languages?: Record<string, string>
+} {
+  const cleanPath = parseLocalePath(rawPath || '/').cleanPath
+  const activeLocale = isSupportedLocale(currentLocale) ? currentLocale : DEFAULT_LOCALE
+  const baseUrl = serverURL.replace(/\/$/, '')
+
+  const canonicalPath = formatLocalizedUrl(cleanPath, activeLocale)
+  const canonicalUrl = `${baseUrl}${canonicalPath}`
+
+  // If only 1 locale is supported, return only canonical without language alternates
+  if (!HAS_MULTIPLE_LOCALES) {
+    return {
+      canonical: canonicalUrl,
+    }
+  }
+
+  // Build languages alternates dictionary
+  const languages: Record<string, string> = {}
+  for (const loc of SUPPORTED_LOCALES) {
+    const locPath = formatLocalizedUrl(cleanPath, loc)
+    languages[loc] = `${baseUrl}${locPath}`
+  }
+
+  // x-default points to default locale (clean path)
+  const defaultPath = formatLocalizedUrl(cleanPath, DEFAULT_LOCALE)
+  languages['x-default'] = `${baseUrl}${defaultPath}`
+
+  return {
+    canonical: canonicalUrl,
+    languages,
+  }
+}
+
+/**
+ * Helper to generate sitemap entries for a route.
+ */
+export function getSitemapEntriesForRoute({
+  cleanPath,
+  lastModified,
+  serverURL,
+}: {
+  cleanPath: string
+  lastModified?: Date
+  serverURL: string
+}): Array<{
+  url: string
+  lastModified?: Date
+  alternates?: {
+    languages?: Record<string, string>
+  }
+}> {
+  const baseUrl = serverURL.replace(/\/$/, '')
+  const normCleanPath = parseLocalePath(cleanPath || '/').cleanPath
+
+  // Single locale mode: emit 1 entry for default route without alternates
+  if (!HAS_MULTIPLE_LOCALES) {
+    const defaultPath = formatLocalizedUrl(normCleanPath, DEFAULT_LOCALE)
+    return [
+      {
+        url: `${baseUrl}${defaultPath}`,
+        lastModified: lastModified || new Date(),
+      },
+    ]
+  }
+
+  // Multi-locale mode: generate alternate languages mapping
+  const languages: Record<string, string> = {}
+  for (const loc of SUPPORTED_LOCALES) {
+    const locPath = formatLocalizedUrl(normCleanPath, loc)
+    languages[loc] = `${baseUrl}${locPath}`
+  }
+  const defaultPath = formatLocalizedUrl(normCleanPath, DEFAULT_LOCALE)
+  languages['x-default'] = `${baseUrl}${defaultPath}`
+
+  // Generate entry for each supported locale
+  return SUPPORTED_LOCALES.map((loc) => {
+    const locPath = formatLocalizedUrl(normCleanPath, loc)
+    return {
+      url: `${baseUrl}${locPath}`,
+      lastModified: lastModified || new Date(),
+      alternates: {
+        languages,
+      },
+    }
+  })
 }
