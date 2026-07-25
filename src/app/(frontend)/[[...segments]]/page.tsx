@@ -43,6 +43,11 @@ export async function generateStaticParams() {
       select: { fullPath: true },
       limit: 1000,
       draft: false,
+      where: {
+        _status: {
+          equals: 'published',
+        },
+      },
     })
 
     const staticParams: Array<{ segments: string[] }> = [{ segments: [] }]
@@ -69,6 +74,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const pageDoc = (await getCachedDocumentByFullPath('pages', cleanPath, {
     locale,
+    draft: false,
+    where: {
+      _status: {
+        equals: 'published',
+      },
+    },
   })) as Page | null
 
   if (!pageDoc) {
@@ -92,6 +103,12 @@ export default async function Pages({ params }: PageProps) {
 
   const pageDoc = (await getCachedDocumentByFullPath('pages', cleanPath, {
     locale,
+    draft: false,
+    where: {
+      _status: {
+        equals: 'published',
+      },
+    },
   })) as Page | null
 
   if (!pageDoc) {

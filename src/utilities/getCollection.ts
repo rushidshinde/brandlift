@@ -103,18 +103,23 @@ export async function getCachedCollection<T extends CollectionSlug>(
 export async function getCachedDocumentBySlug<T extends CollectionSlug>(
   collection: T,
   slug: string,
-  options: Omit<CollectionQueryOptions, 'where' | 'limit' | 'page' | 'pagination'> = {},
+  options: Omit<CollectionQueryOptions, 'limit' | 'page' | 'pagination'> = {},
 ) {
   'use cache'
   cacheTag(getCollectionCacheTag(collection), getSlugCacheTag(collection, slug))
   cacheLife('max')
 
   const payload = await getPayload({ config: configPromise })
+
+  const whereCondition: Where = options.where
+    ? {
+        and: [{ slug: { equals: slug } }, options.where],
+      }
+    : { slug: { equals: slug } }
+
   const result = await payload.find({
     collection,
-    where: {
-      slug: { equals: slug },
-    },
+    where: whereCondition,
     limit: 1,
     depth: options.depth ?? 1,
     draft: options.draft,
@@ -133,18 +138,23 @@ export async function getCachedDocumentBySlug<T extends CollectionSlug>(
 export async function getCachedDocumentByFullPath<T extends CollectionSlug>(
   collection: T,
   fullPath: string,
-  options: Omit<CollectionQueryOptions, 'where' | 'limit' | 'page' | 'pagination'> = {},
+  options: Omit<CollectionQueryOptions, 'limit' | 'page' | 'pagination'> = {},
 ) {
   'use cache'
   cacheTag(getCollectionCacheTag(collection), getFullPathCacheTag(collection, fullPath))
   cacheLife('max')
 
   const payload = await getPayload({ config: configPromise })
+
+  const whereCondition: Where = options.where
+    ? {
+        and: [{ fullPath: { equals: fullPath } }, options.where],
+      }
+    : { fullPath: { equals: fullPath } }
+
   const result = await payload.find({
     collection,
-    where: {
-      fullPath: { equals: fullPath },
-    },
+    where: whereCondition,
     limit: 1,
     depth: options.depth ?? 1,
     draft: options.draft,
@@ -163,7 +173,7 @@ export async function getCachedDocumentByFullPath<T extends CollectionSlug>(
 export async function getCachedDocumentById<T extends CollectionSlug>(
   collection: T,
   id: number | string,
-  options: Omit<CollectionQueryOptions, 'where' | 'limit' | 'page' | 'pagination'> = {},
+  options: Omit<CollectionQueryOptions, 'limit' | 'page' | 'pagination'> = {},
 ) {
   'use cache'
   cacheTag(getCollectionCacheTag(collection), getIdCacheTag(collection, id))
