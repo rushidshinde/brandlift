@@ -24,6 +24,7 @@ export function MobileNav({
   logo,
   logoType,
   logoSvgCode,
+  showSearchBar,
   currentLocale,
 }: {
   navLinks: Header['navLinks']
@@ -31,6 +32,7 @@ export function MobileNav({
   logo: Header['logo']
   logoType?: Header['logoType']
   logoSvgCode?: Header['logoSvgCode']
+  showSearchBar?: Header['showSearchBar']
   currentLocale?: string
 }) {
   const [open, setOpen] = React.useState(false)
@@ -100,19 +102,22 @@ export function MobileNav({
               <div className="px-4">
                 <LanguageSwitcher currentLocale={currentLocale} className="w-full justify-between" />
               </div>
+
               {/* Mobile Search Bar */}
-              <div className="flex flex-col gap-3 px-4">
-                <form action={searchAction} method="GET" className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
-                  <Input
-                    type="search"
-                    name="q"
-                    placeholder="Search..."
-                    className="bg-slate-800 text-white rounded-md pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 w-full h-10"
-                    aria-label="Search"
-                  />
-                </form>
-              </div>
+              {showSearchBar && (
+                <div className="flex flex-col gap-3 px-4">
+                  <form action={searchAction} method="GET" className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
+                    <Input
+                      type="search"
+                      name="q"
+                      placeholder="Search..."
+                      className="bg-slate-800 text-white rounded-md pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 w-full h-10"
+                      aria-label="Search"
+                    />
+                  </form>
+                </div>
+              )}
 
               {/* Nav Links */}
               <nav className="flex flex-col space-y-2 px-4">
@@ -267,7 +272,6 @@ export function MobileNav({
                 ))}
               </nav>
             </div>
-
 
             {/* CTA Buttons */}
             {buttons && buttons.length > 0 && (

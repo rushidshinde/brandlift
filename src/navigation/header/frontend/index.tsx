@@ -99,6 +99,7 @@ export async function HeaderNav({ headerData, siteSetting, currentLocale }: Head
               logo={logo}
               logoType={logoType}
               logoSvgCode={logoSvgCode}
+              showSearchBar={showSearchBar}
               currentLocale={currentLocale}
             />
           </div>
