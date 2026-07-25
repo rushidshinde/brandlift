@@ -1,14 +1,13 @@
 import { GlobalSetting } from '@/payload-types'
 import { getCachedGlobalSettings } from '@/utilities/getGlobals'
+import { getCachedCollection } from '@/utilities/getCollection'
 import { getServerSideURL } from '@/utilities/getURL'
 import { getSitemapEntriesForRoute } from '@/utilities/locale'
 import { staticRoutesForSitemap } from '@/utilities/staticRoutesForSitemap'
-import configPromise from '@payload-config'
 import { XMLParser } from 'fast-xml-parser'
 import { SyntaxValidator } from 'fast-xml-validator'
 import type { MetadataRoute } from 'next'
 import { cacheLife, cacheTag } from 'next/cache'
-import { getPayload } from 'payload'
 
 const generateSitemap = async (): Promise<MetadataRoute.Sitemap> => {
   'use cache'
@@ -17,12 +16,10 @@ const generateSitemap = async (): Promise<MetadataRoute.Sitemap> => {
 
   const siteSetting: GlobalSetting = await getCachedGlobalSettings()
   const serverURL = getServerSideURL()
-  const payload = await getPayload({ config: configPromise })
   const autoGenerateSitemap = siteSetting?.sitemap?.autoGenerateSitemap
 
   if (autoGenerateSitemap) {
-    const pages = await payload.find({
-      collection: 'pages',
+    const pages = await getCachedCollection('pages', {
       draft: false,
       limit: 1000,
       overrideAccess: false,
@@ -31,11 +28,11 @@ const generateSitemap = async (): Promise<MetadataRoute.Sitemap> => {
         fullPath: true,
         updatedAt: true,
       },
-      // where:{
-      //   'advanced.robots.index': {
-      //     equals: true,
-      //   },
-      // },
+      where: {
+        'advanced.robots.index': {
+          equals: true,
+        },
+      },
       sort: 'createdAt',
     })
 
