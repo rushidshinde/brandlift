@@ -1,8 +1,9 @@
 'use client'
 
 import React from 'react'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { Globe, Check, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,10 +16,10 @@ import { setLocaleCookie } from '@/actions/locale'
 
 export type LocaleCode = 'en-IN' | 'en-US' | 'es-ES'
 
-export const LOCALES: { code: LocaleCode; label: string; flag: string }[] = [
-  { code: 'en-IN', label: 'English (IN)', flag: '🇮🇳' },
-  { code: 'en-US', label: 'English (US)', flag: '🇺🇸' },
-  { code: 'es-ES', label: 'Español (ES)', flag: '🇪🇸' },
+export const LOCALES: { code: LocaleCode; label: string; flagUrl: string; alt: string }[] = [
+  { code: 'en-IN', label: 'English', flagUrl: '/flags/Flag_of_India.svg', alt: 'India' },
+  { code: 'en-US', label: 'English', flagUrl: '/flags/Flag_of_United_States.svg', alt: 'United States' },
+  { code: 'es-ES', label: 'Español', flagUrl: '/flags/Flag_of_Kingdom_of_Spain.svg', alt: 'Spain' },
 ]
 
 type LanguageSwitcherProps = {
@@ -54,8 +55,14 @@ export function LanguageSwitcher({ currentLocale = 'en-IN', className }: Languag
           size="sm"
           className={`bg-slate-800/80 hover:bg-slate-700 border-slate-700 text-slate-200 hover:text-white flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${className || ''}`}
         >
-          <Globe className="h-4 w-4 text-slate-400" />
-          <span>{activeLocale.flag} {activeLocale.label}</span>
+          <Image
+            src={activeLocale.flagUrl}
+            alt={activeLocale.alt}
+            width={20}
+            height={14}
+            className="w-5 h-3.5 object-cover rounded-xs shrink-0"
+          />
+          <span>{activeLocale.label}</span>
           <ChevronDown className="h-3.5 w-3.5 text-slate-400 ml-0.5" />
         </Button>
       </DropdownMenuTrigger>
@@ -72,8 +79,14 @@ export function LanguageSwitcher({ currentLocale = 'en-IN', className }: Languag
                   : 'hover:bg-slate-800/60 hover:text-white text-slate-300'
               }`}
             >
-              <span className="flex items-center gap-2">
-                <span>{loc.flag}</span>
+              <span className="flex items-center gap-2.5">
+                <Image
+                  src={loc.flagUrl}
+                  alt={loc.alt}
+                  width={20}
+                  height={14}
+                  className="w-5 h-3.5 object-cover rounded-xs shrink-0"
+                />
                 <span>{loc.label}</span>
               </span>
               {isSelected && <Check className="h-4 w-4 text-emerald-400 ml-2" />}
