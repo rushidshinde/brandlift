@@ -1189,6 +1189,11 @@ export interface GlobalSetting {
       xmlData: string;
     };
   };
+  notFound?: {
+    heading?: string | null;
+    description?: string | null;
+    buttonLabel?: string | null;
+  };
   social?: {
     facebook?: string | null;
     instagram?: string | null;
@@ -1530,6 +1535,13 @@ export interface GlobalSettingsSelect<T extends boolean = true> {
           | {
               xmlData?: T;
             };
+      };
+  notFound?:
+    | T
+    | {
+        heading?: T;
+        description?: T;
+        buttonLabel?: T;
       };
   social?:
     | T

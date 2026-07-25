@@ -480,6 +480,33 @@ export const GlobalSettings: GlobalConfig = {
           ],
         },
         {
+          name: 'notFound',
+          label: '404 Page',
+          fields: [
+            {
+              name: 'heading',
+              type: 'text',
+              label: 'Heading',
+              defaultValue: 'Page Not Found',
+              localized: true,
+            },
+            {
+              name: 'description',
+              type: 'textarea',
+              label: 'Description',
+              defaultValue: 'This page appears to be missing.',
+              localized: true,
+            },
+            {
+              name: 'buttonLabel',
+              type: 'text',
+              label: 'Button Label',
+              defaultValue: 'Return to Homepage',
+              localized: true,
+            },
+          ],
+        },
+        {
           name: 'social',
           label: 'Social Links',
           fields: [
