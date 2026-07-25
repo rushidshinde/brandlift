@@ -2,13 +2,10 @@
 
 export const cssVariables = {
   breakpoints: {
-    '3xl': 1920,
     '2xl': 1536,
     xl: 1280,
-    lg: 1135,
+    lg: 1024,
     md: 768,
-    ml: 638,
-    mp: 474,
-    xs: 320,
+    sm: 640,
   },
 }
