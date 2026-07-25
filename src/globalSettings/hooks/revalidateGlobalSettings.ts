@@ -1,5 +1,4 @@
 import type { GlobalAfterChangeHook } from 'payload'
-
 import { revalidateTag } from 'next/cache'
 
 export const revalidateGlobalSettings: GlobalAfterChangeHook = ({ doc, req: { payload, context } }) => {
@@ -8,6 +7,7 @@ export const revalidateGlobalSettings: GlobalAfterChangeHook = ({ doc, req: { pa
 
     revalidateTag('global_global-settings', 'max')
     revalidateTag('sitemap', 'max')
+    revalidateTag('robots', 'max')
   }
   return doc
 }
