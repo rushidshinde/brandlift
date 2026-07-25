@@ -18,7 +18,6 @@ async function getActiveLocale(): Promise<TypedLocale> {
     if (isSupportedLocale(headerLocale)) {
       return headerLocale
     }
-
     const cookieStore = await cookies()
     const val = cookieStore.get('payload_locale')?.value as TypedLocale
     if (isSupportedLocale(val)) {
@@ -99,6 +98,14 @@ export async function generateMetadata(): Promise<Metadata> {
     serverURL
   )
 
+  const indexRobots = typeof siteSetting?.seo?.robots?.index === 'boolean' ? siteSetting.seo.robots.index : true
+  const followRobots = typeof siteSetting?.seo?.robots?.follow === 'boolean' ? siteSetting.seo.robots.follow : true
+  const nocacheRobots = typeof siteSetting?.seo?.robots?.nocache === 'boolean' ? siteSetting.seo.robots.nocache : true
+
+  const googleIndexRobots = typeof siteSetting?.seo?.googleBot?.index === 'boolean' ? siteSetting.seo.googleBot.index : true
+  const googleFollowRobots = typeof siteSetting?.seo?.googleBot?.follow === 'boolean' ? siteSetting.seo.googleBot.follow : true
+  const googleNoImageIndexRobots = typeof siteSetting?.seo?.googleBot?.noImageIndex === 'boolean' ? siteSetting.seo.googleBot.noImageIndex : true
+
   return {
     title: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
     description: siteSetting?.general?.description
@@ -117,15 +124,13 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     robots: {
-      index: siteSetting?.seo?.robots?.index ? siteSetting?.seo?.robots?.index : true,
-      follow: siteSetting?.seo?.robots?.follow ? siteSetting?.seo?.robots?.follow : true,
-      nocache: siteSetting?.seo?.robots?.nocache ? siteSetting?.seo?.robots?.nocache : true,
+      index: indexRobots,
+      follow: followRobots,
+      nocache: nocacheRobots,
       googleBot: {
-        index: siteSetting?.seo?.googleBot?.index ? siteSetting?.seo?.googleBot?.index : true,
-        follow: siteSetting?.seo?.googleBot?.follow ? siteSetting?.seo?.googleBot?.follow : true,
-        noimageindex: siteSetting?.seo?.googleBot?.noImageIndex
-          ? siteSetting?.seo?.googleBot?.noImageIndex
-          : true,
+        index: googleIndexRobots,
+        follow: googleFollowRobots,
+        noimageindex: googleNoImageIndexRobots,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,

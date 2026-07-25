@@ -90,10 +90,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = pageDoc.meta?.description || 'BrandLift Page'
   const alternates = getLocalizedCanonicalAndAlternates(cleanPath, locale, serverURL)
 
+  const indexRobots = typeof pageDoc.advanced?.robots?.index === 'boolean' ? pageDoc.advanced.robots.index : true
+  const followRobots = typeof pageDoc.advanced?.robots?.follow === 'boolean' ? pageDoc.advanced.robots.follow : true
+
   return {
     title,
     description,
     alternates,
+    robots: {
+      index: indexRobots,
+      follow: followRobots,
+      googleBot: {
+        index: indexRobots,
+        follow: followRobots,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
   }
 }
 
