@@ -65,7 +65,6 @@ export const Pages: CollectionConfig<'pages'> = {
       name: 'title',
       type: 'text',
       required: true,
-      localized: true,
     },
     {
       type: 'tabs',
@@ -116,7 +115,6 @@ export const Pages: CollectionConfig<'pages'> = {
         {
           label: 'Advanced',
           name: 'advanced',
-          localized: true,
           fields: [
             {
               name: 'schemas',
@@ -178,14 +176,12 @@ export const Pages: CollectionConfig<'pages'> = {
                       type: 'checkbox',
                       defaultValue: true,
                       required: true,
-                      localized: true,
                     },
                     {
                       name: 'follow',
                       type: 'checkbox',
                       defaultValue: true,
                       required: true,
-                      localized: true,
                     },
                   ],
                 },
