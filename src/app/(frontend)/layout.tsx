@@ -1,7 +1,7 @@
 import React from 'react'
 import '@/app/(frontend)/globals.css'
 import { Playfair_Display, Montserrat } from 'next/font/google'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { HeaderNav } from '@/navigation/header/frontend'
 import { getCachedFooterNav, getCachedGlobalSettings, getCachedHeaderNav, type TypedLocale } from '@/utilities/getGlobals'
 import { Footer, GlobalSetting, Header } from '@/payload-types'
@@ -9,18 +9,25 @@ import { FooterNav } from '@/navigation/footer/frontend'
 import JsonLd from '@/utilities/jsonLd'
 import { Metadata } from 'next'
 import { getServerSideURL } from '@/utilities/getURL'
+import { DEFAULT_LOCALE, isSupportedLocale } from '@/utilities/locale'
 
-async function getLocaleFromCookies(): Promise<TypedLocale> {
+async function getActiveLocale(): Promise<TypedLocale> {
   try {
+    const headerList = await headers()
+    const headerLocale = headerList.get('x-payload-locale') as TypedLocale
+    if (isSupportedLocale(headerLocale)) {
+      return headerLocale
+    }
+
     const cookieStore = await cookies()
     const val = cookieStore.get('payload_locale')?.value as TypedLocale
-    if (val && ['en-IN', 'en-US', 'es-ES'].includes(val)) {
+    if (isSupportedLocale(val)) {
       return val
     }
   } catch {
     // Fall back during static page generation / prerender
   }
-  return 'en-IN'
+  return DEFAULT_LOCALE
 }
 
 const fontheading = Playfair_Display({
@@ -44,7 +51,8 @@ const fontss = Montserrat({
 
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteSetting: GlobalSetting = await getCachedGlobalSettings('en-IN')
+  const activeLocale = await getActiveLocale()
+  const siteSetting: GlobalSetting = await getCachedGlobalSettings(activeLocale)
   const serverURL = getServerSideURL()
   const favicon =
     typeof siteSetting?.general?.favicon === 'object' && siteSetting?.general?.favicon?.url
@@ -156,13 +164,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 
 async function HeaderWrapper() {
-  const currentLocale = await getLocaleFromCookies()
+  const currentLocale = await getActiveLocale()
   const headerData: Header = await getCachedHeaderNav(currentLocale)
   return <HeaderNav headerData={headerData} currentLocale={currentLocale} />
 }
 
 async function FooterWrapper() {
-  const currentLocale = await getLocaleFromCookies()
+  const currentLocale = await getActiveLocale()
   const footerData: Footer = await getCachedFooterNav(currentLocale)
   const siteSetting: GlobalSetting = await getCachedGlobalSettings(currentLocale)
   const schemas = siteSetting?.seo?.schemas ?? []
@@ -172,7 +180,7 @@ async function FooterWrapper() {
       {schemas.map((schema, index) => (
         <JsonLd key={index} schema={schema.schema} name={schema.name} />
       ))}
-      <FooterNav footerData={footerData} siteSetting={siteSetting} />
+      <FooterNav footerData={footerData} siteSetting={siteSetting} currentLocale={currentLocale} />
     </>
   )
 }

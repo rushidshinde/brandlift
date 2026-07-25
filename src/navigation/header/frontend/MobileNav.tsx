@@ -16,6 +16,7 @@ import { ImageMedia } from '@/components/Media/ImageMedia'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
 import { LanguageSwitcher } from '@/navigation/header/frontend/LanguageSwitcher'
+import { formatLocalizedUrl } from '@/utilities/locale'
 
 export function MobileNav({
   navLinks,
@@ -33,6 +34,7 @@ export function MobileNav({
   currentLocale?: string
 }) {
   const [open, setOpen] = React.useState(false)
+  const searchAction = formatLocalizedUrl('/search', currentLocale)
 
   return (
     <div className="xl:hidden">
@@ -67,7 +69,7 @@ export function MobileNav({
         >
           <SheetHeader>
             <SheetTitle className="text-left text-white mb-4">
-              <span className="sr-only">GCC Insights</span>
+              <span className="sr-only">Brand Logo</span>
               {logoType === 'svg' && logoSvgCode ? (
                 <div
                   className="max-w-24 object-contain [&>svg]:w-full [&>svg]:h-full"
@@ -76,14 +78,14 @@ export function MobileNav({
               ) : logo && typeof logo === 'object' ? (
                 <ImageMedia
                   resource={logo}
-                  alt="GCC Insights"
+                  alt="Brand Logo"
                   imgClassName="w-auto h-auto max-w-24 object-contain"
                   priority
                 />
               ) : (
                 <img
-                  src="/gcc_insights_logo.svg"
-                  alt="GCC Insights"
+                  src="/brand_logo.svg"
+                  alt="Brand Logo"
                   width={96}
                   height={54}
                   className="w-auto h-auto max-w-24 object-contain"
@@ -100,7 +102,7 @@ export function MobileNav({
               </div>
               {/* Mobile Search Bar */}
               <div className="flex flex-col gap-3 px-4">
-                <form action="/search" method="GET" className="relative">
+                <form action={searchAction} method="GET" className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
                   <Input
                     type="search"
@@ -119,7 +121,7 @@ export function MobileNav({
                     {l0.l1Items && l0.l1Items.length > 0 ? (
                       <details className="group">
                         <summary className="flex items-center justify-between py-2 text-base font-medium text-white cursor-pointer list-none">
-                          <CMSLink {...l0.link} className="pointer-events-none" />
+                          <CMSLink {...l0.link} locale={currentLocale} className="pointer-events-none" />
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="16"
@@ -141,7 +143,7 @@ export function MobileNav({
                               {l1.l2Items && l1.l2Items.length > 0 ? (
                                 <details className="group/l1">
                                   <summary className="flex items-center justify-between py-2 text-sm text-slate-300 cursor-pointer list-none">
-                                    <CMSLink {...l1.link} className="pointer-events-none" />
+                                    <CMSLink {...l1.link} locale={currentLocale} className="pointer-events-none" />
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
                                       width="14"
@@ -165,6 +167,7 @@ export function MobileNav({
                                             <summary className="flex items-center justify-between py-1 text-sm text-slate-400 cursor-pointer list-none">
                                               <CMSLink
                                                 {...l2.link}
+                                                locale={currentLocale}
                                                 className="pointer-events-none"
                                               />
                                               <svg
@@ -190,6 +193,7 @@ export function MobileNav({
                                                       <summary className="flex items-center justify-between py-1 text-sm text-slate-500 cursor-pointer list-none">
                                                         <CMSLink
                                                           {...l3.link}
+                                                          locale={currentLocale}
                                                           className="pointer-events-none"
                                                         />
                                                         <svg
@@ -212,6 +216,7 @@ export function MobileNav({
                                                           <div key={idx4} className="py-1">
                                                             <CMSLink
                                                               {...l4.link}
+                                                              locale={currentLocale}
                                                               className="text-sm text-slate-500"
                                                             />
                                                           </div>
@@ -222,6 +227,7 @@ export function MobileNav({
                                                     <div className="py-1">
                                                       <CMSLink
                                                         {...l3.link}
+                                                        locale={currentLocale}
                                                         className="text-sm text-slate-500"
                                                       />
                                                     </div>
@@ -234,6 +240,7 @@ export function MobileNav({
                                           <div className="py-1">
                                             <CMSLink
                                               {...l2.link}
+                                              locale={currentLocale}
                                               className="text-sm text-slate-400"
                                             />
                                           </div>
@@ -244,7 +251,7 @@ export function MobileNav({
                                 </details>
                               ) : (
                                 <div className="py-2">
-                                  <CMSLink {...l1.link} className="text-sm text-slate-300" />
+                                  <CMSLink {...l1.link} locale={currentLocale} className="text-sm text-slate-300" />
                                 </div>
                               )}
                             </div>
@@ -253,7 +260,7 @@ export function MobileNav({
                       </details>
                     ) : (
                       <div className="py-2">
-                        <CMSLink {...l0.link} className="text-base font-medium text-white" />
+                        <CMSLink {...l0.link} locale={currentLocale} className="text-base font-medium text-white" />
                       </div>
                     )}
                   </div>
@@ -267,7 +274,7 @@ export function MobileNav({
               <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-slate-800">
                 {buttons.map((btn, idx) => (
                   <div key={idx} onClick={() => setOpen(false)}>
-                    <CMSLink {...btn.link} className="w-full justify-center" />
+                    <CMSLink {...btn.link} locale={currentLocale} className="w-full justify-center" />
                   </div>
                 ))}
               </div>

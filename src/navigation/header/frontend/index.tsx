@@ -8,6 +8,7 @@ import { LanguageSwitcher } from '@/navigation/header/frontend/LanguageSwitcher'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
 import Image from 'next/image'
+import { formatLocalizedUrl } from '@/utilities/locale'
 
 type HeaderProps = {
   headerData: HeaderType
@@ -19,6 +20,8 @@ export async function HeaderNav({ headerData, siteSetting, currentLocale }: Head
   if (!headerData) return null
 
   const { logo, navLinks, buttons, showSearchBar, logoType, logoSvgCode } = headerData
+  const homeHref = formatLocalizedUrl('/', currentLocale)
+  const searchAction = formatLocalizedUrl('/search', currentLocale)
 
   return (
     <header className="bg-[#0D1B2A] text-[#94a3b8] sticky top-0 left-0 right-0 z-50 w-full border-b border-slate-800">
@@ -28,7 +31,7 @@ export async function HeaderNav({ headerData, siteSetting, currentLocale }: Head
           <div className="flex items-center justify-start gap-10">
             {/* Logo */}
             <div className="shrink-0 flex items-center">
-              <Link href="/" className="flex items-center">
+              <Link href={homeHref} className="flex items-center">
                 {logoType === 'svg' && logoSvgCode ? (
                   <div
                     className="max-w-24 object-contain [&>svg]:w-full [&>svg]:h-full"
@@ -55,7 +58,7 @@ export async function HeaderNav({ headerData, siteSetting, currentLocale }: Head
 
             {/* Center: Desktop Navigation */}
             <div className="flex-1 flex justify-center">
-              <DesktopNav navLinks={navLinks} />
+              <DesktopNav navLinks={navLinks} currentLocale={currentLocale} />
             </div>
           </div>
 
@@ -63,7 +66,7 @@ export async function HeaderNav({ headerData, siteSetting, currentLocale }: Head
           <div className="flex items-center gap-3 sm:gap-4">
             {/* Search Bar */}
             {showSearchBar && (
-              <form action="/search" method="GET" className="hidden xl:flex items-center relative group">
+              <form action={searchAction} method="GET" className="hidden xl:flex items-center relative group">
                 <Search className="absolute left-3 h-4 w-4 text-slate-400 pointer-events-none z-10" />
                 <Input
                   type="search"
@@ -84,7 +87,7 @@ export async function HeaderNav({ headerData, siteSetting, currentLocale }: Head
             {buttons && buttons.length > 0 && (
               <div className="hidden xl:flex items-center gap-3">
                 {buttons.map((btn, idx) => (
-                  <CMSLink key={idx} {...btn.link} />
+                  <CMSLink key={idx} {...btn.link} locale={currentLocale} />
                 ))}
               </div>
             )}

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { Page } from '@/payload-types'
+import { formatLocalizedUrl, getLocaleFromPathname, parseLocalePath } from '@/utilities/locale'
 
 type NavLinkProps = {
   link: {
@@ -21,40 +22,41 @@ type NavLinkProps = {
   activeClassName?: string
   /** When true, applies active styling based on current route. Used only in header nav. */
   showActiveState?: boolean
+  locale?: string | null
 }
 
-export function NavLink({ link, className, activeClassName, showActiveState = false }: NavLinkProps) {
+export function NavLink({
+  link,
+  className,
+  activeClassName,
+  showActiveState = false,
+  locale: localeFromProps,
+}: NavLinkProps) {
   const pathname = usePathname()
+  const activeLocale = localeFromProps || getLocaleFromPathname(pathname)
   const { type, newTab, reference, url, label } = link
 
-  let href = '#'
+  let rawHref = '#'
   if (type === 'custom' && url) {
-    href = url
+    rawHref = url
   } else if (type === 'reference' && reference?.value) {
     const doc = reference.value as Page
-    href = doc.fullPath || '#'
+    rawHref = doc.fullPath || '#'
   }
 
-  const safeHref = href && href.trim() !== '' ? href : '#'
-
+  const safeHref = formatLocalizedUrl(rawHref, activeLocale)
   const newTabProps = newTab ? { target: '_blank' as const, rel: 'noopener noreferrer' } : {}
 
-  // Determine if this link is the active page
-  const isActive = showActiveState && (
-    safeHref === pathname ||
-    (safeHref === '/' && pathname === '/') ||
-    (safeHref !== '/' && pathname.startsWith(safeHref))
-  )
+  const currentCleanPath = parseLocalePath(pathname).cleanPath
+  const targetCleanPath = parseLocalePath(safeHref).cleanPath
+
+  const isActive =
+    showActiveState &&
+    (targetCleanPath === currentCleanPath ||
+      (targetCleanPath !== '/' && currentCleanPath.startsWith(targetCleanPath)))
 
   return (
-    <Link
-      href={safeHref}
-      className={cn(
-        className,
-        isActive && activeClassName,
-      )}
-      {...newTabProps}
-    >
+    <Link href={safeHref} className={cn(className, isActive && activeClassName)} {...newTabProps}>
       {label}
     </Link>
   )

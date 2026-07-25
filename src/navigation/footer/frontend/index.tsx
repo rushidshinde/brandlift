@@ -5,18 +5,22 @@ import { Footer, GlobalSetting } from '@/payload-types'
 import { ImageMedia } from '@/components/Media/ImageMedia'
 import { CMSLink } from '@/components/Link'
 import BottomBar from '@/navigation/footer/component/bottomBar'
+import { formatLocalizedUrl } from '@/utilities/locale'
 
 type FooterProps = {
   footerData: Footer
   siteSetting?: GlobalSetting
+  currentLocale?: string
 }
 
 function FooterLinkColumn({
   heading,
   links,
+  currentLocale,
 }: {
   heading: string
   links: NonNullable<NonNullable<Footer['columns']>[number]['links']>
+  currentLocale?: string
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -28,6 +32,7 @@ function FooterLinkColumn({
           <li key={idx}>
              <CMSLink 
                {...linkItem.link} 
+               locale={currentLocale}
                className="text-sm text-slate-400 hover:text-primary transition-colors" 
              />
           </li>
@@ -37,7 +42,7 @@ function FooterLinkColumn({
   )
 }
 
-export function FooterNav({ footerData, siteSetting }: FooterProps) {
+export function FooterNav({ footerData, siteSetting, currentLocale }: FooterProps) {
   if (!footerData) return null
 
   const {
@@ -56,6 +61,7 @@ export function FooterNav({ footerData, siteSetting }: FooterProps) {
   } = footerData
 
   const social = siteSetting?.social
+  const homeHref = formatLocalizedUrl('/', currentLocale)
 
   return (
     <footer className="bg-[#0D1B2A] border-t-2 border-primary">
@@ -66,7 +72,7 @@ export function FooterNav({ footerData, siteSetting }: FooterProps) {
           {/* Brand column */}
           <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
             {/* Logo */}
-            <Link href="/" className="inline-block">
+            <Link href={homeHref} className="inline-block">
               {logoType === 'svg' && logoSvgCode ? (
                 <div
                   className="h-10 object-contain [&>svg]:w-auto"
@@ -110,7 +116,12 @@ export function FooterNav({ footerData, siteSetting }: FooterProps) {
 
           {/* Link columns */}
           {columns?.map((col, idx) => (
-            <FooterLinkColumn key={idx} heading={col.heading} links={col.links || []} />
+            <FooterLinkColumn
+              key={idx}
+              heading={col.heading}
+              links={col.links || []}
+              currentLocale={currentLocale}
+            />
           ))}
 
           {/* Social Links from Global Settings */}

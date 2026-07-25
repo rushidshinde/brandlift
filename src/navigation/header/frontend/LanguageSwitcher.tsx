@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Check, ChevronDown } from 'lucide-react'
 import {
   DropdownMenu,
@@ -13,8 +13,9 @@ import {
 import { Button } from '@/components/ui/button'
 
 import { setLocaleCookie } from '@/actions/locale'
+import { formatLocalizedUrl, parseLocalePath, type TypedLocale } from '@/utilities/locale'
 
-export type LocaleCode = 'en-IN' | 'en-US' | 'es-ES'
+export type LocaleCode = TypedLocale
 
 export const LOCALES: { code: LocaleCode; label: string; flagUrl: string; alt: string }[] = [
   { code: 'en-IN', label: 'English', flagUrl: '/flags/Flag_of_India.svg', alt: 'India' },
@@ -29,10 +30,15 @@ type LanguageSwitcherProps = {
 
 export function LanguageSwitcher({ currentLocale = 'en-IN', className }: LanguageSwitcherProps) {
   const router = useRouter()
+  const pathname = usePathname()
   const activeLocale = LOCALES.find((l) => l.code === currentLocale) || LOCALES[0]
 
   const handleLocaleChange = async (newLocale: LocaleCode) => {
     if (newLocale === currentLocale) return
+
+    // Calculate new localized URL path
+    const { cleanPath } = parseLocalePath(pathname)
+    const newTargetUrl = formatLocalizedUrl(cleanPath, newLocale)
 
     // Set cookie on client
     document.cookie = `payload_locale=${newLocale}; path=/; max-age=31536000; SameSite=Lax`
@@ -43,7 +49,8 @@ export function LanguageSwitcher({ currentLocale = 'en-IN', className }: Languag
     // Update client HTML lang attribute
     document.documentElement.lang = newLocale
 
-    // Refresh server components
+    // Push new route and refresh components
+    router.push(newTargetUrl)
     router.refresh()
   }
 
