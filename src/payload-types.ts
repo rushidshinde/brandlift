@@ -72,6 +72,7 @@ export interface Config {
     pages: Page;
     redirects: Redirect;
     'payload-kv': PayloadKv;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -83,6 +84,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -108,7 +110,13 @@ export interface Config {
   };
   user: User;
   jobs: {
-    tasks: unknown;
+    tasks: {
+      schedulePublish: TaskSchedulePublish;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
@@ -182,18 +190,380 @@ export interface Media {
 export interface Page {
   id: number;
   title: string;
+  hero: {
+    type: 'none' | 'slider' | 'highImpact' | 'mediumImpact' | 'lowImpact';
+    heroFieldsSlider?: {
+      slide?:
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?: {
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null;
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+                    /**
+                     * Choose the size of the link button.
+                     */
+                    size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+                    /**
+                     * Optionally attach an icon to this link.
+                     */
+                    iconType?: ('none' | 'lucide' | 'media') | null;
+                    /**
+                     * Select a built-in icon to display.
+                     */
+                    iconName?:
+                      | (
+                          | 'ArrowRight'
+                          | 'ArrowLeft'
+                          | 'ArrowUp'
+                          | 'ArrowDown'
+                          | 'ExternalLink'
+                          | 'Download'
+                          | 'Upload'
+                          | 'Plus'
+                          | 'Minus'
+                          | 'Check'
+                          | 'X'
+                          | 'Mail'
+                          | 'Phone'
+                          | 'Search'
+                          | 'Settings'
+                          | 'Star'
+                          | 'Heart'
+                          | 'Share'
+                          | 'Trash'
+                          | 'Edit'
+                          | 'Eye'
+                          | 'Link'
+                          | 'Globe'
+                          | 'User'
+                          | 'Users'
+                          | 'Calendar'
+                          | 'Clock'
+                          | 'MapPin'
+                          | 'Info'
+                          | 'AlertCircle'
+                          | 'ChevronRight'
+                          | 'ChevronLeft'
+                          | 'ChevronRightCircle'
+                          | 'ChevronLeftCircle'
+                          | 'Play'
+                        )
+                      | null;
+                    /**
+                     * Upload an SVG or image to use as the icon.
+                     */
+                    iconUpload?: (number | null) | Media;
+                    iconPosition?: ('before' | 'after') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            alignment: 'center' | 'left' | 'right';
+            media: number | Media;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * uncheck to disable autoplay.
+       */
+      autoplay: boolean;
+      /**
+       * check to show time counter on bottom left corner.
+       */
+      timeCount?: boolean | null;
+      /**
+       * Add delay time in seconds.
+       */
+      delay?: number | null;
+    };
+    heroFields?: {
+      richText?: {
+        root: {
+          type: string;
+          children: {
+            type: any;
+            version: number;
+            [k: string]: unknown;
+          }[];
+          direction: ('ltr' | 'rtl') | null;
+          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+          indent: number;
+          version: number;
+        };
+        [k: string]: unknown;
+      } | null;
+      links?:
+        | {
+            link: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?: {
+                relationTo: 'pages';
+                value: number | Page;
+              } | null;
+              url?: string | null;
+              label: string;
+              /**
+               * Choose how the link should be rendered.
+               */
+              appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+              /**
+               * Choose the size of the link button.
+               */
+              size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+              /**
+               * Optionally attach an icon to this link.
+               */
+              iconType?: ('none' | 'lucide' | 'media') | null;
+              /**
+               * Select a built-in icon to display.
+               */
+              iconName?:
+                | (
+                    | 'ArrowRight'
+                    | 'ArrowLeft'
+                    | 'ArrowUp'
+                    | 'ArrowDown'
+                    | 'ExternalLink'
+                    | 'Download'
+                    | 'Upload'
+                    | 'Plus'
+                    | 'Minus'
+                    | 'Check'
+                    | 'X'
+                    | 'Mail'
+                    | 'Phone'
+                    | 'Search'
+                    | 'Settings'
+                    | 'Star'
+                    | 'Heart'
+                    | 'Share'
+                    | 'Trash'
+                    | 'Edit'
+                    | 'Eye'
+                    | 'Link'
+                    | 'Globe'
+                    | 'User'
+                    | 'Users'
+                    | 'Calendar'
+                    | 'Clock'
+                    | 'MapPin'
+                    | 'Info'
+                    | 'AlertCircle'
+                    | 'ChevronRight'
+                    | 'ChevronLeft'
+                    | 'ChevronRightCircle'
+                    | 'ChevronLeftCircle'
+                    | 'Play'
+                  )
+                | null;
+              /**
+               * Upload an SVG or image to use as the icon.
+               */
+              iconUpload?: (number | null) | Media;
+              iconPosition?: ('before' | 'after') | null;
+            };
+            id?: string | null;
+          }[]
+        | null;
+      alignment: 'center' | 'left' | 'right';
+      media?: (number | null) | Media;
+    };
+  };
+  layout: ContentBlock[];
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  advanced: {
+    /**
+     * Add structured data markup for search engines. Each schema should be valid JSON-LD.
+     */
+    schemas?:
+      | {
+          /**
+           * Descriptive name for this schema (e.g., 'Organization', 'Article', 'Product')
+           */
+          name: string;
+          /**
+           * Valid JSON-LD structured data markup
+           */
+          schema: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Controls how search engines crawl and index this page.
+     */
+    robots: {
+      index: boolean;
+      follow: boolean;
+    };
+    canonical?: string | null;
+    navigation: {
+      /**
+       * Check this to disable the Header Navigation Menu on page
+       */
+      disableHeader: boolean;
+    };
+  };
+  publishedAt?: string | null;
+  /**
+   * Each segment represents a part of the URL path. For example: ["services", "seo"] creates /services/seo
+   */
+  segments?:
+    | {
+        label: string;
+        segment: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
   /**
-   * Autogenerated full path based on the slug.
+   * Auto-generated full path from segments and slug
    */
-  fullPath?: string | null;
+  fullPath: string;
+  /**
+   * Check this to make this page the homepage. Only one page can be the homepage.
+   */
+  homepage: boolean;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContentBlock".
+ */
+export interface ContentBlock {
+  columns?:
+    | {
+        size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
+        richText?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        enableLink?: boolean | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+          /**
+           * Choose the size of the link button.
+           */
+          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          /**
+           * Optionally attach an icon to this link.
+           */
+          iconType?: ('none' | 'lucide' | 'media') | null;
+          /**
+           * Select a built-in icon to display.
+           */
+          iconName?:
+            | (
+                | 'ArrowRight'
+                | 'ArrowLeft'
+                | 'ArrowUp'
+                | 'ArrowDown'
+                | 'ExternalLink'
+                | 'Download'
+                | 'Upload'
+                | 'Plus'
+                | 'Minus'
+                | 'Check'
+                | 'X'
+                | 'Mail'
+                | 'Phone'
+                | 'Search'
+                | 'Settings'
+                | 'Star'
+                | 'Heart'
+                | 'Share'
+                | 'Trash'
+                | 'Edit'
+                | 'Eye'
+                | 'Link'
+                | 'Globe'
+                | 'User'
+                | 'Users'
+                | 'Calendar'
+                | 'Clock'
+                | 'MapPin'
+                | 'Info'
+                | 'AlertCircle'
+                | 'ChevronRight'
+                | 'ChevronLeft'
+                | 'ChevronRightCircle'
+                | 'ChevronLeftCircle'
+                | 'Play'
+              )
+            | null;
+          /**
+           * Upload an SVG or image to use as the icon.
+           */
+          iconUpload?: (number | null) | Media;
+          iconPosition?: ('before' | 'after') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'content';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -232,6 +602,98 @@ export interface PayloadKv {
     | number
     | boolean
     | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+  id: number;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'schedulePublish';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'schedulePublish') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -345,12 +807,154 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
+  hero?:
+    | T
+    | {
+        type?: T;
+        heroFieldsSlider?:
+          | T
+          | {
+              slide?:
+                | T
+                | {
+                    richText?: T;
+                    links?:
+                      | T
+                      | {
+                          link?:
+                            | T
+                            | {
+                                type?: T;
+                                newTab?: T;
+                                reference?: T;
+                                url?: T;
+                                label?: T;
+                                appearance?: T;
+                                size?: T;
+                                iconType?: T;
+                                iconName?: T;
+                                iconUpload?: T;
+                                iconPosition?: T;
+                              };
+                          id?: T;
+                        };
+                    alignment?: T;
+                    media?: T;
+                    id?: T;
+                  };
+              autoplay?: T;
+              timeCount?: T;
+              delay?: T;
+            };
+        heroFields?:
+          | T
+          | {
+              richText?: T;
+              links?:
+                | T
+                | {
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          label?: T;
+                          appearance?: T;
+                          size?: T;
+                          iconType?: T;
+                          iconName?: T;
+                          iconUpload?: T;
+                          iconPosition?: T;
+                        };
+                    id?: T;
+                  };
+              alignment?: T;
+              media?: T;
+            };
+      };
+  layout?:
+    | T
+    | {
+        content?: T | ContentBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  advanced?:
+    | T
+    | {
+        schemas?:
+          | T
+          | {
+              name?: T;
+              schema?: T;
+              id?: T;
+            };
+        robots?:
+          | T
+          | {
+              index?: T;
+              follow?: T;
+            };
+        canonical?: T;
+        navigation?:
+          | T
+          | {
+              disableHeader?: T;
+            };
+      };
+  publishedAt?: T;
+  segments?:
+    | T
+    | {
+        label?: T;
+        segment?: T;
+        id?: T;
+      };
   generateSlug?: T;
   slug?: T;
   fullPath?: T;
+  homepage?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContentBlock_select".
+ */
+export interface ContentBlockSelect<T extends boolean = true> {
+  columns?:
+    | T
+    | {
+        size?: T;
+        richText?: T;
+        enableLink?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+              size?: T;
+              iconType?: T;
+              iconName?: T;
+              iconUpload?: T;
+              iconPosition?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -375,6 +979,37 @@ export interface RedirectsSelect<T extends boolean = true> {
 export interface PayloadKvSelect<T extends boolean = true> {
   key?: T;
   data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1069,6 +1704,23 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSchedulePublish".
+ */
+export interface TaskSchedulePublish {
+  input: {
+    type?: ('publish' | 'unpublish') | null;
+    locale?: string | null;
+    doc?: {
+      relationTo: 'pages';
+      value: number | Page;
+    } | null;
+    global?: string | null;
+    user?: (number | null) | User;
+  };
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
