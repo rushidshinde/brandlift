@@ -27,11 +27,7 @@ const generateSitemap = async (): Promise<MetadataRoute.Sitemap> => {
       select: {
         fullPath: true,
         updatedAt: true,
-      },
-      where: {
-        'advanced.robots.index': {
-          equals: true,
-        },
+        advanced: true,
       },
       sort: 'createdAt',
     })
@@ -44,13 +40,15 @@ const generateSitemap = async (): Promise<MetadataRoute.Sitemap> => {
       }),
     )
 
-    const pagesSitemap = (pages?.docs || []).flatMap((doc) =>
-      getSitemapEntriesForRoute({
-        cleanPath: doc.fullPath || '/',
-        lastModified: doc.updatedAt ? new Date(doc.updatedAt) : new Date(),
-        serverURL,
-      }),
-    )
+    const pagesSitemap = (pages?.docs || [])
+      .filter((doc) => doc.advanced?.robots?.index !== false)
+      .flatMap((doc) =>
+        getSitemapEntriesForRoute({
+          cleanPath: doc.fullPath || '/',
+          lastModified: doc.updatedAt ? new Date(doc.updatedAt) : new Date(),
+          serverURL,
+        }),
+      )
 
     return [...pagesSitemap, ...staticRoutes]
   } else {
