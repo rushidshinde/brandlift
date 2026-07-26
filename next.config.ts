@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    localPatterns: [
+      {
+        pathname: '/api/media/file/**'
+      },
+    ],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
