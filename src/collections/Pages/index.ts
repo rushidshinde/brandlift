@@ -24,6 +24,7 @@ import { MediumImpactHero } from '@/heros/MediumImpact/config'
 import { LowImpactHero } from '@/heros/LowImpact/config'
 import { SliderHero } from '@/heros/SliderHero/config'
 import { BrandLiftHero } from '@/heros/BrandLiftHero/config'
+import { TrustedBy } from '@/blocks/TrustedBy/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -79,7 +80,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content],
+              blocks: [BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy],
               localized: true,
               required: true,
               admin: {

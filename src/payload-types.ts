@@ -197,6 +197,7 @@ export interface Page {
     | LowImpactHeroBlock
     | SliderHeroBlock
     | ContentBlock
+    | TrustedByBlock
   )[];
   meta?: {
     title?: string | null;
@@ -834,6 +835,40 @@ export interface ContentBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TrustedByBlock".
+ */
+export interface TrustedByBlock {
+  heading?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  logos?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Duration in seconds for one full marquee loop. Lower value = faster.
+   */
+  speed?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'trustedBy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1083,6 +1118,7 @@ export interface PagesSelect<T extends boolean = true> {
         lowImpactHero?: T | LowImpactHeroBlockSelect<T>;
         sliderHero?: T | SliderHeroBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
+        trustedBy?: T | TrustedByBlockSelect<T>;
       };
   meta?:
     | T
@@ -1301,6 +1337,22 @@ export interface ContentBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TrustedByBlock_select".
+ */
+export interface TrustedByBlockSelect<T extends boolean = true> {
+  heading?: T;
+  logos?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  speed?: T;
   id?: T;
   blockName?: T;
 }
