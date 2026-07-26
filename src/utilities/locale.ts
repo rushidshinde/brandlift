@@ -154,6 +154,28 @@ export function getLocalizedCanonicalAndAlternates(
   }
 }
 
+export interface SitemapRouteOptions {
+  cleanPath: string
+  lastModified?: Date
+  serverURL: string
+  pageType?: string
+  changeFrequency?: string
+  priority?: number | string
+  status?: 'Indexable' | 'Noindex'
+}
+
+export interface RawSitemapEntry {
+  url: string
+  lastModified?: Date
+  pageType?: string
+  changeFrequency?: string
+  priority?: number | string
+  status?: 'Indexable' | 'Noindex'
+  alternates?: {
+    languages?: Record<string, string>
+  }
+}
+
 /**
  * Helper to generate sitemap entries for a route.
  */
@@ -161,19 +183,20 @@ export function getSitemapEntriesForRoute({
   cleanPath,
   lastModified,
   serverURL,
-}: {
-  cleanPath: string
-  lastModified?: Date
-  serverURL: string
-}): Array<{
-  url: string
-  lastModified?: Date
-  alternates?: {
-    languages?: Record<string, string>
-  }
-}> {
+  pageType,
+  changeFrequency,
+  priority,
+  status = 'Indexable',
+}: SitemapRouteOptions): RawSitemapEntry[] {
   const baseUrl = serverURL.replace(/\/$/, '')
   const normCleanPath = parseLocalePath(cleanPath || '/').cleanPath
+
+  const defaultMeta = {
+    pageType: pageType || (normCleanPath === '/' ? 'Homepage' : 'Page'),
+    changeFrequency: changeFrequency || (normCleanPath === '/' ? 'weekly' : 'monthly'),
+    priority: priority !== undefined ? priority : (normCleanPath === '/' ? 1.0 : 0.8),
+    status,
+  }
 
   // Single locale mode: emit 1 entry for default route without alternates
   if (!HAS_MULTIPLE_LOCALES) {
@@ -182,6 +205,7 @@ export function getSitemapEntriesForRoute({
       {
         url: `${baseUrl}${defaultPath}`,
         lastModified: lastModified || new Date(),
+        ...defaultMeta,
       },
     ]
   }
@@ -201,6 +225,7 @@ export function getSitemapEntriesForRoute({
     return {
       url: `${baseUrl}${locPath}`,
       lastModified: lastModified || new Date(),
+      ...defaultMeta,
       alternates: {
         languages,
       },

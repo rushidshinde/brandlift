@@ -65,3 +65,23 @@ That's it! The Docker instance will help you get up and running quickly while al
 ## Questions
 
 If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+
+
+
+
+
+pg_dump ^
+  --data-only ^
+  --no-owner ^
+  --no-privileges ^
+  --dbname="postgres://postgres:Rushi%40123@localhost:5432/brandlift" ^
+  --file="brandlift-data-backup.dump" ^
+  --format=custom
+  
+  
+  pg_restore ^
+  --verbose ^
+  --no-owner ^
+  --no-privileges ^
+  --dbname="postgres://postgres:Rushi%40123@localhost:5432/brandlift" ^
+  brandlift-data-backup.dump
