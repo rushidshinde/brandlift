@@ -853,12 +853,7 @@ export interface TrustedByBlock {
     };
     [k: string]: unknown;
   } | null;
-  logos?:
-    | {
-        image: number | Media;
-        id?: string | null;
-      }[]
-    | null;
+  logos?: (number | Media)[] | null;
   /**
    * Duration in seconds for one full marquee loop. Lower value = faster.
    */
@@ -1346,12 +1341,7 @@ export interface ContentBlockSelect<T extends boolean = true> {
  */
 export interface TrustedByBlockSelect<T extends boolean = true> {
   heading?: T;
-  logos?:
-    | T
-    | {
-        image?: T;
-        id?: T;
-      };
+  logos?: T;
   speed?: T;
   id?: T;
   blockName?: T;

@@ -33,22 +33,10 @@ export const TrustedBy: Block = {
     },
     {
       name: 'logos',
-      type: 'array',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
       label: 'Logos',
-      dbName: 'tr_by_logos',
-      labels: {
-        singular: 'Logo',
-        plural: 'Logos',
-      },
-      fields: [
-        {
-          name: 'image',
-          type: 'upload',
-          relationTo: 'media',
-          required: true,
-          label: 'Logo Image',
-        },
-      ],
     },
     {
       name: 'speed',

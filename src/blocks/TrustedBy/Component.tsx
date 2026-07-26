@@ -8,10 +8,7 @@ import RichText from '@/components/RichText'
 
 export interface TrustedByBlockProps {
   heading?: DefaultTypedEditorState | null
-  logos?: Array<{
-    image?: MediaType | number | null
-    id?: string | null
-  }> | null
+  logos?: Array<MediaType | number> | null
   speed?: number | null
 }
 
@@ -20,7 +17,7 @@ export const TrustedByBlock: React.FC<TrustedByBlockProps> = ({
   logos,
   speed = 25,
 }) => {
-  const logoItems = Array.isArray(logos) ? logos.filter((item) => Boolean(item.image)) : []
+  const logoItems = Array.isArray(logos) ? logos.filter((item) => Boolean(item)) : []
 
   // Calculate animation duration
   const animationDuration = `${speed || 25}s`
@@ -43,14 +40,14 @@ export const TrustedByBlock: React.FC<TrustedByBlockProps> = ({
               {/* Group 1 */}
               <div className="flex shrink-0 items-center gap-12 md:gap-20 pr-12 md:pr-20">
                 {logoItems.map((item, idx) => (
-                  <LogoItem key={`g1-${idx}`} item={item} />
+                  <LogoItem key={`g1-${idx}`} media={item} />
                 ))}
               </div>
 
               {/* Group 2 (identical duplicate for seamless infinite loop) */}
               <div className="flex shrink-0 items-center gap-12 md:gap-20 pr-12 md:pr-20" aria-hidden="true">
                 {logoItems.map((item, idx) => (
-                  <LogoItem key={`g2-${idx}`} item={item} />
+                  <LogoItem key={`g2-${idx}`} media={item} />
                 ))}
               </div>
             </div>
@@ -80,20 +77,18 @@ export const TrustedByBlock: React.FC<TrustedByBlockProps> = ({
 }
 
 function LogoItem({
-  item,
+  media,
 }: {
-  item: {
-    image?: MediaType | number | null
-  }
+  media: MediaType | number | null
 }) {
-  if (!item.image || typeof item.image !== 'object') return null
+  if (!media || typeof media !== 'object') return null
 
-  const altText = item.image.alt || 'Partner Logo'
+  const altText = media.alt || 'Partner Logo'
 
   return (
     <div className="flex items-center justify-center shrink-0">
       <ImageMedia
-        resource={item.image}
+        resource={media}
         alt={altText}
         imgClassName="h-8 max-h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
       />
