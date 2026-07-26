@@ -198,6 +198,7 @@ export interface Page {
     | SliderHeroBlock
     | ContentBlock
     | TrustedByBlock
+    | AboutBlock
   )[];
   meta?: {
     title?: string | null;
@@ -864,6 +865,105 @@ export interface TrustedByBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBlock".
+ */
+export interface AboutBlock {
+  badgeText?: string | null;
+  heading: string;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  link: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?: {
+      relationTo: 'pages';
+      value: number | Page;
+    } | null;
+    url?: string | null;
+    label: string;
+    /**
+     * Choose how the link should be rendered.
+     */
+    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+    /**
+     * Choose the size of the link button.
+     */
+    size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+    /**
+     * Optionally attach an icon to this link.
+     */
+    iconType?: ('none' | 'lucide' | 'media') | null;
+    /**
+     * Select a built-in icon to display.
+     */
+    iconName?:
+      | (
+          | 'ArrowRight'
+          | 'ArrowLeft'
+          | 'ArrowUp'
+          | 'ArrowDown'
+          | 'ArrowDownLeft'
+          | 'ArrowDownRight'
+          | 'ArrowUpLeft'
+          | 'ArrowUpRight'
+          | 'ExternalLink'
+          | 'Download'
+          | 'Upload'
+          | 'Plus'
+          | 'Minus'
+          | 'Check'
+          | 'X'
+          | 'Mail'
+          | 'Phone'
+          | 'Search'
+          | 'Settings'
+          | 'Star'
+          | 'Heart'
+          | 'Share'
+          | 'Trash'
+          | 'Edit'
+          | 'Eye'
+          | 'Link'
+          | 'Globe'
+          | 'User'
+          | 'Users'
+          | 'Calendar'
+          | 'Clock'
+          | 'MapPin'
+          | 'Info'
+          | 'AlertCircle'
+          | 'ChevronRight'
+          | 'ChevronLeft'
+          | 'ChevronRightCircle'
+          | 'ChevronLeftCircle'
+          | 'Play'
+        )
+      | null;
+    /**
+     * Upload an SVG or image to use as the icon.
+     */
+    iconUpload?: (number | null) | Media;
+    iconPosition?: ('before' | 'after') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'about';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1114,6 +1214,7 @@ export interface PagesSelect<T extends boolean = true> {
         sliderHero?: T | SliderHeroBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         trustedBy?: T | TrustedByBlockSelect<T>;
+        about?: T | AboutBlockSelect<T>;
       };
   meta?:
     | T
@@ -1343,6 +1444,32 @@ export interface TrustedByBlockSelect<T extends boolean = true> {
   heading?: T;
   logos?: T;
   speed?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBlock_select".
+ */
+export interface AboutBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  heading?: T;
+  description?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+        appearance?: T;
+        size?: T;
+        iconType?: T;
+        iconName?: T;
+        iconUpload?: T;
+        iconPosition?: T;
+      };
   id?: T;
   blockName?: T;
 }
