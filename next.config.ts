@@ -10,9 +10,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    qualities: [75, 100],
     localPatterns: [
       {
-        pathname: '/api/media/file/**'
+        pathname: '/api/media/file/**',
       },
     ],
   },
