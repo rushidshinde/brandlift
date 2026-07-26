@@ -190,7 +190,14 @@ export interface Media {
 export interface Page {
   id: number;
   title: string;
-  layout: (HighImpactHeroBlock | MediumImpactHeroBlock | LowImpactHeroBlock | SliderHeroBlock | ContentBlock)[];
+  layout: (
+    | BrandLiftHeroBlock
+    | HighImpactHeroBlock
+    | MediumImpactHeroBlock
+    | LowImpactHeroBlock
+    | SliderHeroBlock
+    | ContentBlock
+  )[];
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -262,6 +269,111 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BrandLiftHeroBlock".
+ */
+export interface BrandLiftHeroBlock {
+  badgeText?: string | null;
+  showBadgeIcon?: boolean | null;
+  badgeIconType?: ('default' | 'media' | 'svg') | null;
+  badgeIconMedia?: (number | null) | Media;
+  badgeIconSvg?: string | null;
+  title: string;
+  titleHighlight?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  ctaLink: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?: {
+      relationTo: 'pages';
+      value: number | Page;
+    } | null;
+    url?: string | null;
+    label: string;
+    /**
+     * Choose how the link should be rendered.
+     */
+    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+    /**
+     * Choose the size of the link button.
+     */
+    size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+    /**
+     * Optionally attach an icon to this link.
+     */
+    iconType?: ('none' | 'lucide' | 'media') | null;
+    /**
+     * Select a built-in icon to display.
+     */
+    iconName?:
+      | (
+          | 'ArrowRight'
+          | 'ArrowLeft'
+          | 'ArrowUp'
+          | 'ArrowDown'
+          | 'ArrowDownLeft'
+          | 'ArrowDownRight'
+          | 'ArrowUpLeft'
+          | 'ArrowUpRight'
+          | 'ExternalLink'
+          | 'Download'
+          | 'Upload'
+          | 'Plus'
+          | 'Minus'
+          | 'Check'
+          | 'X'
+          | 'Mail'
+          | 'Phone'
+          | 'Search'
+          | 'Settings'
+          | 'Star'
+          | 'Heart'
+          | 'Share'
+          | 'Trash'
+          | 'Edit'
+          | 'Eye'
+          | 'Link'
+          | 'Globe'
+          | 'User'
+          | 'Users'
+          | 'Calendar'
+          | 'Clock'
+          | 'MapPin'
+          | 'Info'
+          | 'AlertCircle'
+          | 'ChevronRight'
+          | 'ChevronLeft'
+          | 'ChevronRightCircle'
+          | 'ChevronLeftCircle'
+          | 'Play'
+        )
+      | null;
+    /**
+     * Upload an SVG or image to use as the icon.
+     */
+    iconUpload?: (number | null) | Media;
+    iconPosition?: ('before' | 'after') | null;
+  };
+  media?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'brandLiftHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -965,6 +1077,7 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        brandLiftHero?: T | BrandLiftHeroBlockSelect<T>;
         highImpactHero?: T | HighImpactHeroBlockSelect<T>;
         mediumImpactHero?: T | MediumImpactHeroBlockSelect<T>;
         lowImpactHero?: T | LowImpactHeroBlockSelect<T>;
@@ -1017,6 +1130,38 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BrandLiftHeroBlock_select".
+ */
+export interface BrandLiftHeroBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  showBadgeIcon?: T;
+  badgeIconType?: T;
+  badgeIconMedia?: T;
+  badgeIconSvg?: T;
+  title?: T;
+  titleHighlight?: T;
+  description?: T;
+  ctaLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+        appearance?: T;
+        size?: T;
+        iconType?: T;
+        iconName?: T;
+        iconUpload?: T;
+        iconPosition?: T;
+      };
+  media?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

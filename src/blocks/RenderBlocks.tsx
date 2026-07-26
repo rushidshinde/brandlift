@@ -6,16 +6,18 @@ import { HighImpactHero } from '@/heros/HighImpact'
 import { MediumImpactHero } from '@/heros/MediumImpact'
 import { LowImpactHero } from '@/heros/LowImpact'
 import { SliderHero } from '@/heros/SliderHero'
+import { BrandLiftHero } from '@/heros/BrandLiftHero'
 
 const blockComponents = {
   content: ContentBlock,
+  brandLiftHero: BrandLiftHero,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,
   sliderHero: SliderHero,
 }
 
-const heroBlockTypes = ['highImpactHero', 'mediumImpactHero', 'lowImpactHero', 'sliderHero']
+const heroBlockTypes = ['brandLiftHero', 'highImpactHero', 'mediumImpactHero', 'lowImpactHero', 'sliderHero']
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
