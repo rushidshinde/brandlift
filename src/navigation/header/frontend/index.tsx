@@ -8,20 +8,27 @@ import { LanguageSwitcher } from '@/navigation/header/frontend/LanguageSwitcher'
 import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
 import Image from 'next/image'
-import { formatLocalizedUrl } from '@/utilities/locale'
+import { formatLocalizedUrl, type TypedLocale } from '@/utilities/locale'
+import { getActiveLocale } from '@/utilities/getActiveLocale'
+import { getCachedHeaderNav } from '@/utilities/getGlobals'
+
 
 type HeaderProps = {
-  headerData: HeaderType
+  headerData?: HeaderType
   siteSetting?: GlobalSetting
-  currentLocale?: string
+  currentLocale?: TypedLocale
 }
 
-export async function HeaderNav({ headerData, siteSetting, currentLocale }: HeaderProps) {
+export async function HeaderNav({ headerData: initialHeaderData, siteSetting, currentLocale }: HeaderProps = {}) {
+  const activeLocale = currentLocale || (await getActiveLocale())
+  const headerData: HeaderType = initialHeaderData || (await getCachedHeaderNav(activeLocale))
+
   if (!headerData) return null
 
   const { logo, navLinks, buttons, showSearchBar, logoType, logoSvgCode } = headerData
-  const homeHref = formatLocalizedUrl('/', currentLocale)
-  const searchAction = formatLocalizedUrl('/search', currentLocale)
+  const homeHref = formatLocalizedUrl('/', activeLocale)
+  const searchAction = formatLocalizedUrl('/search', activeLocale)
+
 
   return (
     <header className="bg-[#0D1B2A] text-[#94a3b8] sticky top-0 left-0 right-0 z-50 w-full border-b border-slate-800">

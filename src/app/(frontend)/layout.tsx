@@ -1,33 +1,15 @@
 import React from 'react'
 import '@/app/(frontend)/globals.css'
 import { Playfair_Display, Montserrat } from 'next/font/google'
-import { cookies, headers } from 'next/headers'
-import { HeaderNav } from '@/navigation/header/frontend'
-import { getCachedFooterNav, getCachedGlobalSettings, getCachedHeaderNav, type TypedLocale } from '@/utilities/getGlobals'
-import { Footer, GlobalSetting, Header } from '@/payload-types'
+import { getCachedFooterNav, getCachedGlobalSettings, type TypedLocale } from '@/utilities/getGlobals'
+import { Footer, GlobalSetting } from '@/payload-types'
 import { FooterNav } from '@/navigation/footer/frontend'
 import JsonLd from '@/utilities/jsonLd'
 import { Metadata } from 'next'
 import { getServerSideURL } from '@/utilities/getURL'
-import { DEFAULT_LOCALE, isSupportedLocale, getLocalizedCanonicalAndAlternates } from '@/utilities/locale'
+import { getLocalizedCanonicalAndAlternates } from '@/utilities/locale'
+import { getActiveLocale } from '@/utilities/getActiveLocale'
 
-async function getActiveLocale(): Promise<TypedLocale> {
-  try {
-    const headerList = await headers()
-    const headerLocale = headerList.get('x-payload-locale') as TypedLocale
-    if (isSupportedLocale(headerLocale)) {
-      return headerLocale
-    }
-    const cookieStore = await cookies()
-    const val = cookieStore.get('payload_locale')?.value as TypedLocale
-    if (isSupportedLocale(val)) {
-      return val
-    }
-  } catch {
-    // Fall back during static page generation / prerender
-  }
-  return DEFAULT_LOCALE
-}
 
 const fontheading = Playfair_Display({
   weight: ['400', '500', '600', '700', '800', '900'],
@@ -171,13 +153,6 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-
-async function HeaderWrapper() {
-  const currentLocale = await getActiveLocale()
-  const headerData: Header = await getCachedHeaderNav(currentLocale)
-  return <HeaderNav headerData={headerData} currentLocale={currentLocale} />
-}
-
 async function FooterWrapper() {
   const currentLocale = await getActiveLocale()
   const footerData: Footer = await getCachedFooterNav(currentLocale)
@@ -200,10 +175,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${fontheading.className} ${fontss.className} antialiased`}>
-        <React.Suspense fallback={null}>
-          <HeaderWrapper />
-        </React.Suspense>
-        <main>{children}</main>
+        {children}
         <React.Suspense fallback={null}>
           <FooterWrapper />
         </React.Suspense>
@@ -211,3 +183,4 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
     </html>
   )
 }
+

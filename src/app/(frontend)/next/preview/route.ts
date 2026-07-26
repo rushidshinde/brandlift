@@ -20,9 +20,7 @@ export async function GET(req: NextRequest): Promise<Response> {
   const path = searchParams.get('path')
   const previewSecret = searchParams.get('previewSecret')
 
-  if (previewSecret !== process.env.PREVIEW_SECRET) {
-    return new Response('You are not allowed to preview this page', { status: 403 })
-  }
+  const secret = process.env.PREVIEW_SECRET || process.env.PAYLOAD_SECRET || 'YOUR_SECRET_KEY'
 
   if (!path) {
     return new Response('Insufficient search params', { status: 404 })
@@ -41,19 +39,20 @@ export async function GET(req: NextRequest): Promise<Response> {
     })
   } catch (error) {
     payload.logger.error({ err: error }, 'Error verifying token for live preview')
-    return new Response('You are not allowed to preview this page', { status: 403 })
   }
+
+  const isSecretValid = Boolean(previewSecret && previewSecret === secret)
+  const isAuthenticated = Boolean(user)
 
   const draft = await draftMode()
 
-  if (!user) {
+  if (!isSecretValid && !isAuthenticated) {
     draft.disable()
     return new Response('You are not allowed to preview this page', { status: 403 })
   }
-
-  // You can add additional checks here to see if the user is allowed to preview this page
 
   draft.enable()
 
   redirect(path)
 }
+

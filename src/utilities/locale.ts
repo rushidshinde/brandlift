@@ -24,6 +24,8 @@ export function isNonDefaultLocale(locale?: string | null): boolean {
   return (NON_DEFAULT_LOCALES as string[]).includes(locale)
 }
 
+
+
 /**
  * Parses a pathname into its locale component and clean path.
  */

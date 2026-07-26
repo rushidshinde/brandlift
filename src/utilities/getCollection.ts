@@ -146,11 +146,23 @@ export async function getCachedDocumentByFullPath<T extends CollectionSlug>(
 
   const payload = await getPayload({ config: configPromise })
 
+  const pathWhere: Where =
+    fullPath === '/'
+      ? {
+          or: [
+            { fullPath: { equals: '/' } },
+            { homepage: { equals: true } },
+            { slug: { equals: 'homepage' } },
+          ],
+        }
+      : { fullPath: { equals: fullPath } }
+
   const whereCondition: Where = options.where
     ? {
-        and: [{ fullPath: { equals: fullPath } }, options.where],
+        and: [pathWhere, options.where],
       }
-    : { fullPath: { equals: fullPath } }
+    : pathWhere
+
 
   const result = await payload.find({
     collection,

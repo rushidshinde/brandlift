@@ -12,18 +12,26 @@ export function generatePreviewPath({
   fullPath?: string
   req?: PayloadRequest
 }): string {
-  const path = fullPath || (slug ? `/${slug}` : '/')
+  let path = fullPath || (slug ? `/${slug}` : '/')
+  if (slug === 'homepage' || slug === 'home' || fullPath === '/') {
+    path = '/'
+  }
+
   const locale = req?.locale
 
   // Format path with locale if applicable
   const localizedPath = formatLocalizedUrl(path, locale)
+
+  const secret = process.env.PREVIEW_SECRET || process.env.PAYLOAD_SECRET || 'YOUR_SECRET_KEY'
 
   // Encode secret if needed for live preview draft validation
   const encodedParams = new URLSearchParams({
     slug: slug || '',
     collection,
     path: localizedPath,
+    previewSecret: secret,
   })
 
-  return `/api/preview?${encodedParams.toString()}`
+  return `/next/preview?${encodedParams.toString()}`
 }
+

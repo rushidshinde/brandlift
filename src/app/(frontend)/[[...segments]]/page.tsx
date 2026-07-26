@@ -1,6 +1,10 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
+import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { HeaderNav } from '@/navigation/header/frontend'
+import { RenderBlocks } from '@/blocks/RenderBlocks'
 import {
   isNonDefaultLocale,
   DEFAULT_LOCALE,
@@ -16,6 +20,7 @@ import { getEffectiveRobots } from '@/utilities/getEffectiveRobots'
 import { getServerSideURL } from '@/utilities/getURL'
 import type { GlobalSetting, Page } from '@/payload-types'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
+
 
 interface PageProps {
   params: Promise<{
@@ -74,15 +79,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { segments } = await params
   const { locale, cleanPath } = parseParamsSegments(segments)
   const serverURL = getServerSideURL()
+  const { isEnabled: draft } = await draftMode()
 
   const pageDoc = (await getCachedDocumentByFullPath('pages', cleanPath, {
     locale,
-    draft: false,
-    where: {
-      _status: {
-        equals: 'published',
-      },
-    },
+    draft
   })) as Page | null
 
   if (!pageDoc) {
@@ -117,43 +118,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Pages({ params }: PageProps) {
   const { segments } = await params
   const { locale, cleanPath } = parseParamsSegments(segments)
+  const { isEnabled: draft } = await draftMode()
 
   const pageDoc = (await getCachedDocumentByFullPath('pages', cleanPath, {
     locale,
-    draft: false,
-    where: {
-      _status: {
-        equals: 'published',
-      },
-    },
+    draft,
   })) as Page | null
 
   if (!pageDoc) {
     return <PayloadRedirects url={cleanPath} locale={locale} />
   }
 
-  return (
-    <main className="min-h-screen bg-[#0D1B2A] text-white">
-      <section className="container mx-auto px-4 py-16">
-        <h1 className="text-4xl font-extrabold mb-4">{pageDoc.title}</h1>
-        <div className="flex items-center gap-4 text-sm text-slate-400 mb-8">
-          <span>
-            Active Locale: <strong className="text-emerald-400">{locale}</strong>
-          </span>
-          <span>
-            Path: <strong className="text-sky-400">{cleanPath}</strong>
-          </span>
-        </div>
+  const disableHeader = pageDoc.advanced?.navigation?.disableHeader
 
-        {/* Hero Section Preview if available */}
-        {pageDoc.hero && pageDoc.hero.type !== 'none' && (
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-8 mb-8">
-            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold uppercase">
-              Hero Type: {pageDoc.hero.type}
-            </span>
-          </div>
-        )}
-      </section>
-    </main>
+  return (
+    <Fragment>
+      {!disableHeader && <HeaderNav currentLocale={locale} />}
+      <main className="min-h-screen">
+        {draft && <LivePreviewListener />}
+        <RenderBlocks blocks={pageDoc.layout} />
+      </main>
+    </Fragment>
   )
+
 }
+
+
