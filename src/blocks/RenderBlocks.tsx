@@ -2,10 +2,20 @@ import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
 import { ContentBlock } from '@/blocks/Content/Component'
+import { HighImpactHero } from '@/heros/HighImpact'
+import { MediumImpactHero } from '@/heros/MediumImpact'
+import { LowImpactHero } from '@/heros/LowImpact'
+import { SliderHero } from '@/heros/SliderHero'
 
 const blockComponents = {
   content: ContentBlock,
+  highImpactHero: HighImpactHero,
+  mediumImpactHero: MediumImpactHero,
+  lowImpactHero: LowImpactHero,
+  sliderHero: SliderHero,
 }
+
+const heroBlockTypes = ['highImpactHero', 'mediumImpactHero', 'lowImpactHero', 'sliderHero']
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
@@ -24,9 +34,17 @@ export const RenderBlocks: React.FC<{
             const Block = blockComponents[blockType]
 
             if (Block) {
+              if (heroBlockTypes.includes(blockType)) {
+                return (
+                  <div key={index}>
+                    {/* @ts-ignore */}
+                    <Block {...block} />
+                  </div>
+                )
+              }
               return (
                 <div className="my-16" key={index}>
-                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
+                  {/* @ts-ignore */}
                   <Block {...block} disableInnerContainer />
                 </div>
               )
