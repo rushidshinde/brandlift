@@ -17,6 +17,7 @@ export const linkGroup: LinkGroupType = ({ appearances, overrides = {} } = {}) =
     fields: [
       link({
         appearances,
+        dbName: 'lnk',
       }),
     ],
     admin: {

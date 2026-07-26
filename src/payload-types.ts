@@ -190,7 +190,7 @@ export interface Media {
 export interface Page {
   id: number;
   title: string;
-  layout: ContentBlock[];
+  layout: (HighImpactHeroBlock | MediumImpactHeroBlock | LowImpactHeroBlock | SliderHeroBlock | ContentBlock)[];
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -262,6 +262,347 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HighImpactHeroBlock".
+ */
+export interface HighImpactHeroBlock {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+          /**
+           * Choose the size of the link button.
+           */
+          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          /**
+           * Optionally attach an icon to this link.
+           */
+          iconType?: ('none' | 'lucide' | 'media') | null;
+          /**
+           * Select a built-in icon to display.
+           */
+          iconName?:
+            | (
+                | 'ArrowRight'
+                | 'ArrowLeft'
+                | 'ArrowUp'
+                | 'ArrowDown'
+                | 'ExternalLink'
+                | 'Download'
+                | 'Upload'
+                | 'Plus'
+                | 'Minus'
+                | 'Check'
+                | 'X'
+                | 'Mail'
+                | 'Phone'
+                | 'Search'
+                | 'Settings'
+                | 'Star'
+                | 'Heart'
+                | 'Share'
+                | 'Trash'
+                | 'Edit'
+                | 'Eye'
+                | 'Link'
+                | 'Globe'
+                | 'User'
+                | 'Users'
+                | 'Calendar'
+                | 'Clock'
+                | 'MapPin'
+                | 'Info'
+                | 'AlertCircle'
+                | 'ChevronRight'
+                | 'ChevronLeft'
+                | 'ChevronRightCircle'
+                | 'ChevronLeftCircle'
+                | 'Play'
+              )
+            | null;
+          /**
+           * Upload an SVG or image to use as the icon.
+           */
+          iconUpload?: (number | null) | Media;
+          iconPosition?: ('before' | 'after') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  alignment: 'center' | 'left' | 'right';
+  media: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'highImpactHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediumImpactHeroBlock".
+ */
+export interface MediumImpactHeroBlock {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+          /**
+           * Choose the size of the link button.
+           */
+          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          /**
+           * Optionally attach an icon to this link.
+           */
+          iconType?: ('none' | 'lucide' | 'media') | null;
+          /**
+           * Select a built-in icon to display.
+           */
+          iconName?:
+            | (
+                | 'ArrowRight'
+                | 'ArrowLeft'
+                | 'ArrowUp'
+                | 'ArrowDown'
+                | 'ExternalLink'
+                | 'Download'
+                | 'Upload'
+                | 'Plus'
+                | 'Minus'
+                | 'Check'
+                | 'X'
+                | 'Mail'
+                | 'Phone'
+                | 'Search'
+                | 'Settings'
+                | 'Star'
+                | 'Heart'
+                | 'Share'
+                | 'Trash'
+                | 'Edit'
+                | 'Eye'
+                | 'Link'
+                | 'Globe'
+                | 'User'
+                | 'Users'
+                | 'Calendar'
+                | 'Clock'
+                | 'MapPin'
+                | 'Info'
+                | 'AlertCircle'
+                | 'ChevronRight'
+                | 'ChevronLeft'
+                | 'ChevronRightCircle'
+                | 'ChevronLeftCircle'
+                | 'Play'
+              )
+            | null;
+          /**
+           * Upload an SVG or image to use as the icon.
+           */
+          iconUpload?: (number | null) | Media;
+          iconPosition?: ('before' | 'after') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  alignment: 'center' | 'left' | 'right';
+  media: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediumImpactHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LowImpactHeroBlock".
+ */
+export interface LowImpactHeroBlock {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'lowImpactHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SliderHeroBlock".
+ */
+export interface SliderHeroBlock {
+  slide?:
+    | {
+        richText?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        links?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?: {
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null;
+                url?: string | null;
+                label: string;
+                /**
+                 * Choose how the link should be rendered.
+                 */
+                appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+                /**
+                 * Choose the size of the link button.
+                 */
+                size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+                /**
+                 * Optionally attach an icon to this link.
+                 */
+                iconType?: ('none' | 'lucide' | 'media') | null;
+                /**
+                 * Select a built-in icon to display.
+                 */
+                iconName?:
+                  | (
+                      | 'ArrowRight'
+                      | 'ArrowLeft'
+                      | 'ArrowUp'
+                      | 'ArrowDown'
+                      | 'ExternalLink'
+                      | 'Download'
+                      | 'Upload'
+                      | 'Plus'
+                      | 'Minus'
+                      | 'Check'
+                      | 'X'
+                      | 'Mail'
+                      | 'Phone'
+                      | 'Search'
+                      | 'Settings'
+                      | 'Star'
+                      | 'Heart'
+                      | 'Share'
+                      | 'Trash'
+                      | 'Edit'
+                      | 'Eye'
+                      | 'Link'
+                      | 'Globe'
+                      | 'User'
+                      | 'Users'
+                      | 'Calendar'
+                      | 'Clock'
+                      | 'MapPin'
+                      | 'Info'
+                      | 'AlertCircle'
+                      | 'ChevronRight'
+                      | 'ChevronLeft'
+                      | 'ChevronRightCircle'
+                      | 'ChevronLeftCircle'
+                      | 'Play'
+                    )
+                  | null;
+                /**
+                 * Upload an SVG or image to use as the icon.
+                 */
+                iconUpload?: (number | null) | Media;
+                iconPosition?: ('before' | 'after') | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        alignment: 'center' | 'left' | 'right';
+        media: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * uncheck to disable autoplay.
+   */
+  autoplay: boolean;
+  /**
+   * check to show time counter on bottom left corner.
+   */
+  timeCount?: boolean | null;
+  /**
+   * Add delay time in seconds.
+   */
+  delay?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sliderHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -608,6 +949,10 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        highImpactHero?: T | HighImpactHeroBlockSelect<T>;
+        mediumImpactHero?: T | MediumImpactHeroBlockSelect<T>;
+        lowImpactHero?: T | LowImpactHeroBlockSelect<T>;
+        sliderHero?: T | SliderHeroBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
       };
   meta?:
@@ -656,6 +1001,116 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HighImpactHeroBlock_select".
+ */
+export interface HighImpactHeroBlockSelect<T extends boolean = true> {
+  richText?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+              size?: T;
+              iconType?: T;
+              iconName?: T;
+              iconUpload?: T;
+              iconPosition?: T;
+            };
+        id?: T;
+      };
+  alignment?: T;
+  media?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediumImpactHeroBlock_select".
+ */
+export interface MediumImpactHeroBlockSelect<T extends boolean = true> {
+  richText?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+              size?: T;
+              iconType?: T;
+              iconName?: T;
+              iconUpload?: T;
+              iconPosition?: T;
+            };
+        id?: T;
+      };
+  alignment?: T;
+  media?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LowImpactHeroBlock_select".
+ */
+export interface LowImpactHeroBlockSelect<T extends boolean = true> {
+  richText?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SliderHeroBlock_select".
+ */
+export interface SliderHeroBlockSelect<T extends boolean = true> {
+  slide?:
+    | T
+    | {
+        richText?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                    size?: T;
+                    iconType?: T;
+                    iconName?: T;
+                    iconUpload?: T;
+                    iconPosition?: T;
+                  };
+              id?: T;
+            };
+        alignment?: T;
+        media?: T;
+        id?: T;
+      };
+  autoplay?: T;
+  timeCount?: T;
+  delay?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

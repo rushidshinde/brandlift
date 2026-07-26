@@ -4,7 +4,17 @@ import { linkGroup } from '@/fields/linkGroup'
 
 export const HighImpactHero: Block = {
   slug: 'highImpactHero',
+  dbName: 'hi_hero',
   interfaceName: 'HighImpactHeroBlock',
+  labels: {
+    singular: 'High Impact Hero',
+    plural: 'High Impact Heros',
+  },
+  imageURL: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150"><rect width="300" height="150" fill="%231e293b" rx="8"/><rect x="60" y="40" width="180" height="12" fill="%23ffffff" rx="3"/><rect x="80" y="60" width="140" height="8" fill="%2394a3b8" rx="2"/><rect x="100" y="80" width="45" height="18" fill="%2310b981" rx="4"/><rect x="155" y="80" width="45" height="18" fill="%233b82f6" rx="4"/></svg>',
+  imageAltText: 'High Impact Hero block preview',
+  admin: {
+    group: 'Heros',
+  },
   fields: [
     {
       name: 'richText',

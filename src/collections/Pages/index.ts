@@ -19,6 +19,10 @@ import { setHomepage } from '@/collections/Pages/hooks/setHomepage'
 import { isRouteRestricted } from '@/utilities/restrictedRoutes'
 import { livePreviewBreakpoints } from '@/collections/Pages/previewBreakpoints'
 import { Content } from '@/blocks/Content/config'
+import { HighImpactHero } from '@/heros/HighImpact/config'
+import { MediumImpactHero } from '@/heros/MediumImpact/config'
+import { LowImpactHero } from '@/heros/LowImpact/config'
+import { SliderHero } from '@/heros/SliderHero/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -74,7 +78,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [Content],
+              blocks: [HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content],
               localized: true,
               required: true,
               admin: {

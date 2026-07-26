@@ -78,6 +78,7 @@ pg_dump ^
   --file="brandlift-data-backup.dump" ^
   --format=custom
   
+  dropdb -U postgres --force brandlift
   
   pg_restore ^
   --verbose ^
