@@ -18,7 +18,6 @@ import { segmentValidate } from '@/collections/Pages/hooks/segmentValidate'
 import { setHomepage } from '@/collections/Pages/hooks/setHomepage'
 import { isRouteRestricted } from '@/utilities/restrictedRoutes'
 import { livePreviewBreakpoints } from '@/collections/Pages/previewBreakpoints'
-import { hero } from '@/heros/config'
 import { Content } from '@/blocks/Content/config'
 
 export const Pages: CollectionConfig<'pages'> = {
@@ -69,10 +68,6 @@ export const Pages: CollectionConfig<'pages'> = {
     {
       type: 'tabs',
       tabs: [
-        {
-          label: 'Hero',
-          fields: [hero],
-        },
         {
           label: 'Content',
           fields: [
