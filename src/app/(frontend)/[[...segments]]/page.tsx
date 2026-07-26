@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { Loader } from '@/components/Loader'
 import { HeaderNav } from '@/navigation/header/frontend'
 import { FooterNav } from '@/navigation/footer/frontend'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
@@ -148,7 +149,7 @@ export default async function Pages({ params }: PageProps) {
   const { locale, cleanPath } = parseParamsSegments(segments)
 
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<Loader />}>
       <PageContent locale={locale} cleanPath={cleanPath} />
     </Suspense>
   )
