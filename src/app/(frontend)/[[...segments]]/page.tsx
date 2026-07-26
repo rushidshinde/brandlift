@@ -94,10 +94,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = pageDoc.meta?.title || pageDoc.title || 'BrandLift'
   const description = pageDoc.meta?.description || 'BrandLift Page'
-  const alternates = getLocalizedCanonicalAndAlternates(cleanPath, locale, serverURL)
-
   const siteSetting: GlobalSetting = await getCachedGlobalSettings()
   const effectiveRobots = getEffectiveRobots(siteSetting?.seo?.robots, pageDoc.advanced?.robots)
+
+  const alternates = getLocalizedCanonicalAndAlternates(cleanPath, locale, serverURL, {
+    pageCanonical: pageDoc.advanced?.canonical,
+    globalCanonical: siteSetting?.canonical,
+  })
 
   const pageMetaImageObj =
     typeof pageDoc.meta?.image === 'object' && pageDoc.meta?.image !== null
@@ -124,7 +127,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ogImageAlt = pageMetaImageObj?.alt || globalOgImageObj?.alt || title
   const ogImageWidth = pageMetaImageObj?.width || globalOgImageObj?.width || 1200
   const ogImageHeight = pageMetaImageObj?.height || globalOgImageObj?.height || 630
-  const canonicalUrl = alternates?.canonical || `${serverURL}${cleanPath}`
   const siteName = siteSetting?.general?.name || 'BrandLift'
 
   return {
@@ -134,7 +136,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title,
       description,
-      url: canonicalUrl,
+      url: alternates.canonical,
       siteName,
       images: [
         {

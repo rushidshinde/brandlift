@@ -121,32 +121,74 @@ export function getLocalizedCanonicalAndAlternates(
   rawPath: string | null | undefined,
   currentLocale: string = DEFAULT_LOCALE,
   serverURL: string = '',
+  options?: {
+    pageCanonical?: string | null
+    globalCanonical?: string | null
+  },
 ): {
   canonical: string
   languages?: Record<string, string>
 } {
-  const cleanPath = parseLocalePath(rawPath || '/').cleanPath
-  const activeLocale = isSupportedLocale(currentLocale) ? currentLocale : DEFAULT_LOCALE
-  const baseUrl = serverURL.replace(/\/$/, '')
+  const pageCanonical = options?.pageCanonical?.trim()
+  const globalCanonical = options?.globalCanonical?.trim()
 
-  const canonicalPath = formatLocalizedUrl(cleanPath, activeLocale)
-  const canonicalUrl = `${baseUrl}${canonicalPath}`
+  // 1. Determine base URL: global canonical URL (if set as absolute URL) > serverURL fallback
+  let baseUrl = serverURL.replace(/\/$/, '')
+  if (globalCanonical && (globalCanonical.startsWith('http://') || globalCanonical.startsWith('https://'))) {
+    baseUrl = globalCanonical.replace(/\/$/, '')
+  }
 
-  // If only 1 locale is supported, return only canonical without language alternates
+  // 2. Determine canonical URL (per-page override > path appended to base URL)
+  let canonicalUrl = ''
+
+  if (pageCanonical) {
+    if (pageCanonical.startsWith('http://') || pageCanonical.startsWith('https://')) {
+      canonicalUrl = pageCanonical
+    } else {
+      const normPagePath = pageCanonical.startsWith('/') ? pageCanonical : `/${pageCanonical}`
+      canonicalUrl = `${baseUrl}${normPagePath}`
+    }
+  } else {
+    let pathForClean = rawPath || '/'
+    if (pathForClean.startsWith('http://') || pathForClean.startsWith('https://')) {
+      try {
+        const parsed = new URL(pathForClean)
+        pathForClean = parsed.pathname
+      } catch {
+        pathForClean = '/'
+      }
+    }
+
+    const cleanPath = parseLocalePath(pathForClean).cleanPath
+    const activeLocale = isSupportedLocale(currentLocale) ? currentLocale : DEFAULT_LOCALE
+    const canonicalPath = formatLocalizedUrl(cleanPath, activeLocale)
+    canonicalUrl = `${baseUrl}${canonicalPath}`
+  }
+
+  // 3. Build language alternates
+  let pathForAlternates = rawPath || '/'
+  if (pathForAlternates.startsWith('http://') || pathForAlternates.startsWith('https://')) {
+    try {
+      const parsed = new URL(pathForAlternates)
+      pathForAlternates = parsed.pathname
+    } catch {
+      pathForAlternates = '/'
+    }
+  }
+  const cleanPath = parseLocalePath(pathForAlternates).cleanPath
+
   if (!HAS_MULTIPLE_LOCALES) {
     return {
       canonical: canonicalUrl,
     }
   }
 
-  // Build languages alternates dictionary
   const languages: Record<string, string> = {}
   for (const loc of SUPPORTED_LOCALES) {
     const locPath = formatLocalizedUrl(cleanPath, loc)
     languages[loc] = `${baseUrl}${locPath}`
   }
 
-  // x-default points to default locale (clean path)
   const defaultPath = formatLocalizedUrl(cleanPath, DEFAULT_LOCALE)
   languages['x-default'] = `${baseUrl}${defaultPath}`
 

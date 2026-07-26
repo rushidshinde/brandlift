@@ -87,9 +87,12 @@ export async function generateMetadata(): Promise<Metadata> {
     : fallbackOgImageUrl
 
   const alternatesMetadata = getLocalizedCanonicalAndAlternates(
-    siteSetting?.canonical || '/',
+    '/',
     activeLocale,
-    serverURL
+    serverURL,
+    {
+      globalCanonical: siteSetting?.canonical,
+    }
   )
 
   const indexRobots = typeof siteSetting?.seo?.robots?.index === 'boolean' ? siteSetting.seo.robots.index : true
@@ -136,7 +139,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: siteSetting?.general?.description
         ? siteSetting.general?.description
         : 'BrandLift',
-      url: serverURL,
+      url: alternatesMetadata.canonical,
       siteName: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
       images: ogImageUrl
         ? [
