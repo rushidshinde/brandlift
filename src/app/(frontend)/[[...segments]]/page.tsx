@@ -11,8 +11,10 @@ import {
   getCachedCollection,
   getCachedDocumentByFullPath,
 } from '@/utilities/getCollection'
+import { getCachedGlobalSettings } from '@/utilities/getGlobals'
+import { getEffectiveRobots } from '@/utilities/getEffectiveRobots'
 import { getServerSideURL } from '@/utilities/getURL'
-import type { Page } from '@/payload-types'
+import type { GlobalSetting, Page } from '@/payload-types'
 
 interface PageProps {
   params: Promise<{
@@ -90,19 +92,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = pageDoc.meta?.description || 'BrandLift Page'
   const alternates = getLocalizedCanonicalAndAlternates(cleanPath, locale, serverURL)
 
-  const indexRobots = typeof pageDoc.advanced?.robots?.index === 'boolean' ? pageDoc.advanced.robots.index : true
-  const followRobots = typeof pageDoc.advanced?.robots?.follow === 'boolean' ? pageDoc.advanced.robots.follow : true
+  const siteSetting: GlobalSetting = await getCachedGlobalSettings()
+  const effectiveRobots = getEffectiveRobots(siteSetting?.seo?.robots, pageDoc.advanced?.robots)
 
   return {
     title,
     description,
     alternates,
     robots: {
-      index: indexRobots,
-      follow: followRobots,
+      index: effectiveRobots.index,
+      follow: effectiveRobots.follow,
       googleBot: {
-        index: indexRobots,
-        follow: followRobots,
+        index: effectiveRobots.index,
+        follow: effectiveRobots.follow,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,

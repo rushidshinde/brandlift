@@ -4,6 +4,7 @@ import { getCachedCollection } from '@/utilities/getCollection'
 import { getServerSideURL } from '@/utilities/getURL'
 import { getSitemapEntriesForRoute, parseLocalePath, RawSitemapEntry } from '@/utilities/locale'
 import { staticRoutesForSitemap } from '@/utilities/staticRoutesForSitemap'
+import { getEffectiveRobots } from '@/utilities/getEffectiveRobots'
 import { XMLParser } from 'fast-xml-parser'
 import { SyntaxValidator } from 'fast-xml-validator'
 import { cacheLife, cacheTag } from 'next/cache'
@@ -67,7 +68,7 @@ export async function getSitemapData(): Promise<SitemapDataResult> {
     )
 
     const pagesSitemap: RawSitemapEntry[] = (pages?.docs || [])
-      .filter((doc) => doc.advanced?.robots?.index !== false)
+      .filter((doc) => getEffectiveRobots(siteSetting?.seo?.robots, doc.advanced?.robots).index)
       .flatMap((doc) => {
         const cleanPath = doc.fullPath || '/'
         const isHome = cleanPath === '/'
