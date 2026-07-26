@@ -311,7 +311,7 @@ export interface BrandLiftHeroBlock {
     /**
      * Choose how the link should be rendered.
      */
-    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
     /**
      * Choose the size of the link button.
      */
@@ -411,7 +411,7 @@ export interface HighImpactHeroBlock {
           /**
            * Choose how the link should be rendered.
            */
-          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
           /**
            * Choose the size of the link button.
            */
@@ -515,7 +515,7 @@ export interface MediumImpactHeroBlock {
           /**
            * Choose how the link should be rendered.
            */
-          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
           /**
            * Choose the size of the link button.
            */
@@ -645,7 +645,7 @@ export interface SliderHeroBlock {
                 /**
                  * Choose how the link should be rendered.
                  */
-                appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+                appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
                 /**
                  * Choose the size of the link button.
                  */
@@ -766,7 +766,7 @@ export interface ContentBlock {
           /**
            * Choose how the link should be rendered.
            */
-          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
           /**
            * Choose the size of the link button.
            */
@@ -897,7 +897,7 @@ export interface AboutBlock {
     /**
      * Choose how the link should be rendered.
      */
-    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost') | null;
+    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
     /**
      * Choose the size of the link button.
      */

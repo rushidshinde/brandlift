@@ -179,7 +179,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   return (
     <Button asChild className={className} size={size} variant={appearance}>
-      <Link className={cn(className)} href={href} {...newTabProps}>
+      <Link href={href} {...newTabProps}>
         {iconPosition === 'before' && iconNode}
         {label && label}
         {children && children}

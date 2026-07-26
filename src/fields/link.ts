@@ -2,7 +2,7 @@ import type { Field, GroupField } from 'payload'
 
 import deepMerge from '@/utilities/deepMerge'
 
-export type LinkAppearances = 'default' | 'outline' | 'secondary' | 'ghost' | 'destructive'
+export type LinkAppearances = 'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link'
 
 export const appearanceOptions: Record<LinkAppearances, { label: string; value: string }> = {
   default: {
@@ -24,6 +24,10 @@ export const appearanceOptions: Record<LinkAppearances, { label: string; value: 
   destructive: {
     label: 'Destructive',
     value: 'destructive',
+  },
+  link: {
+    label: 'Link',
+    value: 'link',
   },
 }
 
@@ -213,6 +217,7 @@ export const link: LinkType = ({
       appearanceOptions.outline,
       appearanceOptions.destructive,
       appearanceOptions.ghost,
+      appearanceOptions.link,
     ]
 
     if (appearances) {
