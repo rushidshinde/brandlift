@@ -126,7 +126,14 @@ export function MobileNav({
                     {l0.l1Items && l0.l1Items.length > 0 ? (
                       <details className="group">
                         <summary className="flex items-center justify-between py-2 text-base font-semibold text-neutral-950 cursor-pointer list-none">
-                          <CMSLink {...l0.link} locale={currentLocale} className="pointer-events-none" />
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              setOpen(false)
+                            }}
+                          >
+                            <CMSLink {...l0.link} locale={currentLocale} className="hover:text-neutral-700" />
+                          </span>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="16"
@@ -148,7 +155,14 @@ export function MobileNav({
                               {l1.l2Items && l1.l2Items.length > 0 ? (
                                 <details className="group/l1">
                                   <summary className="flex items-center justify-between py-2 text-sm font-medium text-neutral-700 cursor-pointer list-none">
-                                    <CMSLink {...l1.link} locale={currentLocale} className="pointer-events-none" />
+                                    <span
+                                      onClick={(e) => {
+                                        e.stopPropagation()
+                                        setOpen(false)
+                                      }}
+                                    >
+                                      <CMSLink {...l1.link} locale={currentLocale} className="hover:text-neutral-950" />
+                                    </span>
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
                                       width="14"
@@ -170,11 +184,18 @@ export function MobileNav({
                                         {l2.l3Items && l2.l3Items.length > 0 ? (
                                           <details className="group/l2">
                                             <summary className="flex items-center justify-between py-1 text-sm text-neutral-600 cursor-pointer list-none">
-                                              <CMSLink
-                                                {...l2.link}
-                                                locale={currentLocale}
-                                                className="pointer-events-none"
-                                              />
+                                              <span
+                                                onClick={(e) => {
+                                                  e.stopPropagation()
+                                                  setOpen(false)
+                                                }}
+                                              >
+                                                <CMSLink
+                                                  {...l2.link}
+                                                  locale={currentLocale}
+                                                  className="hover:text-neutral-950"
+                                                />
+                                              </span>
                                               <svg
                                                 xmlns="http://www.w3.org/2000/svg"
                                                 width="14"
@@ -196,11 +217,18 @@ export function MobileNav({
                                                   {l3.l4Items && l3.l4Items.length > 0 ? (
                                                     <details className="group/l3">
                                                       <summary className="flex items-center justify-between py-1 text-sm text-neutral-500 cursor-pointer list-none">
-                                                        <CMSLink
-                                                          {...l3.link}
-                                                          locale={currentLocale}
-                                                          className="pointer-events-none"
-                                                        />
+                                                        <span
+                                                          onClick={(e) => {
+                                                            e.stopPropagation()
+                                                            setOpen(false)
+                                                          }}
+                                                        >
+                                                          <CMSLink
+                                                            {...l3.link}
+                                                            locale={currentLocale}
+                                                            className="hover:text-neutral-950"
+                                                          />
+                                                        </span>
                                                         <svg
                                                           xmlns="http://www.w3.org/2000/svg"
                                                           width="14"
@@ -218,7 +246,7 @@ export function MobileNav({
                                                       </summary>
                                                       <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-neutral-200">
                                                         {l3.l4Items.map((l4, idx4) => (
-                                                          <div key={idx4} className="py-1">
+                                                          <div key={idx4} className="py-1" onClick={() => setOpen(false)}>
                                                             <CMSLink
                                                               {...l4.link}
                                                               locale={currentLocale}
@@ -229,7 +257,7 @@ export function MobileNav({
                                                       </div>
                                                     </details>
                                                   ) : (
-                                                    <div className="py-1">
+                                                    <div className="py-1" onClick={() => setOpen(false)}>
                                                       <CMSLink
                                                         {...l3.link}
                                                         locale={currentLocale}
@@ -242,7 +270,7 @@ export function MobileNav({
                                             </div>
                                           </details>
                                         ) : (
-                                          <div className="py-1">
+                                          <div className="py-1" onClick={() => setOpen(false)}>
                                             <CMSLink
                                               {...l2.link}
                                               locale={currentLocale}
@@ -255,7 +283,7 @@ export function MobileNav({
                                   </div>
                                 </details>
                               ) : (
-                                <div className="py-2">
+                                <div className="py-2" onClick={() => setOpen(false)}>
                                   <CMSLink {...l1.link} locale={currentLocale} className="text-sm text-neutral-700 hover:text-neutral-950 font-medium" />
                                 </div>
                               )}
@@ -264,7 +292,7 @@ export function MobileNav({
                         </div>
                       </details>
                     ) : (
-                      <div className="py-2">
+                      <div className="py-2" onClick={() => setOpen(false)}>
                         <CMSLink {...l0.link} locale={currentLocale} className="text-base font-semibold text-neutral-950 hover:text-neutral-700" />
                       </div>
                     )}
