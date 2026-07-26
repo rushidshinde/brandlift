@@ -1,9 +1,10 @@
-import React, { Fragment } from 'react'
+import React, { Fragment, Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { HeaderNav } from '@/navigation/header/frontend'
+import { FooterNav } from '@/navigation/footer/frontend'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import {
   isNonDefaultLocale,
@@ -115,9 +116,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-export default async function Pages({ params }: PageProps) {
-  const { segments } = await params
-  const { locale, cleanPath } = parseParamsSegments(segments)
+async function PageContent({ locale, cleanPath }: { locale: TypedLocale; cleanPath: string }) {
   const { isEnabled: draft } = await draftMode()
 
   const pageDoc = (await getCachedDocumentByFullPath('pages', cleanPath, {
@@ -130,6 +129,7 @@ export default async function Pages({ params }: PageProps) {
   }
 
   const disableHeader = pageDoc.advanced?.navigation?.disableHeader
+  const disableFooter = pageDoc.advanced?.navigation?.disableFooter
 
   return (
     <Fragment>
@@ -138,9 +138,20 @@ export default async function Pages({ params }: PageProps) {
         {draft && <LivePreviewListener />}
         <RenderBlocks blocks={pageDoc.layout} />
       </main>
+      {!disableFooter && <FooterNav currentLocale={locale} />}
     </Fragment>
   )
+}
 
+export default async function Pages({ params }: PageProps) {
+  const { segments } = await params
+  const { locale, cleanPath } = parseParamsSegments(segments)
+
+  return (
+    <Suspense fallback={null}>
+      <PageContent locale={locale} cleanPath={cleanPath} />
+    </Suspense>
+  )
 }
 
 

@@ -79,7 +79,11 @@ export async function getCachedCollection<T extends CollectionSlug>(
 ) {
   'use cache'
   cacheTag(getCollectionCacheTag(collection))
-  cacheLife('max')
+  if (options.draft) {
+    cacheLife('seconds')
+  } else {
+    cacheLife('max')
+  }
 
   const payload = await getPayload({ config: configPromise })
   return payload.find({
@@ -107,7 +111,11 @@ export async function getCachedDocumentBySlug<T extends CollectionSlug>(
 ) {
   'use cache'
   cacheTag(getCollectionCacheTag(collection), getSlugCacheTag(collection, slug))
-  cacheLife('max')
+  if (options.draft) {
+    cacheLife('seconds')
+  } else {
+    cacheLife('max')
+  }
 
   const payload = await getPayload({ config: configPromise })
 
@@ -142,7 +150,11 @@ export async function getCachedDocumentByFullPath<T extends CollectionSlug>(
 ) {
   'use cache'
   cacheTag(getCollectionCacheTag(collection), getFullPathCacheTag(collection, fullPath))
-  cacheLife('max')
+  if (options.draft) {
+    cacheLife('seconds')
+  } else {
+    cacheLife('max')
+  }
 
   const payload = await getPayload({ config: configPromise })
 
@@ -162,7 +174,6 @@ export async function getCachedDocumentByFullPath<T extends CollectionSlug>(
         and: [pathWhere, options.where],
       }
     : pathWhere
-
 
   const result = await payload.find({
     collection,
@@ -189,7 +200,11 @@ export async function getCachedDocumentById<T extends CollectionSlug>(
 ) {
   'use cache'
   cacheTag(getCollectionCacheTag(collection), getIdCacheTag(collection, id))
-  cacheLife('max')
+  if (options.draft) {
+    cacheLife('seconds')
+  } else {
+    cacheLife('max')
+  }
 
   const payload = await getPayload({ config: configPromise })
   return payload.findByID({

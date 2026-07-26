@@ -1,9 +1,8 @@
 import React from 'react'
 import '@/app/(frontend)/globals.css'
 import { Playfair_Display, Montserrat } from 'next/font/google'
-import { getCachedFooterNav, getCachedGlobalSettings, type TypedLocale } from '@/utilities/getGlobals'
-import { Footer, GlobalSetting } from '@/payload-types'
-import { FooterNav } from '@/navigation/footer/frontend'
+import { getCachedGlobalSettings, type TypedLocale } from '@/utilities/getGlobals'
+import { GlobalSetting } from '@/payload-types'
 import JsonLd from '@/utilities/jsonLd'
 import { Metadata } from 'next'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -153,9 +152,8 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-async function FooterWrapper() {
+async function GlobalJsonLd() {
   const currentLocale = await getActiveLocale()
-  const footerData: Footer = await getCachedFooterNav(currentLocale)
   const siteSetting: GlobalSetting = await getCachedGlobalSettings(currentLocale)
   const schemas = siteSetting?.seo?.schemas ?? []
 
@@ -164,7 +162,6 @@ async function FooterWrapper() {
       {schemas.map((schema, index) => (
         <JsonLd key={index} schema={schema.schema} name={schema.name} />
       ))}
-      <FooterNav footerData={footerData} siteSetting={siteSetting} currentLocale={currentLocale} />
     </>
   )
 }
@@ -175,10 +172,10 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${fontheading.className} ${fontss.className} antialiased`}>
-        {children}
         <React.Suspense fallback={null}>
-          <FooterWrapper />
+          <GlobalJsonLd />
         </React.Suspense>
+        {children}
       </body>
     </html>
   )

@@ -435,6 +435,10 @@ export interface Page {
        * Check this to disable the Header Navigation Menu on page
        */
       disableHeader: boolean;
+      /**
+       * Check this to disable the Footer Navigation Menu on page
+       */
+      disableFooter: boolean;
     };
   };
   publishedAt?: string | null;
@@ -907,6 +911,7 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               disableHeader?: T;
+              disableFooter?: T;
             };
       };
   publishedAt?: T;

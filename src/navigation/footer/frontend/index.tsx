@@ -5,12 +5,14 @@ import { Footer, GlobalSetting } from '@/payload-types'
 import { ImageMedia } from '@/components/Media/ImageMedia'
 import { CMSLink } from '@/components/Link'
 import BottomBar from '@/navigation/footer/component/bottomBar'
-import { formatLocalizedUrl } from '@/utilities/locale'
+import { formatLocalizedUrl, type TypedLocale } from '@/utilities/locale'
+import { getActiveLocale } from '@/utilities/getActiveLocale'
+import { getCachedFooterNav, getCachedGlobalSettings } from '@/utilities/getGlobals'
 
 type FooterProps = {
-  footerData: Footer
+  footerData?: Footer
   siteSetting?: GlobalSetting
-  currentLocale?: string
+  currentLocale?: TypedLocale | string
 }
 
 function FooterLinkColumn({
@@ -42,7 +44,15 @@ function FooterLinkColumn({
   )
 }
 
-export function FooterNav({ footerData, siteSetting, currentLocale }: FooterProps) {
+export async function FooterNav({
+  footerData: initialFooterData,
+  siteSetting: initialSiteSetting,
+  currentLocale,
+}: FooterProps = {}) {
+  const activeLocale = (currentLocale as TypedLocale) || (await getActiveLocale())
+  const footerData: Footer = initialFooterData || (await getCachedFooterNav(activeLocale))
+  const siteSetting: GlobalSetting = initialSiteSetting || (await getCachedGlobalSettings(activeLocale))
+
   if (!footerData) return null
 
   const {

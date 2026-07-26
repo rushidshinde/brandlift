@@ -233,6 +233,16 @@ export const Pages: CollectionConfig<'pages'> = {
                     description: 'Check this to disable the Header Navigation Menu on page',
                   },
                 },
+                {
+                  name: 'disableFooter',
+                  type: 'checkbox',
+                  required: true,
+                  defaultValue: false,
+                  label: 'Disable Footer',
+                  admin: {
+                    description: 'Check this to disable the Footer Navigation Menu on page',
+                  },
+                },
               ],
             },
           ],
