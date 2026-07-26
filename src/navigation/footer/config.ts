@@ -73,20 +73,6 @@ export const Footer: GlobalConfig = {
               required: true,
               localized: true,
             },
-            {
-              name: 'poweredByLabel',
-              type: 'text',
-              label: 'Powered By Label',
-              defaultValue: 'Powered by Rushikesh Shinde',
-              localized: true,
-            },
-            {
-              name: 'poweredByUrl',
-              type: 'text',
-              label: 'Powered By URL',
-              defaultValue: 'https://rushideshinde.webflow.io',
-              localized: true,
-            },
           ],
         },
         
@@ -148,35 +134,44 @@ export const Footer: GlobalConfig = {
         // ── Tab 3: Bottom Bar ─────────────────────────────────────────
         {
           label: 'Bottom Bar',
-          description: 'Copyright and right-side tagline.',
+          description: 'Copyright, developer credit, and legal links.',
           fields: [
             {
               name: 'copyrightStart',
               type: 'text',
               label: 'Copyright Prefix',
-              defaultValue: '© 2026 BrandLift · All rights reserved · Powered by ',
+              defaultValue: '© {year} BrandLift. All rights reserved.',
               localized: true,
             },
             {
-              name: 'bottomPoweredByLabel',
+              name: 'developedByLabel',
               type: 'text',
-              label: 'Powered By Label',
+              label: 'Developed By Label',
               defaultValue: 'Rushikesh Shinde',
               localized: true,
             },
             {
-              name: 'bottomPoweredByUrl',
+              name: 'developedByUrl',
               type: 'text',
-              label: 'Powered By URL',
+              label: 'Developed By URL',
               defaultValue: 'https://rushideshinde.webflow.io/',
               localized: true,
             },
             {
-              name: 'tagline',
-              type: 'text',
-              label: 'Right Tagline',
-              defaultValue: 'Intelligence that moves the GCC world.',
-              localized: true,
+              name: 'legalLinks',
+              type: 'array',
+              dbName: 'ftr_legal_links',
+              label: 'Legal Links',
+              labels: {
+                singular: 'Link',
+                plural: 'Links',
+              },
+              admin: {
+                initCollapsed: true,
+              },
+              fields: [
+                link({ appearances: false, dbName: 'ftr_legal_lnk', sizes: false, icons: false }),
+              ],
             },
           ],
         },

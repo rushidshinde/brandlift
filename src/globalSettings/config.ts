@@ -2,6 +2,7 @@ import { CodeFieldValidation, GlobalConfig, TextFieldSingleValidation } from 'pa
 import { anyone } from '@/access/anyone'
 import { revalidateGlobalSettings } from '@/globalSettings/hooks/revalidateGlobalSettings'
 import { validateSitemapXML } from '@/globalSettings/hooks/validateSitemapXML'
+import { link } from '@/fields/link'
 
 
 export const GlobalSettings: GlobalConfig = {
@@ -532,44 +533,20 @@ export const GlobalSettings: GlobalConfig = {
           label: 'Social Links',
           fields: [
             {
-              name: 'facebook',
-              type: 'text',
-              label: 'Facebook link',
-              admin: {
-                placeholder: 'https://www.facebook.com/xxxx/',
+              name: 'links',
+              type: 'array',
+              dbName: 'gs_social_links',
+              label: 'Social Links',
+              labels: {
+                singular: 'Link',
+                plural: 'Links',
               },
-            },
-            {
-              name: 'instagram',
-              type: 'text',
-              label: 'Instagram link',
               admin: {
-                placeholder: 'https://www.instagram.com/xxxx/',
+                initCollapsed: true,
               },
-            },
-            {
-              name: 'x',
-              type: 'text',
-              label: 'X link',
-              admin: {
-                placeholder: 'https://x.com/xxxx',
-              },
-            },
-            {
-              name: 'linkedin',
-              type: 'text',
-              label: 'LinkedIn link',
-              admin: {
-                placeholder: 'https://www.linkedin.com/company/xxxx',
-              },
-            },
-            {
-              name: 'youtube',
-              type: 'text',
-              label: 'Youtube link',
-              admin: {
-                placeholder: 'https://www.youtube.com/xxxx',
-              },
+              fields: [
+                link({ appearances: false, dbName: 'gs_social_lnk', sizes: false, icons: false }),
+              ],
             },
           ],
         },

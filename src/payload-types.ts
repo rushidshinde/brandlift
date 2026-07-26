@@ -1402,11 +1402,21 @@ export interface GlobalSetting {
     buttonLabel?: string | null;
   };
   social?: {
-    facebook?: string | null;
-    instagram?: string | null;
-    x?: string | null;
-    linkedin?: string | null;
-    youtube?: string | null;
+    links?:
+      | {
+          link: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?: {
+              relationTo: 'pages';
+              value: number | Page;
+            } | null;
+            url?: string | null;
+            label: string;
+          };
+          id?: string | null;
+        }[]
+      | null;
   };
   canonical?: string | null;
   updatedAt?: string | null;
@@ -1632,8 +1642,6 @@ export interface Footer {
    */
   logoSvgCode?: string | null;
   description: string;
-  poweredByLabel?: string | null;
-  poweredByUrl?: string | null;
   columns?:
     | {
         heading: string;
@@ -1660,9 +1668,23 @@ export interface Footer {
    */
   showCustomSocialLinks?: boolean | null;
   copyrightStart?: string | null;
-  bottomPoweredByLabel?: string | null;
-  bottomPoweredByUrl?: string | null;
-  tagline?: string | null;
+  developedByLabel?: string | null;
+  developedByUrl?: string | null;
+  legalLinks?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1758,11 +1780,20 @@ export interface GlobalSettingsSelect<T extends boolean = true> {
   social?:
     | T
     | {
-        facebook?: T;
-        instagram?: T;
-        x?: T;
-        linkedin?: T;
-        youtube?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                  };
+              id?: T;
+            };
       };
   canonical?: T;
   updatedAt?: T;
@@ -1888,8 +1919,6 @@ export interface FooterSelect<T extends boolean = true> {
   logo?: T;
   logoSvgCode?: T;
   description?: T;
-  poweredByLabel?: T;
-  poweredByUrl?: T;
   columns?:
     | T
     | {
@@ -1912,9 +1941,22 @@ export interface FooterSelect<T extends boolean = true> {
       };
   showCustomSocialLinks?: T;
   copyrightStart?: T;
-  bottomPoweredByLabel?: T;
-  bottomPoweredByUrl?: T;
-  tagline?: T;
+  developedByLabel?: T;
+  developedByUrl?: T;
+  legalLinks?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

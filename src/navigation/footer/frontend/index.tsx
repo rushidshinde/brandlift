@@ -35,7 +35,7 @@ function FooterLinkColumn({
              <CMSLink 
                {...linkItem.link} 
                locale={currentLocale}
-               className="text-sm text-white/70 hover:text-white transition-colors duration-200" 
+               className="text-white" 
              />
           </li>
         ))}
@@ -60,14 +60,12 @@ export async function FooterNav({
     logo,
     logoSvgCode,
     description,
-    poweredByLabel,
-    poweredByUrl,
     columns,
     showCustomSocialLinks,
     copyrightStart,
-    bottomPoweredByLabel,
-    bottomPoweredByUrl,
-    tagline,
+    developedByLabel,
+    developedByUrl,
+    legalLinks,
   } = footerData
 
   const social = siteSetting?.social
@@ -112,17 +110,6 @@ export async function FooterNav({
                   {description}
                 </p>
               )}
-
-              {poweredByLabel && poweredByUrl && (
-                <Link
-                  href={poweredByUrl || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 text-xs text-white/40 hover:text-white transition-colors"
-                >
-                  {poweredByLabel}
-                </Link>
-              )}
             </div>
 
             {/* Link columns */}
@@ -136,37 +123,21 @@ export async function FooterNav({
             ))}
 
             {/* Social Links from Global Settings */}
-            {!showCustomSocialLinks && social && Object.values(social).some(Boolean) && (
+            {!showCustomSocialLinks && social?.links && social.links.length > 0 && (
               <div>
                 <p className="mb-5 text-sm font-medium text-white/40">
                   Connect
                 </p>
                 <ul className="flex flex-col gap-3">
-                  {social.linkedin && (
-                    <li>
-                      <Link href={social.linkedin || '#'} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors duration-200">LinkedIn</Link>
+                  {social.links.map((item, idx) => (
+                    <li key={idx}>
+                      <CMSLink
+                        {...item.link}
+                        locale={currentLocale}
+                        className="text-white"
+                      />
                     </li>
-                  )}
-                  {social.x && (
-                    <li>
-                      <Link href={social.x || '#'} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors duration-200">X (Twitter)</Link>
-                    </li>
-                  )}
-                  {social.facebook && (
-                    <li>
-                      <Link href={social.facebook || '#'} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors duration-200">Facebook</Link>
-                    </li>
-                  )}
-                  {social.instagram && (
-                    <li>
-                      <Link href={social.instagram || '#'} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors duration-200">Instagram</Link>
-                    </li>
-                  )}
-                  {social.youtube && (
-                    <li>
-                      <Link href={social.youtube || '#'} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors duration-200">YouTube</Link>
-                    </li>
-                  )}
+                  ))}
                 </ul>
               </div>
             )}
@@ -175,9 +146,10 @@ export async function FooterNav({
           {/* Bottom bar */}
           <BottomBar
             copyrightStart={copyrightStart}
-            bottomPoweredByLabel={bottomPoweredByLabel}
-            bottomPoweredByUrl={bottomPoweredByUrl}
-            tagline={tagline}
+            developedByLabel={developedByLabel}
+            developedByUrl={developedByUrl}
+            legalLinks={legalLinks}
+            currentLocale={currentLocale}
           />
         </div>
       </div>
