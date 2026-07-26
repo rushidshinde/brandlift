@@ -22,7 +22,7 @@ export default async function NotFound() {
   return (
     <Fragment>
       <HeaderNav currentLocale={activeLocale} />
-      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-18rem)] bg-[#0D1B2A] relative overflow-hidden py-24">
+      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-18rem)] bg-white/90 backdrop-blur-xl relative overflow-hidden py-24">
         {/* Decorative background gradients */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 md:w-150 md:h-150 bg-primary/10 blur-[100px] md:blur-[120px] rounded-full pointer-events-none" />
 
@@ -34,10 +34,10 @@ export default async function NotFound() {
 
           {/* Main Content */}
           <div className="space-y-4 max-w-2xl -mt-6 md:-mt-8">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-neutral-950">
               {heading}
             </h2>
-            <p className="text-slate-400 text-base md:text-lg lg:text-xl font-medium max-w-xl mx-auto leading-relaxed">
+            <p className="text-neutral-600 text-base md:text-lg lg:text-xl font-medium max-w-xl mx-auto leading-relaxed">
               {description}
             </p>
           </div>
