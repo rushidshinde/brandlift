@@ -40,17 +40,17 @@ export const RenderBlocks: React.FC<{
             if (Block) {
               if (heroBlockTypes.includes(blockType)) {
                 return (
-                  <div key={index}>
+                  <Fragment key={index}>
                     {/* @ts-ignore */}
                     <Block {...block} />
-                  </div>
+                  </Fragment>
                 )
               }
               return (
-                <div className="my-16" key={index}>
+                <Fragment key={index}>
                   {/* @ts-ignore */}
                   <Block {...block} disableInnerContainer />
-                </div>
+                </Fragment>
               )
             }
           }
