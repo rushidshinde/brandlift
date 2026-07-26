@@ -60,7 +60,7 @@ export function LanguageSwitcher({ currentLocale = 'en-IN', className }: Languag
         <Button
           variant="outline"
           size="sm"
-          className={`bg-slate-800/80 hover:bg-slate-700 border-slate-700 text-slate-200 hover:text-white flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${className || ''}`}
+          className={`bg-neutral-100/80 hover:bg-neutral-200/80 border-neutral-200 text-neutral-900 flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${className || ''}`}
         >
           <Image
             src={activeLocale.flagUrl}
@@ -70,10 +70,10 @@ export function LanguageSwitcher({ currentLocale = 'en-IN', className }: Languag
             className="w-5 h-3.5 object-cover rounded-xs shrink-0"
           />
           <span>{activeLocale.label}</span>
-          <ChevronDown className="h-3.5 w-3.5 text-slate-400 ml-0.5" />
+          <ChevronDown className="h-3.5 w-3.5 text-neutral-400 ml-0.5" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="bg-[#0D1B2A] border-slate-800 text-slate-200 min-w-40 p-1 rounded-xl shadow-xl z-50">
+      <DropdownMenuContent align="end" className="bg-white/95 backdrop-blur-md border border-neutral-200 text-neutral-900 min-w-40 p-1.5 rounded-xl shadow-xl z-50">
         {LOCALES.map((loc) => {
           const isSelected = loc.code === currentLocale
           return (
@@ -82,8 +82,8 @@ export function LanguageSwitcher({ currentLocale = 'en-IN', className }: Languag
               onClick={() => handleLocaleChange(loc.code)}
               className={`flex items-center justify-between px-3 py-2 text-xs sm:text-sm rounded-lg cursor-pointer transition-colors ${
                 isSelected
-                  ? 'bg-slate-800 text-white font-semibold'
-                  : 'hover:bg-slate-800/60 hover:text-white text-slate-300'
+                  ? 'bg-neutral-100 text-neutral-950 font-semibold'
+                  : 'hover:bg-neutral-100 hover:text-neutral-950 text-neutral-700'
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -96,7 +96,7 @@ export function LanguageSwitcher({ currentLocale = 'en-IN', className }: Languag
                 />
                 <span>{loc.label}</span>
               </span>
-              {isSelected && <Check className="h-4 w-4 text-emerald-400 ml-2" />}
+              {isSelected && <Check className="h-4 w-4 text-neutral-950 ml-2" />}
             </DropdownMenuItem>
           )
         })}

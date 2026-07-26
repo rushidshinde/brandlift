@@ -17,29 +17,28 @@ export default async function BottomBar({
   const year = await getCurrentYear()
 
   return (
-    <div className="w-full">
-      <div className="container">
-        <div className="py-4 flex flex-wrap items-center lg:justify-between justify-center gap-2 border-t border-white/10">
-          <p className="text-xs text-slate-500 text-center sm:text-left">
-            {copyrightStart
-              ? copyrightStart.replace('{year}', year.toString())
-              : `© ${year} GCC Insights · All rights reserved · Powered by `}
-            {bottomPoweredByLabel && bottomPoweredByUrl && (
-              <Link
-                href={bottomPoweredByUrl || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-slate-400 transition-colors underline underline-offset-2"
-              >
-                {bottomPoweredByLabel}
-              </Link>
-            )}
-          </p>
-          {tagline && (
-            <p className="text-xs text-primary/60 italic text-center sm:text-right">{tagline}</p>
-          )}
-        </div>
-      </div>
+    <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/40 md:flex-row items-center">
+      <p className="text-sm text-white/40 text-center sm:text-left">
+        {copyrightStart
+          ? copyrightStart.replace('{year}', year.toString())
+          : `© ${year} BrandLift. All rights reserved.`}
+        {bottomPoweredByLabel && bottomPoweredByUrl && (
+          <span className="ml-1">
+            Powered by{' '}
+            <Link
+              href={bottomPoweredByUrl || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors underline underline-offset-2"
+            >
+              {bottomPoweredByLabel}
+            </Link>
+          </span>
+        )}
+      </p>
+      {tagline && (
+        <p className="text-sm text-white/40 italic text-center sm:text-right">{tagline}</p>
+      )}
     </div>
   )
 }

@@ -31,33 +31,33 @@ export async function HeaderNav({ headerData: initialHeaderData, siteSetting, cu
 
 
   return (
-    <header className="bg-[#0D1B2A] text-[#94a3b8] sticky top-0 left-0 right-0 z-50 w-full border-b border-slate-800">
+    <header className="sticky top-0 left-0 right-0 z-50 w-full border-b border-neutral-200/80 bg-white/90 backdrop-blur-xl text-neutral-950">
       {/* Main nav bar */}
       <div className="container">
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center justify-start gap-10">
             {/* Logo */}
             <div className="shrink-0 flex items-center">
-              <Link href={homeHref} className="flex items-center">
+              <Link href={homeHref} className="flex items-center text-2xl font-bold tracking-tighter text-neutral-950">
                 {logoType === 'svg' && logoSvgCode ? (
                   <div
-                    className="max-w-24 object-contain [&>svg]:w-full [&>svg]:h-full"
+                    className="max-w-28 object-contain [&>svg]:w-full [&>svg]:h-full"
                     dangerouslySetInnerHTML={{ __html: logoSvgCode }}
                   />
                 ) : logo && typeof logo === 'object' ? (
                   <ImageMedia
                     resource={logo}
                     alt={siteSetting?.general?.name || 'Brand Logo'}
-                    imgClassName="w-auto h-auto max-w-24 object-contain"
+                    imgClassName="w-auto h-auto max-w-28 object-contain"
                     priority
                   />
                 ) : (
                   <Image
                     src="/brand_logo.svg"
                     alt="Brand Logo"
-                    width={233}
-                    height={56}
-                    className="w-auto h-auto max-w-24 object-contain"
+                    width={250}
+                    height={44}
+                    className="w-auto h-auto max-w-28 object-contain"
                   />
                 )}
               </Link>
@@ -74,12 +74,12 @@ export async function HeaderNav({ headerData: initialHeaderData, siteSetting, cu
             {/* Search Bar */}
             {showSearchBar && (
               <form action={searchAction} method="GET" className="hidden xl:flex items-center relative group">
-                <Search className="absolute left-3 h-4 w-4 text-slate-400 pointer-events-none z-10" />
+                <Search className="absolute left-3 h-4 w-4 text-neutral-400 pointer-events-none z-10" />
                 <Input
                   type="search"
                   name="q"
                   placeholder="Search..."
-                  className="bg-slate-800 text-white pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 transition-all duration-300 w-48"
+                  className="bg-neutral-100/80 text-neutral-950 placeholder:text-neutral-400 pl-10 pr-4 border-neutral-200 focus-visible:ring-1 focus-visible:ring-neutral-400 transition-all duration-300 w-48 rounded-full text-sm"
                   aria-label="Search"
                 />
               </form>
@@ -94,7 +94,7 @@ export async function HeaderNav({ headerData: initialHeaderData, siteSetting, cu
             {buttons && buttons.length > 0 && (
               <div className="hidden xl:flex items-center gap-3">
                 {buttons.map((btn, idx) => (
-                  <CMSLink key={idx} {...btn.link} locale={currentLocale} />
+                  <CMSLink key={idx} {...btn.link} locale={currentLocale} className="rounded-full px-5 text-sm font-medium" />
                 ))}
               </div>
             )}

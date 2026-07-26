@@ -43,14 +43,14 @@ export function MobileNav({
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
-            className="text-slate-300 hover:text-white hover:bg-slate-800"
+            className="rounded-full border border-neutral-200 text-neutral-950 hover:bg-neutral-100 transition-colors"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -67,10 +67,10 @@ export function MobileNav({
         </SheetTrigger>
         <SheetContent
           side="right"
-          className="bg-[#0D1B2A] border-slate-800 text-slate-300 overflow-y-auto w-full! max-w-[320px] sm:max-w-100 px-4"
+          className="bg-white border-l border-neutral-200 text-neutral-950 overflow-y-auto w-full! max-w-[320px] sm:max-w-100 px-4"
         >
           <SheetHeader>
-            <SheetTitle className="text-left text-white mb-4">
+            <SheetTitle className="text-left text-neutral-950 mb-4 font-bold tracking-tighter text-xl">
               <span className="sr-only">Brand Logo</span>
               {logoType === 'svg' && logoSvgCode ? (
                 <div
@@ -81,7 +81,7 @@ export function MobileNav({
                 <ImageMedia
                   resource={logo}
                   alt="Brand Logo"
-                  imgClassName="w-auto h-auto max-w-24 object-contain"
+                  imgClassName="w-auto h-auto max-w-28 object-contain"
                   priority
                 />
               ) : (
@@ -90,7 +90,7 @@ export function MobileNav({
                   alt="Brand Logo"
                   width={96}
                   height={54}
-                  className="w-auto h-auto max-w-24 object-contain"
+                  className="w-auto h-auto max-w-28 object-contain"
                 />
               )}
             </SheetTitle>
@@ -107,12 +107,12 @@ export function MobileNav({
               {showSearchBar && (
                 <div className="flex flex-col gap-3 px-4">
                   <form action={searchAction} method="GET" className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400 pointer-events-none z-10" />
                     <Input
                       type="search"
                       name="q"
                       placeholder="Search..."
-                      className="bg-slate-800 text-white rounded-md pl-10 pr-4 border-slate-700 focus-visible:ring-1 focus-visible:ring-slate-500 w-full h-10"
+                      className="bg-neutral-100 text-neutral-950 placeholder:text-neutral-400 rounded-full pl-10 pr-4 border-neutral-200 focus-visible:ring-1 focus-visible:ring-neutral-400 w-full h-10 text-sm"
                       aria-label="Search"
                     />
                   </form>
@@ -122,10 +122,10 @@ export function MobileNav({
               {/* Nav Links */}
               <nav className="flex flex-col space-y-2 px-4">
                 {navLinks?.map((l0, idx) => (
-                  <div key={idx} className="border-b border-slate-800 pb-2">
+                  <div key={idx} className="border-b border-neutral-200 pb-2">
                     {l0.l1Items && l0.l1Items.length > 0 ? (
                       <details className="group">
-                        <summary className="flex items-center justify-between py-2 text-base font-medium text-white cursor-pointer list-none">
+                        <summary className="flex items-center justify-between py-2 text-base font-semibold text-neutral-950 cursor-pointer list-none">
                           <CMSLink {...l0.link} locale={currentLocale} className="pointer-events-none" />
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -137,7 +137,7 @@ export function MobileNav({
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
-                            className="transition-transform group-open:rotate-180"
+                            className="transition-transform group-open:rotate-180 text-neutral-400"
                           >
                             <polyline points="6 9 12 15 18 9"></polyline>
                           </svg>
@@ -147,7 +147,7 @@ export function MobileNav({
                             <div key={idx1}>
                               {l1.l2Items && l1.l2Items.length > 0 ? (
                                 <details className="group/l1">
-                                  <summary className="flex items-center justify-between py-2 text-sm text-slate-300 cursor-pointer list-none">
+                                  <summary className="flex items-center justify-between py-2 text-sm font-medium text-neutral-700 cursor-pointer list-none">
                                     <CMSLink {...l1.link} locale={currentLocale} className="pointer-events-none" />
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
@@ -159,17 +159,17 @@ export function MobileNav({
                                       strokeWidth="2"
                                       strokeLinecap="round"
                                       strokeLinejoin="round"
-                                      className="transition-transform group-open/l1:rotate-180"
+                                      className="transition-transform group-open/l1:rotate-180 text-neutral-400"
                                     >
                                       <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                   </summary>
-                                  <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-slate-800">
+                                  <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-neutral-200">
                                     {l1.l2Items.map((l2, idx2) => (
                                       <div key={idx2}>
                                         {l2.l3Items && l2.l3Items.length > 0 ? (
                                           <details className="group/l2">
-                                            <summary className="flex items-center justify-between py-1 text-sm text-slate-400 cursor-pointer list-none">
+                                            <summary className="flex items-center justify-between py-1 text-sm text-neutral-600 cursor-pointer list-none">
                                               <CMSLink
                                                 {...l2.link}
                                                 locale={currentLocale}
@@ -185,17 +185,17 @@ export function MobileNav({
                                                 strokeWidth="2"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
-                                                className="transition-transform group-open/l2:rotate-180"
+                                                className="transition-transform group-open/l2:rotate-180 text-neutral-400"
                                               >
                                                 <polyline points="6 9 12 15 18 9"></polyline>
                                               </svg>
                                             </summary>
-                                            <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-slate-800">
+                                            <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-neutral-200">
                                               {l2.l3Items.map((l3, idx3) => (
                                                 <div key={idx3}>
                                                   {l3.l4Items && l3.l4Items.length > 0 ? (
                                                     <details className="group/l3">
-                                                      <summary className="flex items-center justify-between py-1 text-sm text-slate-500 cursor-pointer list-none">
+                                                      <summary className="flex items-center justify-between py-1 text-sm text-neutral-500 cursor-pointer list-none">
                                                         <CMSLink
                                                           {...l3.link}
                                                           locale={currentLocale}
@@ -211,18 +211,18 @@ export function MobileNav({
                                                           strokeWidth="2"
                                                           strokeLinecap="round"
                                                           strokeLinejoin="round"
-                                                          className="transition-transform group-open/l3:rotate-180"
+                                                          className="transition-transform group-open/l3:rotate-180 text-neutral-400"
                                                         >
                                                           <polyline points="6 9 12 15 18 9"></polyline>
                                                         </svg>
                                                       </summary>
-                                                      <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-slate-800">
+                                                      <div className="pl-4 flex flex-col space-y-2 mt-2 border-l border-neutral-200">
                                                         {l3.l4Items.map((l4, idx4) => (
                                                           <div key={idx4} className="py-1">
                                                             <CMSLink
                                                               {...l4.link}
                                                               locale={currentLocale}
-                                                              className="text-sm text-slate-500"
+                                                              className="text-sm text-neutral-500 hover:text-neutral-950"
                                                             />
                                                           </div>
                                                         ))}
@@ -233,7 +233,7 @@ export function MobileNav({
                                                       <CMSLink
                                                         {...l3.link}
                                                         locale={currentLocale}
-                                                        className="text-sm text-slate-500"
+                                                        className="text-sm text-neutral-500 hover:text-neutral-950"
                                                       />
                                                     </div>
                                                   )}
@@ -246,7 +246,7 @@ export function MobileNav({
                                             <CMSLink
                                               {...l2.link}
                                               locale={currentLocale}
-                                              className="text-sm text-slate-400"
+                                              className="text-sm text-neutral-600 hover:text-neutral-950"
                                             />
                                           </div>
                                         )}
@@ -256,7 +256,7 @@ export function MobileNav({
                                 </details>
                               ) : (
                                 <div className="py-2">
-                                  <CMSLink {...l1.link} locale={currentLocale} className="text-sm text-slate-300" />
+                                  <CMSLink {...l1.link} locale={currentLocale} className="text-sm text-neutral-700 hover:text-neutral-950 font-medium" />
                                 </div>
                               )}
                             </div>
@@ -265,7 +265,7 @@ export function MobileNav({
                       </details>
                     ) : (
                       <div className="py-2">
-                        <CMSLink {...l0.link} locale={currentLocale} className="text-base font-medium text-white" />
+                        <CMSLink {...l0.link} locale={currentLocale} className="text-base font-semibold text-neutral-950 hover:text-neutral-700" />
                       </div>
                     )}
                   </div>
@@ -275,10 +275,10 @@ export function MobileNav({
 
             {/* CTA Buttons */}
             {buttons && buttons.length > 0 && (
-              <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-slate-800">
+              <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-neutral-200">
                 {buttons.map((btn, idx) => (
                   <div key={idx} onClick={() => setOpen(false)}>
-                    <CMSLink {...btn.link} locale={currentLocale} className="w-full justify-center" />
+                    <CMSLink {...btn.link} locale={currentLocale} className="w-full justify-center rounded-full" />
                   </div>
                 ))}
               </div>
