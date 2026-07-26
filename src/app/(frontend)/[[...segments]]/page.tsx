@@ -15,6 +15,7 @@ import { getCachedGlobalSettings } from '@/utilities/getGlobals'
 import { getEffectiveRobots } from '@/utilities/getEffectiveRobots'
 import { getServerSideURL } from '@/utilities/getURL'
 import type { GlobalSetting, Page } from '@/payload-types'
+import { PayloadRedirects } from '@/components/PayloadRedirects'
 
 interface PageProps {
   params: Promise<{
@@ -128,7 +129,7 @@ export default async function Pages({ params }: PageProps) {
   })) as Page | null
 
   if (!pageDoc) {
-    notFound()
+    return <PayloadRedirects url={cleanPath} locale={locale} />
   }
 
   return (
