@@ -46,13 +46,13 @@ export async function generateMetadata(): Promise<Metadata> {
     typeof siteSetting?.general?.icon16 === 'object' && siteSetting?.general?.icon16?.mimeType
       ? siteSetting?.general?.icon16.mimeType
       : ''
-  const icon32Url =
-    typeof siteSetting?.general?.icon32 === 'object' && siteSetting?.general?.icon32?.url
-      ? siteSetting?.general?.icon32?.url
+  const icon48Url =
+    typeof siteSetting?.general?.icon48 === 'object' && siteSetting?.general?.icon48?.url
+      ? siteSetting?.general?.icon48?.url
       : ''
-  const icon32MimeType =
-    typeof siteSetting?.general?.icon32 === 'object' && siteSetting?.general?.icon32?.mimeType
-      ? siteSetting?.general?.icon32?.mimeType
+  const icon48MimeType =
+    typeof siteSetting?.general?.icon48 === 'object' && siteSetting?.general?.icon48?.mimeType
+      ? siteSetting?.general?.icon48?.mimeType
       : ''
   const icon96Url =
     typeof siteSetting?.general?.icon96 === 'object' && siteSetting?.general?.icon96?.url
@@ -72,6 +72,19 @@ export async function generateMetadata(): Promise<Metadata> {
     siteSetting?.general?.appleTouchIcon180?.mimeType
       ? siteSetting?.general?.appleTouchIcon180?.mimeType
       : ''
+
+  const ogImageObj =
+    typeof siteSetting?.general?.openGraphImage === 'object' && siteSetting?.general?.openGraphImage !== null
+      ? siteSetting.general.openGraphImage
+      : null
+
+  const fallbackOgImageUrl = `${serverURL}/opengraph.png`
+
+  const ogImageUrl = ogImageObj?.url
+    ? ogImageObj.url.startsWith('http')
+      ? ogImageObj.url
+      : `${serverURL}${ogImageObj.url}`
+    : fallbackOgImageUrl
 
   const alternatesMetadata = getLocalizedCanonicalAndAlternates(
     siteSetting?.canonical || '/',
@@ -118,22 +131,42 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     publisher: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
+    openGraph: {
+      title: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
+      description: siteSetting?.general?.description
+        ? siteSetting.general?.description
+        : 'BrandLift',
+      url: serverURL,
+      siteName: siteSetting?.general?.name ? siteSetting.general?.name : 'BrandLift',
+      images: ogImageUrl
+        ? [
+            {
+              url: ogImageUrl,
+              width: ogImageObj?.width || 1200,
+              height: ogImageObj?.height || 630,
+              alt: ogImageObj?.alt || siteSetting?.general?.name || 'BrandLift',
+            },
+          ]
+        : [],
+      locale: activeLocale,
+      type: 'website',
+    },
     icons: {
       icon: [
         {
           url: favicon,
           type: 'image/x-icon',
-          sizes: '48x48',
+          sizes: '32x32',
         },
         ...(icon16Url ? [{
           url: icon16Url,
           type: icon16MimeType,
           sizes: '16x16',
         }] : []),
-        ...(icon32Url ? [{
-          url: icon32Url,
-          type: icon32MimeType,
-          sizes: '32x32',
+        ...(icon48Url ? [{
+          url: icon48Url,
+          type: icon48MimeType,
+          sizes: '48x48',
         }] : []),
         ...(icon96Url ? [{
           url: icon96Url,

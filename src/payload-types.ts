@@ -1256,7 +1256,7 @@ export interface GlobalSetting {
     name?: string | null;
     description?: string | null;
     /**
-     * Select a 48 x 48 pixel ICO to display in browser tabs.
+     * Select a 32 x 32 pixel ICO to display in browser tabs.
      */
     favicon?: (number | null) | Media;
     /**
@@ -1264,9 +1264,9 @@ export interface GlobalSetting {
      */
     icon16?: (number | null) | Media;
     /**
-     * Select a 32 x 32 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG
+     * Select a 48 x 48 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG
      */
-    icon32?: (number | null) | Media;
+    icon48?: (number | null) | Media;
     /**
      * Select a 96 x 96 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG
      */
@@ -1275,6 +1275,10 @@ export interface GlobalSetting {
      * Select a 180 x 180 pixel PNG
      */
     appleTouchIcon180?: (number | null) | Media;
+    /**
+     * Select a 1200 x 630 pixel PNG for default social sharing (Open Graph / Twitter).
+     */
+    openGraphImage?: (number | null) | Media;
   };
   seo: {
     /**
@@ -1674,9 +1678,10 @@ export interface GlobalSettingsSelect<T extends boolean = true> {
         description?: T;
         favicon?: T;
         icon16?: T;
-        icon32?: T;
+        icon48?: T;
         icon96?: T;
         appleTouchIcon180?: T;
+        openGraphImage?: T;
       };
   seo?:
     | T

@@ -43,14 +43,14 @@ export const GlobalSettings: GlobalConfig = {
                   in: ['image/x-icon'],
                 },
                 width: {
-                  in: [48, null],
+                  in: [32, null],
                 },
                 height: {
-                  in: [48, null],
+                  in: [32, null],
                 },
               },
               admin: {
-                description: 'Select a 48 x 48 pixel ICO to display in browser tabs.',
+                description: 'Select a 32 x 32 pixel ICO to display in browser tabs.',
                 allowCreate: false,
               },
             },
@@ -84,8 +84,8 @@ export const GlobalSettings: GlobalConfig = {
               },
             },
             {
-              name: 'icon32',
-              label: 'Icon 32X32',
+              name: 'icon48',
+              label: 'Icon 48X48',
               type: 'upload',
               relationTo: 'media',
               filterOptions: {
@@ -101,14 +101,14 @@ export const GlobalSettings: GlobalConfig = {
                   ],
                 },
                 width: {
-                  in: [32, null],
+                  in: [48, null],
                 },
                 height: {
-                  in: [32, null],
+                  in: [48, null],
                 },
               },
               admin: {
-                description: 'Select a 32 x 32 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG',
+                description: 'Select a 48 x 48 pixel ICO, SVG, WEBP, AVIF, PNG, JPG or JPEG',
                 allowCreate: false,
               },
             },
@@ -159,6 +159,27 @@ export const GlobalSettings: GlobalConfig = {
               },
               admin: {
                 description: 'Select a 180 x 180 pixel PNG',
+                allowCreate: false,
+              },
+            },
+            {
+              name: 'openGraphImage',
+              label: 'Open Graph Image 1200X630',
+              type: 'upload',
+              relationTo: 'media',
+              filterOptions: {
+                mimeType: {
+                  in: ['image/png'],
+                },
+                width: {
+                  in: [1200],
+                },
+                height: {
+                  in: [630],
+                },
+              },
+              admin: {
+                description: 'Select a 1200 x 630 pixel PNG for default social sharing (Open Graph / Twitter).',
                 allowCreate: false,
               },
             },

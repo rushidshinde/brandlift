@@ -20,7 +20,7 @@ import {
 import { getCachedGlobalSettings } from '@/utilities/getGlobals'
 import { getEffectiveRobots } from '@/utilities/getEffectiveRobots'
 import { getServerSideURL } from '@/utilities/getURL'
-import type { GlobalSetting, Page } from '@/payload-types'
+import type { GlobalSetting, Media, Page } from '@/payload-types'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 
 
@@ -99,10 +99,54 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const siteSetting: GlobalSetting = await getCachedGlobalSettings()
   const effectiveRobots = getEffectiveRobots(siteSetting?.seo?.robots, pageDoc.advanced?.robots)
 
+  const pageMetaImageObj =
+    typeof pageDoc.meta?.image === 'object' && pageDoc.meta?.image !== null
+      ? (pageDoc.meta.image as Media)
+      : null
+
+  const globalOgImageObj =
+    typeof siteSetting?.general?.openGraphImage === 'object' && siteSetting?.general?.openGraphImage !== null
+      ? siteSetting.general.openGraphImage
+      : null
+
+  const fallbackOgImageUrl = `${serverURL}/opengraph.png`
+
+  const ogImageUrl = pageMetaImageObj?.url
+    ? pageMetaImageObj.url.startsWith('http')
+      ? pageMetaImageObj.url
+      : `${serverURL}${pageMetaImageObj.url}`
+    : globalOgImageObj?.url
+    ? globalOgImageObj.url.startsWith('http')
+      ? globalOgImageObj.url
+      : `${serverURL}${globalOgImageObj.url}`
+    : fallbackOgImageUrl
+
+  const ogImageAlt = pageMetaImageObj?.alt || globalOgImageObj?.alt || title
+  const ogImageWidth = pageMetaImageObj?.width || globalOgImageObj?.width || 1200
+  const ogImageHeight = pageMetaImageObj?.height || globalOgImageObj?.height || 630
+  const canonicalUrl = alternates?.canonical || `${serverURL}${cleanPath}`
+  const siteName = siteSetting?.general?.name || 'BrandLift'
+
   return {
     title,
     description,
     alternates,
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName,
+      images: [
+        {
+          url: ogImageUrl,
+          alt: ogImageAlt,
+          width: ogImageWidth,
+          height: ogImageHeight,
+        },
+      ],
+      locale,
+      type: 'website',
+    },
     robots: {
       index: effectiveRobots.index,
       follow: effectiveRobots.follow,
