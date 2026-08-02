@@ -202,6 +202,7 @@ export interface Page {
     | ServicesBlock
     | WhyBrandLiftBlock
     | ProcessBlock
+    | StatsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1120,6 +1121,44 @@ export interface ProcessBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock".
+ */
+export interface StatsBlock {
+  badgeText?: string | null;
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  stats?:
+    | {
+        prefix?: string | null;
+        value: number;
+        suffix?: string | null;
+        /**
+         * 0 for integer, 1 for float
+         */
+        decimals?: number | null;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'stats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1374,6 +1413,7 @@ export interface PagesSelect<T extends boolean = true> {
         services?: T | ServicesBlockSelect<T>;
         whyBrandLift?: T | WhyBrandLiftBlockSelect<T>;
         process?: T | ProcessBlockSelect<T>;
+        stats?: T | StatsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1702,6 +1742,26 @@ export interface ProcessBlockSelect<T extends boolean = true> {
         number?: T;
         title?: T;
         description?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock_select".
+ */
+export interface StatsBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  richText?: T;
+  stats?:
+    | T
+    | {
+        prefix?: T;
+        value?: T;
+        suffix?: T;
+        decimals?: T;
+        label?: T;
         id?: T;
       };
   id?: T;

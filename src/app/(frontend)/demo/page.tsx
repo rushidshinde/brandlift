@@ -512,7 +512,7 @@ export default function HomePage() {
                 ["4.8x", "Average growth impact"],
               ].map(([value, label]) => (
                 <div key={label} className="border-t border-neutral-200 pt-6">
-                  <div className="text-5xl font-semibold tracking-[-0.05em] md:text-6xl">
+                  <div className="text-5xl font-semibold tracking-tighter md:text-6xl">
                     {value}
                   </div>
                   <p className="mt-3 text-neutral-500">{label}</p>

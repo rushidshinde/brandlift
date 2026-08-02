@@ -29,6 +29,7 @@ import { About } from '@/blocks/About/config'
 import { Services } from '@/blocks/Services/config'
 import { WhyBrandLift } from '@/blocks/WhyBrandLift/config'
 import { Process } from '@/blocks/Process/config'
+import { Stats } from '@/blocks/Stats/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -84,7 +85,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, Process],
+              blocks: [BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, Process, Stats],
               localized: true,
               required: true,
               admin: {
