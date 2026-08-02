@@ -21,7 +21,7 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
   return (
     <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
       <div className="container">
-        <div className="grid gap-12 py-20 lg:grid-cols-2 lg:gap-16 lg:py-32">
+        <div className="grid gap-16 py-24 lg:grid-cols-2 lg:py-36">
           {/* Left Column */}
           <div>
             {badgeText && (
@@ -31,7 +31,7 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
             )}
 
             {heading && (
-              <h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl md:text-5xl lg:text-6xl">
+              <h2 className="max-w-xl text-4xl font-semibold leading-tight tracking-[-0.04em] md:text-6xl">
                 {heading}
               </h2>
             )}
@@ -40,16 +40,18 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
           {/* Right Column */}
           <div className="flex flex-col justify-end">
             {description && (
-              <div className="text-lg leading-8 text-neutral-600 lg:text-xl lg:leading-9 [&_p]:mb-6 last:[&_p]:mb-0">
-                <RichText data={description} enableGutter={false} className='text-lg lg:text-xl leading-8 lg:leading-9'/>
-              </div>
+              <RichText
+                data={description}
+                enableGutter={false}
+                className="prose-p:text-xl prose-p:leading-9 prose-p:text-neutral-600 prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-6"
+              />
             )}
 
             {link && (link.url || link.reference || link.label) && (
               <div className="mt-8">
                 <CMSLink
                   {...link}
-                  className="inline-flex items-center gap-2 font-medium"
+                  className="inline-flex items-center gap-2 text-lg font-medium text-neutral-900 hover:no-underline"
                 />
               </div>
             )}
