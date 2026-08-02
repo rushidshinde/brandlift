@@ -205,6 +205,7 @@ export interface Page {
     | StatsBlock
     | TestimonialsBlock
     | FAQBlock
+    | FinalCTABlock
   )[];
   meta?: {
     title?: string | null;
@@ -1241,6 +1242,109 @@ export interface FAQBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FinalCTABlock".
+ */
+export interface FinalCTABlock {
+  badgeText?: string | null;
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
+          /**
+           * Choose the size of the link button.
+           */
+          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          /**
+           * Optionally attach an icon to this link.
+           */
+          iconType?: ('none' | 'lucide' | 'media') | null;
+          /**
+           * Select a built-in icon to display.
+           */
+          iconName?:
+            | (
+                | 'ArrowRight'
+                | 'ArrowLeft'
+                | 'ArrowUp'
+                | 'ArrowDown'
+                | 'ArrowDownLeft'
+                | 'ArrowDownRight'
+                | 'ArrowUpLeft'
+                | 'ArrowUpRight'
+                | 'ExternalLink'
+                | 'Download'
+                | 'Upload'
+                | 'Plus'
+                | 'Minus'
+                | 'Check'
+                | 'X'
+                | 'Mail'
+                | 'Phone'
+                | 'Search'
+                | 'Settings'
+                | 'Star'
+                | 'Heart'
+                | 'Share'
+                | 'Trash'
+                | 'Edit'
+                | 'Eye'
+                | 'Link'
+                | 'Globe'
+                | 'User'
+                | 'Users'
+                | 'Calendar'
+                | 'Clock'
+                | 'MapPin'
+                | 'Info'
+                | 'AlertCircle'
+                | 'ChevronRight'
+                | 'ChevronLeft'
+                | 'ChevronRightCircle'
+                | 'ChevronLeftCircle'
+                | 'Play'
+              )
+            | null;
+          /**
+           * Upload an SVG or image to use as the icon.
+           */
+          iconUpload?: (number | null) | Media;
+          iconPosition?: ('before' | 'after') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'finalCTA';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1498,6 +1602,7 @@ export interface PagesSelect<T extends boolean = true> {
         stats?: T | StatsBlockSelect<T>;
         testimonials?: T | TestimonialsBlockSelect<T>;
         faq?: T | FAQBlockSelect<T>;
+        finalCTA?: T | FinalCTABlockSelect<T>;
       };
   meta?:
     | T
@@ -1882,6 +1987,36 @@ export interface FAQBlockSelect<T extends boolean = true> {
     | {
         question?: T;
         answer?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FinalCTABlock_select".
+ */
+export interface FinalCTABlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  richText?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+              size?: T;
+              iconType?: T;
+              iconName?: T;
+              iconUpload?: T;
+              iconPosition?: T;
+            };
         id?: T;
       };
   id?: T;

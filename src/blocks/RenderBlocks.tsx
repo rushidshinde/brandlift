@@ -15,6 +15,7 @@ import { ProcessBlock } from '@/blocks/Process/Component'
 import { StatsBlock } from '@/blocks/Stats/Component'
 import { TestimonialsBlock } from '@/blocks/Testimonials/Component'
 import { FAQBlock } from '@/blocks/FAQ/Component'
+import { FinalCTABlock } from '@/blocks/FinalCTA/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -27,6 +28,7 @@ const blockComponents = {
   stats: StatsBlock,
   testimonials: TestimonialsBlock,
   faq: FAQBlock,
+  finalCTA: FinalCTABlock,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,
