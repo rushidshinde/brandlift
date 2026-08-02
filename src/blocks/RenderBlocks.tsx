@@ -13,6 +13,7 @@ import { ServicesBlock } from '@/blocks/Services/Component'
 import { WhyBrandLiftBlock } from '@/blocks/WhyBrandLift/Component'
 import { ProcessBlock } from '@/blocks/Process/Component'
 import { StatsBlock } from '@/blocks/Stats/Component'
+import { TestimonialsBlock } from '@/blocks/Testimonials/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -23,6 +24,7 @@ const blockComponents = {
   whyBrandLift: WhyBrandLiftBlock,
   process: ProcessBlock,
   stats: StatsBlock,
+  testimonials: TestimonialsBlock,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,

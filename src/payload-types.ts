@@ -203,6 +203,7 @@ export interface Page {
     | WhyBrandLiftBlock
     | ProcessBlock
     | StatsBlock
+    | TestimonialsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1159,6 +1160,40 @@ export interface StatsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock".
+ */
+export interface TestimonialsBlock {
+  badgeText?: string | null;
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  items?:
+    | {
+        rating?: number | null;
+        quote: string;
+        name: string;
+        role?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'testimonials';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1414,6 +1449,7 @@ export interface PagesSelect<T extends boolean = true> {
         whyBrandLift?: T | WhyBrandLiftBlockSelect<T>;
         process?: T | ProcessBlockSelect<T>;
         stats?: T | StatsBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1762,6 +1798,25 @@ export interface StatsBlockSelect<T extends boolean = true> {
         suffix?: T;
         decimals?: T;
         label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock_select".
+ */
+export interface TestimonialsBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  richText?: T;
+  items?:
+    | T
+    | {
+        rating?: T;
+        quote?: T;
+        name?: T;
+        role?: T;
         id?: T;
       };
   id?: T;
