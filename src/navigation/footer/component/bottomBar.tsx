@@ -28,7 +28,6 @@ export default async function BottomBar({
           : `© ${year} BrandLift. All rights reserved.`}
         {developedByLabel && developedByUrl && (
           <span className="ml-1">
-            Developed by{' '}
             <Link
               href={developedByUrl || '#'}
               target="_blank"
