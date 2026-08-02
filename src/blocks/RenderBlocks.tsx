@@ -11,6 +11,7 @@ import { TrustedByBlock } from '@/blocks/TrustedBy/Component'
 import { AboutBlock } from '@/blocks/About/Component'
 import { ServicesBlock } from '@/blocks/Services/Component'
 import { WhyBrandLiftBlock } from '@/blocks/WhyBrandLift/Component'
+import { ProcessBlock } from '@/blocks/Process/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -19,6 +20,7 @@ const blockComponents = {
   about: AboutBlock,
   services: ServicesBlock,
   whyBrandLift: WhyBrandLiftBlock,
+  process: ProcessBlock,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,

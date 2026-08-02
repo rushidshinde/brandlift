@@ -469,7 +469,7 @@ export default function HomePage() {
                 Our process
               </p>
 
-              <h2 className="max-w-3xl text-5xl font-semibold tracking-[-0.05em] md:text-7xl">
+              <h2 className="max-w-3xl text-5xl font-semibold tracking-tighter md:text-7xl">
                 Simple process.
                 <br />
                 Serious results.

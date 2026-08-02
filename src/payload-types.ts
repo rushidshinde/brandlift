@@ -201,6 +201,7 @@ export interface Page {
     | AboutBlock
     | ServicesBlock
     | WhyBrandLiftBlock
+    | ProcessBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1083,6 +1084,42 @@ export interface WhyBrandLiftBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessBlock".
+ */
+export interface ProcessBlock {
+  badgeText?: string | null;
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  steps?:
+    | {
+        /**
+         * Optional custom number (e.g. 01). If left blank, position index is used.
+         */
+        number?: string | null;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'process';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1336,6 +1373,7 @@ export interface PagesSelect<T extends boolean = true> {
         about?: T | AboutBlockSelect<T>;
         services?: T | ServicesBlockSelect<T>;
         whyBrandLift?: T | WhyBrandLiftBlockSelect<T>;
+        process?: T | ProcessBlockSelect<T>;
       };
   meta?:
     | T
@@ -1641,6 +1679,24 @@ export interface WhyBrandLiftBlockSelect<T extends boolean = true> {
   heading?: T;
   mutedHeading?: T;
   items?:
+    | T
+    | {
+        number?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessBlock_select".
+ */
+export interface ProcessBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  richText?: T;
+  steps?:
     | T
     | {
         number?: T;
