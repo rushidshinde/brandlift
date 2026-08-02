@@ -200,6 +200,7 @@ export interface Page {
     | TrustedByBlock
     | AboutBlock
     | ServicesBlock
+    | WhyBrandLiftBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1059,6 +1060,29 @@ export interface ServicesBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyBrandLiftBlock".
+ */
+export interface WhyBrandLiftBlock {
+  badgeText?: string | null;
+  heading: string;
+  mutedHeading?: string | null;
+  items?:
+    | {
+        /**
+         * Optional number (e.g. 01). If left blank, position index is used.
+         */
+        number?: string | null;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'whyBrandLift';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1311,6 +1335,7 @@ export interface PagesSelect<T extends boolean = true> {
         trustedBy?: T | TrustedByBlockSelect<T>;
         about?: T | AboutBlockSelect<T>;
         services?: T | ServicesBlockSelect<T>;
+        whyBrandLift?: T | WhyBrandLiftBlockSelect<T>;
       };
   meta?:
     | T
@@ -1602,6 +1627,25 @@ export interface ServicesBlockSelect<T extends boolean = true> {
               tag?: T;
               id?: T;
             };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyBrandLiftBlock_select".
+ */
+export interface WhyBrandLiftBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  heading?: T;
+  mutedHeading?: T;
+  items?:
+    | T
+    | {
+        number?: T;
+        title?: T;
+        description?: T;
         id?: T;
       };
   id?: T;
