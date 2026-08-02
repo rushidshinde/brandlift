@@ -64,6 +64,9 @@ export const Footer: GlobalConfig = {
                 language: 'html',
                 description: 'Paste your raw SVG code here. Make sure it contains valid SVG markup.',
                 condition: (data) => data?.logoType === 'svg',
+                components: {
+                  Field: '@/components/admin/SvgCodeEditor#SvgCodeEditor',
+                },
               },
             },
             {
