@@ -51,7 +51,7 @@ export const Header: GlobalConfig = {
               admin: {
                 allowCreate: false,
                 description: 'The brand logo displayed in the header.',
-                condition: (data) => data.logoType !== 'svg',
+                condition: (data) => data?.logoType !== 'svg',
               },
             },
             {
@@ -62,7 +62,7 @@ export const Header: GlobalConfig = {
               admin: {
                 language: 'html',
                 description: 'Paste your raw SVG code here. Make sure it contains valid SVG markup.',
-                condition: (data) => data.logoType === 'svg',
+                condition: (data) => data?.logoType === 'svg',
               },
             },
             {
