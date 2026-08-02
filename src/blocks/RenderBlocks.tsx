@@ -9,12 +9,14 @@ import { SliderHero } from '@/heros/SliderHero'
 import { BrandLiftHero } from '@/heros/BrandLiftHero'
 import { TrustedByBlock } from '@/blocks/TrustedBy/Component'
 import { AboutBlock } from '@/blocks/About/Component'
+import { ServicesBlock } from '@/blocks/Services/Component'
 
 const blockComponents = {
   content: ContentBlock,
   brandLiftHero: BrandLiftHero,
   trustedBy: TrustedByBlock,
   about: AboutBlock,
+  services: ServicesBlock,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,
