@@ -18,11 +18,7 @@ export const MarkdownCodeEditor: React.FC<{
   return (
     <div className="field-type code-editor-field mb-6">
       <FieldLabel label={field?.label || 'Markdown Content'} required={field?.required} />
-      <div className="relative mt-2 overflow-hidden rounded-md border-2 border-neutral-400 bg-[#1d1f21] font-mono text-sm text-neutral-100 transition-colors focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 dark:border-neutral-600">
-        <div className="flex items-center justify-between border-b border-neutral-700 bg-[#141517] px-4 py-2 text-xs font-semibold text-neutral-400">
-          <span>Markdown Code Editor</span>
-          <span className="uppercase tracking-wider">Markdown</span>
-        </div>
+      <div className="relative mt-2 overflow-hidden rounded-md bg-[#1d1f21] font-mono text-sm text-neutral-100">
         <Editor
           value={currentValue}
           onValueChange={(code) => setValue(code)}
@@ -33,6 +29,8 @@ export const MarkdownCodeEditor: React.FC<{
             fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
             fontSize: 14,
             minHeight: 350,
+            border: '1x solid var(--theme-elevation-100)',
+            borderRadius: '6px',
           }}
           className="min-h-87.5 focus:outline-none"
         />
