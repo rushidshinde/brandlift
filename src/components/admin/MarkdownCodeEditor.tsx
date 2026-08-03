@@ -29,7 +29,7 @@ export const MarkdownCodeEditor: React.FC<{
             fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
             fontSize: 14,
             minHeight: 350,
-            border: '1x solid var(--theme-elevation-100)',
+            border: '1px solid var(--theme-elevation-100)',
             borderRadius: '6px',
           }}
           className="min-h-87.5 focus:outline-none"

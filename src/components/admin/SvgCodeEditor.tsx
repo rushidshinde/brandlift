@@ -29,7 +29,7 @@ export const SvgCodeEditor: React.FC<{
             fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
             fontSize: 14,
             minHeight: 160,
-            border: '1x solid var(--theme-elevation-100)',
+            border: '1px solid var(--theme-elevation-100)',
             borderRadius: '6px',
           }}
           className="min-h-40 focus:outline-none"
