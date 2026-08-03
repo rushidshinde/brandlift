@@ -11,7 +11,7 @@ import { cacheLife, cacheTag } from 'next/cache'
 
 export async function getLlmsTxtContent(locale: TypedLocale = DEFAULT_LOCALE): Promise<string> {
   'use cache'
-  cacheTag('llms')
+  cacheTag('llms', `llms_${locale}`)
   cacheLife('max')
 
   const siteSetting: GlobalSetting = await getCachedGlobalSettings(locale)
@@ -29,7 +29,7 @@ export async function getLlmsTxtContent(locale: TypedLocale = DEFAULT_LOCALE): P
     finalContent = `# ${siteTitle}\n\n${rawContent}`.trim()
   }
 
-  // 2. Prepare Optional Links
+  // 2. Prepare Optional Links for current locale
   const sitemapUrl = `${serverURL}/sitemap.xml`
   const optionalLinks: string[] = [`- [Sitemap](${sitemapUrl})`]
 
@@ -46,8 +46,13 @@ export async function getLlmsTxtContent(locale: TypedLocale = DEFAULT_LOCALE): P
   if (HAS_MULTIPLE_LOCALES) {
     for (const loc of SUPPORTED_LOCALES) {
       if (loc !== locale) {
-        const locPath = loc === DEFAULT_LOCALE ? `${serverURL}/llms.txt` : `${serverURL}/${loc}/llms.txt`
-        localizedResourceLinks.push(`- [LLMs (${loc})](${locPath})`)
+        const locLlmsTxtPath = loc === DEFAULT_LOCALE ? `${serverURL}/llms.txt` : `${serverURL}/${loc}/llms.txt`
+        localizedResourceLinks.push(`- [LLMs (${loc})](${locLlmsTxtPath})`)
+
+        if (enableLlmsFullTxt) {
+          const locLlmsFullTxtPath = loc === DEFAULT_LOCALE ? `${serverURL}/llms-full.txt` : `${serverURL}/${loc}/llms-full.txt`
+          localizedResourceLinks.push(`- [llms-full.txt (${loc})](${locLlmsFullTxtPath})`)
+        }
       }
     }
   }
@@ -61,7 +66,7 @@ export async function getLlmsTxtContent(locale: TypedLocale = DEFAULT_LOCALE): P
     finalContent += `\n\n## Optional\n\n${optionalLinks.join('\n')}`
   }
 
-  // 5. Append ## Localized Resources Section if alternate locales exist
+  // 5. Append ## Localized Resources Section for alternate locales
   if (localizedResourceLinks.length > 0) {
     if (/^##\s+Localized\s+Resources/im.test(finalContent)) {
       finalContent = finalContent.replace(/(^##\s+Localized\s+Resources[^\n]*\n)/im, (match) => {
@@ -84,7 +89,7 @@ export async function getLlmsFullTxtContent(
   locale: TypedLocale = DEFAULT_LOCALE,
 ): Promise<string | null> {
   'use cache'
-  cacheTag('llms-full')
+  cacheTag('llms-full', `llms-full_${locale}`)
   cacheLife('max')
 
   const siteSetting: GlobalSetting = await getCachedGlobalSettings(locale)
