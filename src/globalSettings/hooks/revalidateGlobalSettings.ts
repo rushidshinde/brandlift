@@ -8,6 +8,8 @@ export const revalidateGlobalSettings: GlobalAfterChangeHook = ({ doc, req: { pa
     revalidateTag('global_global-settings', 'max')
     revalidateTag('sitemap', 'max')
     revalidateTag('robots', 'max')
+    revalidateTag('llms', 'max')
+    revalidateTag('llms-full', 'max')
   }
   return doc
 }

@@ -11,6 +11,8 @@ const RESTRICTED_PATTERNS = [
   '/media/*',
   '/search',
   '/robots.txt',
+  '/llms.txt',
+  '/llms-full.txt',
   '/blog/*',
   '/case-study/*',
 ]
@@ -32,6 +34,10 @@ export function isRouteRestricted(path?: string | null): boolean {
   if (!path) return false
 
   const normalized = normalizePath(path)
+
+  if (normalized.endsWith('/llms.txt') || normalized.endsWith('/llms-full.txt')) {
+    return true
+  }
 
   for (const pattern of RESTRICTED_PATTERNS) {
     const normPattern = normalizePath(pattern)

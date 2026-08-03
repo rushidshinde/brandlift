@@ -2259,6 +2259,20 @@ export interface GlobalSetting {
       xmlData: string;
     };
   };
+  llms?: {
+    /**
+     * Enter markdown text for /llms.txt file.
+     */
+    llmsTxt?: string | null;
+    /**
+     * Enable full content bundle file at /llms-full.txt
+     */
+    enableLlmsFullTxt?: boolean | null;
+    /**
+     * Enter markdown text for /llms-full.txt file.
+     */
+    llmsFullTxt?: string | null;
+  };
   notFound?: {
     heading?: string | null;
     description?: string | null;
@@ -2632,6 +2646,13 @@ export interface GlobalSettingsSelect<T extends boolean = true> {
           | {
               xmlData?: T;
             };
+      };
+  llms?:
+    | T
+    | {
+        llmsTxt?: T;
+        enableLlmsFullTxt?: T;
+        llmsFullTxt?: T;
       };
   notFound?:
     | T

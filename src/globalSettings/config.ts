@@ -2,6 +2,7 @@ import { CodeFieldValidation, GlobalConfig, TextFieldSingleValidation } from 'pa
 import { anyone } from '@/access/anyone'
 import { revalidateGlobalSettings } from '@/globalSettings/hooks/revalidateGlobalSettings'
 import { validateSitemapXML } from '@/globalSettings/hooks/validateSitemapXML'
+import { validateMarkdown } from '@/globalSettings/hooks/validateMarkdown'
 import { link } from '@/fields/link'
 
 
@@ -499,6 +500,50 @@ export const GlobalSettings: GlobalConfig = {
                 },
               ],
             }
+          ],
+        },
+        {
+          name: 'llms',
+          label: 'LLMs.txt',
+          fields: [
+            {
+              name: 'llmsTxt',
+              label: 'llms.txt Content',
+              type: 'code',
+              localized: true,
+              admin: {
+                language: 'markdown',
+                description: 'Enter markdown text for /llms.txt file.',
+                components: {
+                  Field: '@/components/admin/MarkdownCodeEditor#MarkdownCodeEditor',
+                },
+              },
+              validate: validateMarkdown as CodeFieldValidation,
+            },
+            {
+              name: 'enableLlmsFullTxt',
+              label: 'Enable llms-full.txt',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: {
+                description: 'Enable full content bundle file at /llms-full.txt',
+              },
+            },
+            {
+              name: 'llmsFullTxt',
+              label: 'llms-full.txt Content',
+              type: 'code',
+              localized: true,
+              admin: {
+                language: 'markdown',
+                description: 'Enter markdown text for /llms-full.txt file.',
+                condition: (_, siblingData) => Boolean(siblingData?.enableLlmsFullTxt),
+                components: {
+                  Field: '@/components/admin/MarkdownCodeEditor#MarkdownCodeEditor',
+                },
+              },
+              validate: validateMarkdown as CodeFieldValidation,
+            },
           ],
         },
         {
