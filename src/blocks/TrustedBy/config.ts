@@ -16,6 +16,9 @@ export const TrustedBy: Block = {
   },
   imageURL: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="100%" height="100%"><defs><style>.skeleton { fill: %23e5e7eb; } .skeleton-dark { fill: %23d1d5db; } .border-line { stroke: %23f3f4f6; stroke-width: 2; } .pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; } @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }</style></defs><rect width="100%" height="100%" fill="%23ffffff" /><line x1="0" y1="200" x2="900" y2="200" class="border-line" /><line x1="0" y1="400" x2="900" y2="400" class="border-line" /><g class="pulse"><rect x="360" y="250" width="180" height="12" rx="6" class="skeleton" /><rect x="72" y="315" width="80" height="24" rx="6" class="skeleton-dark" /><rect x="224" y="315" width="140" height="24" rx="6" class="skeleton-dark" /><rect x="436" y="315" width="80" height="24" rx="6" class="skeleton-dark" /><rect x="588" y="315" width="90" height="24" rx="6" class="skeleton-dark" /><rect x="750" y="315" width="80" height="24" rx="6" class="skeleton-dark" /></g></svg>',
   imageAltText: 'Trusted By block preview',
+  admin: {
+    group: 'Social Proof',
+  },
   fields: [
     {
       name: 'heading',

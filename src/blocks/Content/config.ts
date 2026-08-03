@@ -64,6 +64,9 @@ const columnFields: Field[] = [
 export const Content: Block = {
   slug: 'content',
   interfaceName: 'ContentBlock',
+  admin: {
+    group: 'Content',
+  },
   fields: [
     {
       name: 'columns',
