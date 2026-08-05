@@ -35,6 +35,7 @@ import { Testimonials } from '@/blocks/Testimonials/config'
 import { FAQ } from '@/blocks/FAQ/config'
 import { FinalCTA } from '@/blocks/FinalCTA/config'
 import { Timeline } from '@/blocks/Timeline/config'
+import { MissionVision } from '@/blocks/MissionVision/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -90,7 +91,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, Process, Stats, Testimonials, FAQ, FinalCTA, Timeline],
+              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, Process, Stats, Testimonials, FAQ, FinalCTA, Timeline, MissionVision],
               localized: true,
               required: true,
               admin: {

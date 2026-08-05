@@ -208,6 +208,7 @@ export interface Page {
     | FAQBlock
     | FinalCTABlock
     | TimelineBlock
+    | MissionVisionBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1495,6 +1496,55 @@ export interface TimelineBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MissionVisionBlock".
+ */
+export interface MissionVisionBlock {
+  badgeText?: string | null;
+  heading?: string | null;
+  mutedHeading?: string | null;
+  cards?:
+    | {
+        theme: 'dark' | 'light';
+        iconName?:
+          | (
+              | 'HeartHandshake'
+              | 'Rocket'
+              | 'Target'
+              | 'Compass'
+              | 'Sparkles'
+              | 'ShieldCheck'
+              | 'Globe'
+              | 'Lightbulb'
+              | 'Gem'
+              | 'Users2'
+              | 'TrendingUp'
+            )
+          | null;
+        title: string;
+        description?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'missionVision';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1755,6 +1805,7 @@ export interface PagesSelect<T extends boolean = true> {
         faq?: T | FAQBlockSelect<T>;
         finalCTA?: T | FinalCTABlockSelect<T>;
         timeline?: T | TimelineBlockSelect<T>;
+        missionVision?: T | MissionVisionBlockSelect<T>;
       };
   meta?:
     | T
@@ -2229,6 +2280,26 @@ export interface TimelineBlockSelect<T extends boolean = true> {
     | {
         year?: T;
         content?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MissionVisionBlock_select".
+ */
+export interface MissionVisionBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  heading?: T;
+  mutedHeading?: T;
+  cards?:
+    | T
+    | {
+        theme?: T;
+        iconName?: T;
+        title?: T;
+        description?: T;
         id?: T;
       };
   id?: T;
