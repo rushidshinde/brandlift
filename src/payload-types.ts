@@ -987,6 +987,7 @@ export interface TrustedByBlock {
 export interface AboutBlock {
   badgeText?: string | null;
   heading: string;
+  mutedHeading?: string | null;
   description?: {
     root: {
       type: string;
@@ -1002,79 +1003,84 @@ export interface AboutBlock {
     };
     [k: string]: unknown;
   } | null;
-  link: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?: {
-      relationTo: 'pages';
-      value: number | Page;
-    } | null;
-    url?: string | null;
-    label: string;
-    /**
-     * Choose how the link should be rendered.
-     */
-    appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
-    /**
-     * Choose the size of the link button.
-     */
-    size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
-    /**
-     * Optionally attach an icon to this link.
-     */
-    iconType?: ('none' | 'lucide' | 'media') | null;
-    /**
-     * Select a built-in icon to display.
-     */
-    iconName?:
-      | (
-          | 'ArrowRight'
-          | 'ArrowLeft'
-          | 'ArrowUp'
-          | 'ArrowDown'
-          | 'ArrowDownLeft'
-          | 'ArrowDownRight'
-          | 'ArrowUpLeft'
-          | 'ArrowUpRight'
-          | 'ExternalLink'
-          | 'Download'
-          | 'Upload'
-          | 'Plus'
-          | 'Minus'
-          | 'Check'
-          | 'X'
-          | 'Mail'
-          | 'Phone'
-          | 'Search'
-          | 'Settings'
-          | 'Star'
-          | 'Heart'
-          | 'Share'
-          | 'Trash'
-          | 'Edit'
-          | 'Eye'
-          | 'Link'
-          | 'Globe'
-          | 'User'
-          | 'Users'
-          | 'Calendar'
-          | 'Clock'
-          | 'MapPin'
-          | 'Info'
-          | 'AlertCircle'
-          | 'ChevronRight'
-          | 'ChevronLeft'
-          | 'ChevronRightCircle'
-          | 'ChevronLeftCircle'
-          | 'Play'
-        )
-      | null;
-    /**
-     * Upload an SVG or image to use as the icon.
-     */
-    iconUpload?: (number | null) | Media;
-    iconPosition?: ('before' | 'after') | null;
-  };
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: number | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link') | null;
+          /**
+           * Choose the size of the link button.
+           */
+          size?: ('default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg') | null;
+          /**
+           * Optionally attach an icon to this link.
+           */
+          iconType?: ('none' | 'lucide' | 'media') | null;
+          /**
+           * Select a built-in icon to display.
+           */
+          iconName?:
+            | (
+                | 'ArrowRight'
+                | 'ArrowLeft'
+                | 'ArrowUp'
+                | 'ArrowDown'
+                | 'ArrowDownLeft'
+                | 'ArrowDownRight'
+                | 'ArrowUpLeft'
+                | 'ArrowUpRight'
+                | 'ExternalLink'
+                | 'Download'
+                | 'Upload'
+                | 'Plus'
+                | 'Minus'
+                | 'Check'
+                | 'X'
+                | 'Mail'
+                | 'Phone'
+                | 'Search'
+                | 'Settings'
+                | 'Star'
+                | 'Heart'
+                | 'Share'
+                | 'Trash'
+                | 'Edit'
+                | 'Eye'
+                | 'Link'
+                | 'Globe'
+                | 'User'
+                | 'Users'
+                | 'Calendar'
+                | 'Clock'
+                | 'MapPin'
+                | 'Info'
+                | 'AlertCircle'
+                | 'ChevronRight'
+                | 'ChevronLeft'
+                | 'ChevronRightCircle'
+                | 'ChevronLeftCircle'
+                | 'Play'
+              )
+            | null;
+          /**
+           * Upload an SVG or image to use as the icon.
+           */
+          iconUpload?: (number | null) | Media;
+          iconPosition?: ('before' | 'after') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'about';
@@ -1989,21 +1995,27 @@ export interface TrustedByBlockSelect<T extends boolean = true> {
 export interface AboutBlockSelect<T extends boolean = true> {
   badgeText?: T;
   heading?: T;
+  mutedHeading?: T;
   description?: T;
-  link?:
+  links?:
     | T
     | {
-        type?: T;
-        newTab?: T;
-        reference?: T;
-        url?: T;
-        label?: T;
-        appearance?: T;
-        size?: T;
-        iconType?: T;
-        iconName?: T;
-        iconUpload?: T;
-        iconPosition?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+              size?: T;
+              iconType?: T;
+              iconName?: T;
+              iconUpload?: T;
+              iconPosition?: T;
+            };
+        id?: T;
       };
   id?: T;
   blockName?: T;

@@ -8,15 +8,17 @@ import RichText from '@/components/RichText'
 export interface AboutBlockProps {
   badgeText?: string | null
   heading?: string | null
+  mutedHeading?: string | null
   description?: DefaultTypedEditorState | null
-  link?: Record<string, any> | null
+  links?: Array<{ link: Record<string, any>; id?: string | null }> | null
 }
 
 export const AboutBlock: React.FC<AboutBlockProps> = ({
   badgeText,
   heading,
+  mutedHeading,
   description,
-  link,
+  links,
 }) => {
   return (
     <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
@@ -30,9 +32,12 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
               </p>
             )}
 
-            {heading && (
+            {(heading || mutedHeading) && (
               <h2 className="max-w-xl text-4xl font-semibold leading-tight tracking-[-0.04em] md:text-6xl">
-                {heading}
+                {heading && <span>{heading} </span>}
+                {mutedHeading && (
+                  <span className="text-neutral-400 block sm:inline">{mutedHeading}</span>
+                )}
               </h2>
             )}
           </div>
@@ -47,12 +52,18 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
               />
             )}
 
-            {link && (link.url || link.reference || link.label) && (
-              <div className="mt-8">
-                <CMSLink
-                  {...link}
-                  className="inline-flex items-center gap-2 text-lg font-medium text-neutral-900 hover:no-underline"
-                />
+            {Array.isArray(links) && links.length > 0 && (
+              <div className="mt-8 flex flex-wrap gap-4">
+                {links.map(({ link }, index) => {
+                  if (!link) return null
+                  return (
+                    <CMSLink
+                      key={index}
+                      {...link}
+                      className="inline-flex items-center gap-2 text-lg font-medium text-neutral-900 hover:no-underline"
+                    />
+                  )
+                })}
               </div>
             )}
           </div>
