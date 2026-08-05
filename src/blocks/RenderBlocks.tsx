@@ -7,6 +7,7 @@ import { MediumImpactHero } from '@/heros/MediumImpact'
 import { LowImpactHero } from '@/heros/LowImpact'
 import { SliderHero } from '@/heros/SliderHero'
 import { BrandLiftHero } from '@/heros/BrandLiftHero'
+import { AboutHero } from '@/heros/AboutHero'
 import { TrustedByBlock } from '@/blocks/TrustedBy/Component'
 import { AboutBlock } from '@/blocks/About/Component'
 import { ServicesBlock } from '@/blocks/Services/Component'
@@ -19,6 +20,7 @@ import { FinalCTABlock } from '@/blocks/FinalCTA/Component'
 
 const blockComponents = {
   content: ContentBlock,
+  aboutHero: AboutHero,
   brandLiftHero: BrandLiftHero,
   trustedBy: TrustedByBlock,
   about: AboutBlock,
@@ -35,7 +37,7 @@ const blockComponents = {
   sliderHero: SliderHero,
 }
 
-const heroBlockTypes = ['brandLiftHero', 'highImpactHero', 'mediumImpactHero', 'lowImpactHero', 'sliderHero']
+const heroBlockTypes = ['aboutHero', 'brandLiftHero', 'highImpactHero', 'mediumImpactHero', 'lowImpactHero', 'sliderHero']
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
