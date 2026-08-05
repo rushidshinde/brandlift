@@ -52,7 +52,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({
 
         <div className="mt-10 grid gap-20 lg:grid-cols-[1.2fr_.8fr] items-stretch">
           {/* Left Content Area */}
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col justify-center max-w-200">
             {(title || titleHighlight) && (
               <h1 className="max-w-5xl text-[clamp(3.8rem,8vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.08em] whitespace-pre-line">
                 {title && <span>{title} </span>}
@@ -65,8 +65,12 @@ export const AboutHero: React.FC<AboutHeroProps> = ({
             )}
 
             {description && (
-              <div className="mt-10 max-w-2xl text-xl leading-9 text-neutral-600">
-                <RichText data={description} enableGutter={false} />
+              <div className="mt-10 max-w-2xl text-neutral-600">
+                <RichText
+                  data={description}
+                  enableGutter={false}
+                  className="prose-p:text-xl prose-p:leading-9 prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-6"
+                />
               </div>
             )}
 
