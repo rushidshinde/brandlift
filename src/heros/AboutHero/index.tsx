@@ -34,11 +34,12 @@ export const AboutHero: React.FC<AboutHeroProps> = ({
   const isImageMode = rightSideType === 'image' && media && typeof media === 'object'
 
   return (
-    <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
+    <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950 py-28 lg:py-40">
       {/* Background Subtle Radial Gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,.04),transparent_40%)] pointer-events-none" />
 
-      <div className="mx-auto max-w-337.5 px-6 py-28 lg:px-8 lg:py-40 relative z-10">
+      <div className="container">
+        <div className="relative z-10">
         {/* Badge / Overline */}
         {badgeText && (
           <Badge
@@ -127,6 +128,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({
           </div>
         </div>
       </div>
-    </section>
-  )
+    </div>
+  </section>
+)
 }

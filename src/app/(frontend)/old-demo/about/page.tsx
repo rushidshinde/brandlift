@@ -170,11 +170,11 @@ export default function AboutPage() {
 
       {/* Hero */}
 
-      <section className="relative overflow-hidden border-b border-neutral-200">
+      <section className="relative overflow-hidden border-b border-neutral-200 py-28 lg:py-40">
 
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,.04),transparent_40%)]" />
 
-        <div className="mx-auto max-w-[1350px] px-6 py-28 lg:px-8 lg:py-40">
+        <div className="container">
 
           <Badge
             variant="outline"
@@ -276,54 +276,58 @@ export default function AboutPage() {
 
       <section className="py-28 lg:py-40">
 
-        <div className="mx-auto grid max-w-[1350px] gap-20 px-6 lg:grid-cols-2 lg:px-8">
+        <div className="container">
 
-          <div>
+          <div className="grid gap-20 lg:grid-cols-2">
 
-            <p className="text-sm font-medium uppercase tracking-[0.3em] text-neutral-400">
-              Our Story
-            </p>
+            <div>
 
-            <h2 className="mt-6 text-5xl font-semibold leading-tight tracking-[-0.05em] lg:text-7xl">
+              <p className="text-sm font-medium uppercase tracking-[0.3em] text-neutral-400">
+                Our Story
+              </p>
 
-              Great brands
-              <br />
+              <h2 className="mt-6 text-5xl font-semibold leading-tight tracking-[-0.05em] lg:text-7xl">
 
-              aren't built
-              <br />
+                Great brands
+                <br />
 
-              <span className="text-neutral-400">
-                by accident.
-              </span>
+                aren't built
+                <br />
 
-            </h2>
+                <span className="text-neutral-400">
+                  by accident.
+                </span>
 
-          </div>
+              </h2>
 
-          <div className="space-y-8 text-lg leading-9 text-neutral-600">
+            </div>
 
-            <p>
+            <div className="space-y-8 text-lg leading-9 text-neutral-600">
 
-              BrandLift started with a simple belief: businesses deserve more
-              than beautiful visuals. They deserve brands with purpose,
-              direction, and measurable impact.
+              <p>
 
-            </p>
+                BrandLift started with a simple belief: businesses deserve more
+                than beautiful visuals. They deserve brands with purpose,
+                direction, and measurable impact.
 
-            <p>
+              </p>
 
-              Over the years we've evolved into a multidisciplinary creative
-              studio bringing together branding, digital experiences,
-              development, and marketing under one roof.
+              <p>
 
-            </p>
+                Over the years we've evolved into a multidisciplinary creative
+                studio bringing together branding, digital experiences,
+                development, and marketing under one roof.
 
-            <p>
+              </p>
 
-              Every project begins with curiosity and ends with a solution
-              designed to create meaningful business growth.
+              <p>
 
-            </p>
+                Every project begins with curiosity and ends with a solution
+                designed to create meaningful business growth.
+
+              </p>
+
+            </div>
 
           </div>
 
@@ -335,7 +339,7 @@ export default function AboutPage() {
 
       <section className="border-y border-neutral-200 bg-neutral-50 py-28 lg:py-36">
 
-        <div className="mx-auto max-w-[1350px] px-6 lg:px-8">
+        <div className="container">
 
           <div className="mb-20">
 
@@ -392,63 +396,67 @@ export default function AboutPage() {
 
       <section className="py-28 lg:py-40">
 
-        <div className="mx-auto grid max-w-[1350px] gap-8 px-6 lg:grid-cols-2 lg:px-8">
+        <div className="container">
 
-          <Card className="rounded-[2rem] border-0 bg-neutral-950 text-white">
+          <div className="grid gap-8 lg:grid-cols-2">
 
-            <CardContent className="p-12">
+            <Card className="rounded-[2rem] border-0 bg-neutral-950 text-white">
 
-              <HeartHandshake className="h-10 w-10" />
+              <CardContent className="p-12">
 
-              <h3 className="mt-12 text-5xl font-semibold tracking-tight">
-                Our Mission
-              </h3>
+                <HeartHandshake className="h-10 w-10" />
 
-              <p className="mt-8 text-lg leading-9 text-white/70">
+                <h3 className="mt-12 text-5xl font-semibold tracking-tight">
+                  Our Mission
+                </h3>
 
-                To empower ambitious businesses through thoughtful strategy,
-                exceptional design, and scalable digital experiences that
-                create long-term success.
+                <p className="mt-8 text-lg leading-9 text-white/70">
 
-              </p>
+                  To empower ambitious businesses through thoughtful strategy,
+                  exceptional design, and scalable digital experiences that
+                  create long-term success.
 
-            </CardContent>
+                </p>
 
-          </Card>
+              </CardContent>
 
-          <Card className="rounded-[2rem] border border-neutral-200">
+            </Card>
 
-            <CardContent className="p-12">
+            <Card className="rounded-[2rem] border border-neutral-200">
 
-              <Rocket className="h-10 w-10 text-neutral-900" />
+              <CardContent className="p-12">
 
-              <h3 className="mt-12 text-5xl font-semibold tracking-tight">
+                <Rocket className="h-10 w-10 text-neutral-900" />
 
-                Our Vision
+                <h3 className="mt-12 text-5xl font-semibold tracking-tight">
 
-              </h3>
+                  Our Vision
 
-              <p className="mt-8 text-lg leading-9 text-neutral-600">
+                </h3>
 
-                To become the trusted creative and technology partner for
-                businesses that aspire to build meaningful brands and industry
-                leading digital experiences.
+                <p className="mt-8 text-lg leading-9 text-neutral-600">
 
-              </p>
+                  To become the trusted creative and technology partner for
+                  businesses that aspire to build meaningful brands and industry
+                  leading digital experiences.
 
-            </CardContent>
+                </p>
 
-          </Card>
+              </CardContent>
+
+            </Card>
+
+          </div>
 
         </div>
 
       </section>
 
-            {/* Core Values */}
+      {/* Core Values */}
 
       <section className="border-y border-neutral-200 bg-neutral-50 py-28 lg:py-40">
 
-        <div className="mx-auto max-w-[1350px] px-6 lg:px-8">
+        <div className="container">
 
           <div className="mb-20 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
 
@@ -518,7 +526,7 @@ export default function AboutPage() {
 
       <section className="py-28 lg:py-40">
 
-        <div className="mx-auto max-w-[1350px] px-6 lg:px-8">
+        <div className="container">
 
           <div className="mb-24 text-center">
 
@@ -590,7 +598,7 @@ export default function AboutPage() {
 
       <section className="overflow-hidden bg-neutral-950 py-28 text-white lg:py-40">
 
-        <div className="mx-auto max-w-[1350px] px-6 lg:px-8">
+        <div className="container">
 
           <div className="grid gap-20 lg:grid-cols-[0.9fr_1.1fr]">
 
@@ -698,11 +706,11 @@ export default function AboutPage() {
 
       </section>
 
-            {/* Leadership Team */}
+      {/* Leadership Team */}
 
       <section className="py-28 lg:py-40">
 
-        <div className="mx-auto max-w-[1350px] px-6 lg:px-8">
+        <div className="container">
 
           <div className="mb-20 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
 
@@ -786,9 +794,9 @@ export default function AboutPage() {
 
         </div>
 
-        <div className="relative mx-auto max-w-[1350px] px-6 lg:px-8">
+        <div className="container">
 
-          <div className="max-w-5xl">
+          <div className="relative max-w-5xl">
 
             <p className="text-sm uppercase tracking-[0.3em] text-white/40">
               Ready to start?
