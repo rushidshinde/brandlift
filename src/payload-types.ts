@@ -207,6 +207,7 @@ export interface Page {
     | TestimonialsBlock
     | FAQBlock
     | FinalCTABlock
+    | TimelineBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1461,6 +1462,39 @@ export interface FinalCTABlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBlock".
+ */
+export interface TimelineBlock {
+  badgeText?: string | null;
+  heading: string;
+  mutedHeading?: string | null;
+  items?:
+    | {
+        year: string;
+        content: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'timeline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1720,6 +1754,7 @@ export interface PagesSelect<T extends boolean = true> {
         testimonials?: T | TestimonialsBlockSelect<T>;
         faq?: T | FAQBlockSelect<T>;
         finalCTA?: T | FinalCTABlockSelect<T>;
+        timeline?: T | TimelineBlockSelect<T>;
       };
   meta?:
     | T
@@ -2176,6 +2211,24 @@ export interface FinalCTABlockSelect<T extends boolean = true> {
               iconUpload?: T;
               iconPosition?: T;
             };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBlock_select".
+ */
+export interface TimelineBlockSelect<T extends boolean = true> {
+  badgeText?: T;
+  heading?: T;
+  mutedHeading?: T;
+  items?:
+    | T
+    | {
+        year?: T;
+        content?: T;
         id?: T;
       };
   id?: T;
