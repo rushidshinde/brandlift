@@ -45,7 +45,7 @@ export const FinalCTABlock: React.FC<FinalCTABlockProps> = ({
             {linkList.length > 0 && (
               <div className="mt-12 flex flex-col gap-8 sm:flex-row sm:items-center">
                 {linkList.map(({ link }, i) => (
-                  <CMSLink key={i} {...link} className="h-14 rounded-full px-8 inline-flex items-center text-base font-medium"/>
+                  <CMSLink key={i} {...link} className="dark h-14 rounded-full px-8 inline-flex items-center text-base font-medium"/>
                 ))}
               </div>
             )}
