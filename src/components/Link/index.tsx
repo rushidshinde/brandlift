@@ -1,47 +1,6 @@
 'use client'
 
-import {
-  AlertCircle,
-  ArrowDown,
-  ArrowDownLeft,
-  ArrowDownRight,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  ArrowUpLeft,
-  ArrowUpRight,
-  Calendar,
-  Check,
-  ChevronLeft,
-  ChevronLeftCircle,
-  ChevronRight,
-  ChevronRightCircle,
-  Clock,
-  Download,
-  Edit,
-  ExternalLink,
-  Eye,
-  Globe,
-  Heart,
-  Info,
-  Link as LinkIcon,
-  Mail,
-  MapPin,
-  Minus,
-  Phone,
-  Play,
-  Plus,
-  Search,
-  Settings,
-  Share,
-  Star,
-  Trash,
-  Upload,
-  User,
-  Users,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+import { icons } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -50,47 +9,6 @@ import { cn } from '@/lib/utils'
 import type { Media, Page } from '@/payload-types'
 import { formatLocalizedUrl, getLocaleFromPathname } from '@/utilities/locale'
 
-const LUCIDE_ICON_MAP: Record<string, LucideIcon> = {
-  AlertCircle,
-  ArrowDown,
-  ArrowDownLeft,
-  ArrowDownRight,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  ArrowUpLeft,
-  ArrowUpRight,
-  Calendar,
-  Check,
-  ChevronLeft,
-  ChevronLeftCircle,
-  ChevronRight,
-  ChevronRightCircle,
-  Clock,
-  Download,
-  Edit,
-  ExternalLink,
-  Eye,
-  Globe,
-  Heart,
-  Info,
-  LinkIcon,
-  Mail,
-  MapPin,
-  Minus,
-  Phone,
-  Play,
-  Plus,
-  Search,
-  Settings,
-  Share,
-  Star,
-  Trash,
-  Upload,
-  User,
-  Users,
-  X,
-}
 
 export type CMSLinkType = {
   appearance?: 'inline' | ButtonProps['variant']
@@ -149,7 +67,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
   const newTabProps = newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}
 
   const LucideIconComponent =
-    iconType === 'lucide' && iconName ? (LUCIDE_ICON_MAP[iconName] ?? null) : null
+    iconType === 'lucide' && iconName ? (icons[iconName as keyof typeof icons] ?? null) : null
 
   const mediaIconUrl =
     iconType === 'media' && iconUpload && typeof iconUpload === 'object'

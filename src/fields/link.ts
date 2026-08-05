@@ -1,6 +1,10 @@
 import type { Field, GroupField } from 'payload'
 
+import { lucideIconOptions } from '@/fields/icon'
 import deepMerge from '@/utilities/deepMerge'
+
+export { lucideIconOptions }
+
 
 export type LinkAppearances = 'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link'
 
@@ -52,48 +56,8 @@ export const sizeOptions: Record<LinkSizes, { label: string; value: string }> = 
   'icon-lg': { label: 'Icon LG', value: 'icon-lg' },
 }
 
-/** Lucide icon names available for selection in the CMS link field. */
-export const lucideIconOptions: { label: string; value: string }[] = [
-  { label: 'Arrow Right', value: 'ArrowRight' },
-  { label: 'Arrow Left', value: 'ArrowLeft' },
-  { label: 'Arrow Up', value: 'ArrowUp' },
-  { label: 'Arrow Down', value: 'ArrowDown' },
-  { label: 'Arrow Down Left', value: 'ArrowDownLeft' },
-  { label: 'Arrow Down Right', value: 'ArrowDownRight' },
-  { label: 'Arrow Up Left', value: 'ArrowUpLeft' },
-  { label: 'Arrow Up Right', value: 'ArrowUpRight' },
-  { label: 'External Link', value: 'ExternalLink' },
-  { label: 'Download', value: 'Download' },
-  { label: 'Upload', value: 'Upload' },
-  { label: 'Plus', value: 'Plus' },
-  { label: 'Minus', value: 'Minus' },
-  { label: 'Check', value: 'Check' },
-  { label: 'X', value: 'X' },
-  { label: 'Mail', value: 'Mail' },
-  { label: 'Phone', value: 'Phone' },
-  { label: 'Search', value: 'Search' },
-  { label: 'Settings', value: 'Settings' },
-  { label: 'Star', value: 'Star' },
-  { label: 'Heart', value: 'Heart' },
-  { label: 'Share', value: 'Share' },
-  { label: 'Trash', value: 'Trash' },
-  { label: 'Edit', value: 'Edit' },
-  { label: 'Eye', value: 'Eye' },
-  { label: 'Link', value: 'Link' },
-  { label: 'Globe', value: 'Globe' },
-  { label: 'User', value: 'User' },
-  { label: 'Users', value: 'Users' },
-  { label: 'Calendar', value: 'Calendar' },
-  { label: 'Clock', value: 'Clock' },
-  { label: 'Map Pin', value: 'MapPin' },
-  { label: 'Info', value: 'Info' },
-  { label: 'Alert Circle', value: 'AlertCircle' },
-  { label: 'Chevron Right', value: 'ChevronRight' },
-  { label: 'Chevron Left', value: 'ChevronLeft' },
-  { label: 'Chevron Right Circle', value: 'ChevronRightCircle' },
-  { label: 'Chevron Left Circle', value: 'ChevronLeftCircle' },
-  { label: 'Play', value: 'Play' },
-]
+
+
 
 type LinkType = (options?: {
   appearances?: LinkAppearances[] | false
