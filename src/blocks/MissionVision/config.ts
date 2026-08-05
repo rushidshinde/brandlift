@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { icon } from '@/fields/icon'
 import {
   FixedToolbarFeature,
   HeadingFeature,
@@ -56,25 +57,7 @@ export const MissionVision: Block = {
           ],
           required: true,
         },
-        {
-          name: 'iconName',
-          type: 'select',
-          label: 'Icon',
-          defaultValue: 'HeartHandshake',
-          options: [
-            { label: 'Heart Handshake', value: 'HeartHandshake' },
-            { label: 'Rocket', value: 'Rocket' },
-            { label: 'Target', value: 'Target' },
-            { label: 'Compass', value: 'Compass' },
-            { label: 'Sparkles', value: 'Sparkles' },
-            { label: 'Shield Check', value: 'ShieldCheck' },
-            { label: 'Globe', value: 'Globe' },
-            { label: 'Lightbulb', value: 'Lightbulb' },
-            { label: 'Gem', value: 'Gem' },
-            { label: 'Users', value: 'Users2' },
-            { label: 'Trending Up', value: 'TrendingUp' },
-          ],
-        },
+        ...icon({ defaultValue: 'lucide' }),
         {
           name: 'title',
           type: 'text',

@@ -2,45 +2,19 @@
 
 import React from 'react'
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
-import {
-  Compass,
-  Gem,
-  Globe,
-  HeartHandshake,
-  Lightbulb,
-  Rocket,
-  ShieldCheck,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Users2,
-  type LucideIcon,
-} from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import RichText from '@/components/RichText'
+import { Icon } from '@/components/Icon'
+import type { IconFieldData } from '@/fields/icon'
 
-const ICON_MAP: Record<string, LucideIcon> = {
-  HeartHandshake,
-  Rocket,
-  Target,
-  Compass,
-  Sparkles,
-  ShieldCheck,
-  Globe,
-  Lightbulb,
-  Gem,
-  Users2,
-  TrendingUp,
-}
-
-export interface MissionVisionCard {
+export interface MissionVisionCard extends IconFieldData {
   theme?: 'dark' | 'light' | null
-  iconName?: string | null
   title?: string | null
   description?: DefaultTypedEditorState | null
   id?: string | null
 }
+
 
 export interface MissionVisionBlockProps {
   badgeText?: string | null
@@ -81,8 +55,8 @@ export const MissionVisionBlock: React.FC<MissionVisionBlockProps> = ({
           <div className="grid gap-8 lg:grid-cols-2">
             {cards.map((card, index) => {
               if (!card) return null
-              const Icon = card.iconName && ICON_MAP[card.iconName] ? ICON_MAP[card.iconName] : null
               const isDark = card.theme === 'dark'
+
 
               return (
                 <div key={card.id || index} className={cn(isDark && 'dark')}>
@@ -93,7 +67,8 @@ export const MissionVisionBlock: React.FC<MissionVisionBlockProps> = ({
                     )}
                   >
                     <CardContent className="p-12">
-                      {Icon && <Icon className="h-10 w-10 text-foreground" />}
+                      <Icon icon={card} className="h-10 w-10 text-foreground" size={40} />
+
 
                       {card.title && (
                         <h3 className="mt-12 text-5xl font-semibold tracking-tight text-foreground">
