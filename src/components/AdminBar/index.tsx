@@ -80,6 +80,7 @@ export const AdminBar: React.FC<AdminBarProps> = (props) => {
           onClick={toggleOpen}
           aria-label={isOpen ? 'Collapse Admin Bar' : 'Expand Admin Bar'}
           className="fixed top-0 left-0 z-99999 flex h-10 w-10 items-center justify-center border-r border-b border-neutral-800 bg-[#1c1c1c] text-neutral-300 shadow-md transition-colors hover:bg-neutral-800 hover:text-white focus:outline-none"
+
         >
           {isOpen ? (
             <ArrowUpLeft className="h-4 w-4 text-neutral-300" />
@@ -96,24 +97,28 @@ export const AdminBar: React.FC<AdminBarProps> = (props) => {
           showAdminBar && isOpen ? 'translate-y-0' : '-translate-y-full',
         )}
       >
-        <div className="flex h-full w-full items-center justify-between px-4 pl-12 text-xs">
+        <div className="flex h-full w-full items-center justify-between px-3 pl-12 text-xs sm:px-4 sm:pl-14">
           {/* Left: User status & email */}
-          <div className="flex items-center gap-2 font-medium text-neutral-300">
-            <span className="relative flex h-2 w-2">
+          <div className="flex items-center gap-1.5 font-medium text-neutral-300 sm:gap-2">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </span>
-            <span className="text-neutral-400">Logged in as:</span>
-            <span className="font-semibold text-white">{user?.email || 'Admin User'}</span>
+            <span className="hidden text-neutral-400 sm:inline">Logged in as:</span>
+            <span className="max-w-25 truncate font-semibold text-white min-[400px]:max-w-40 sm:max-w-none">
+              {user?.email || 'Admin User'}
+            </span>
           </div>
 
           {/* Right: Admin Panel link & Logout button */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <Link
               href="/admin"
-              className="flex items-center gap-1.5 font-medium text-neutral-300 transition-colors hover:text-white"
+              title="Admin Panel"
+              className="flex items-center gap-1 font-medium text-neutral-300 transition-colors hover:text-white sm:gap-1.5"
             >
-              <span>Admin Panel</span>
+              <span className="hidden sm:inline">Admin Panel</span>
+              <span className="inline sm:hidden">Admin</span>
               <ExternalLink className="h-3.5 w-3.5 opacity-70" />
             </Link>
 
@@ -121,14 +126,16 @@ export const AdminBar: React.FC<AdminBarProps> = (props) => {
               type="button"
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="flex items-center gap-1.5 rounded bg-neutral-800 px-2.5 py-1 text-xs font-medium text-red-400 transition-colors hover:bg-red-950/50 hover:text-red-300 focus:outline-none disabled:opacity-50"
+              title="Logout"
+              className="flex items-center gap-1 rounded bg-neutral-800 px-2 py-1 text-xs font-medium text-red-400 transition-colors hover:bg-red-950/50 hover:text-red-300 focus:outline-none disabled:opacity-50 sm:gap-1.5 sm:px-2.5"
             >
               <LogOut className="h-3.5 w-3.5" />
-              <span>{isLoggingOut ? 'Logging out...' : 'Logout'}</span>
+              <span className="hidden sm:inline">{isLoggingOut ? 'Logging out...' : 'Logout'}</span>
             </button>
           </div>
         </div>
       </div>
+
     </>
   )
 }
