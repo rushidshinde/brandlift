@@ -9,6 +9,7 @@ import { formatLocalizedUrl } from '@/utilities/locale'
 
 import { anyone } from '@/access/anyone'
 import { isEditorOrAbove } from '@/access/isEditorOrAbove'
+import { isAdminOrAbove } from '@/access/isAdminOrAbove'
 
 const generateTitle: GenerateTitle<Page> = ({ doc }) => {
   return doc?.title ? `${doc.title} | BrandLift` : 'BrandLift'
@@ -32,7 +33,7 @@ export const plugins: Plugin[] = [
         create: isEditorOrAbove,
         read: anyone,
         update: isEditorOrAbove,
-        delete: isEditorOrAbove,
+        delete: isAdminOrAbove,
       },
       admin: {
         defaultColumns: ['from', 'to.type', 'to.reference', 'to.url'],
