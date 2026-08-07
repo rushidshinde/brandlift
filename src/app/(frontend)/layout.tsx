@@ -8,6 +8,8 @@ import { Metadata } from 'next'
 import { getServerSideURL } from '@/utilities/getURL'
 import { getLocalizedCanonicalAndAlternates } from '@/utilities/locale'
 import { getActiveLocale } from '@/utilities/getActiveLocale'
+import { AdminBar } from '@/components/AdminBar'
+
 
 
 const fontheading = Playfair_Display({
@@ -202,12 +204,15 @@ async function GlobalJsonLd() {
   )
 }
 
+
+
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
     <html lang="en-IN" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${fontheading.className} ${fontss.className} antialiased`}>
+        <AdminBar />
         <React.Suspense fallback={null}>
           <GlobalJsonLd />
         </React.Suspense>
@@ -216,4 +221,5 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
     </html>
   )
 }
+
 
