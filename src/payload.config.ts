@@ -41,9 +41,14 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
+      max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+      keepAlive: true,
     },
-    push: true,
+    push: process.env.NODE_ENV === 'development',
   }),
+
   sharp,
   plugins: plugins,
 })
