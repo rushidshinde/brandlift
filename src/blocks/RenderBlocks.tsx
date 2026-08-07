@@ -19,6 +19,7 @@ import { FAQBlock } from '@/blocks/FAQ/Component'
 import { FinalCTABlock } from '@/blocks/FinalCTA/Component'
 import { TimelineBlock } from '@/blocks/Timeline/Component'
 import { MissionVisionBlock } from '@/blocks/MissionVision/Component'
+import { CoreValuesBlock } from '@/blocks/CoreValues/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -35,11 +36,13 @@ const blockComponents = {
   finalCTA: FinalCTABlock,
   timeline: TimelineBlock,
   missionVision: MissionVisionBlock,
+  coreValues: CoreValuesBlock,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,
   sliderHero: SliderHero,
 }
+
 
 const heroBlockTypes = ['aboutHero', 'brandLiftHero', 'highImpactHero', 'mediumImpactHero', 'lowImpactHero', 'sliderHero']
 
