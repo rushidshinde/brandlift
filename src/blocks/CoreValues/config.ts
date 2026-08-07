@@ -76,12 +76,14 @@ export const CoreValues: Block = {
         link({
           appearances: false,
           disableLabel: true,
+          optional: true,
           overrides: {
             admin: {
               description: 'Optional link to wrap the card',
             },
           },
         }),
+
       ],
     },
   ],

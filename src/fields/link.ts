@@ -64,6 +64,7 @@ type LinkType = (options?: {
   sizes?: LinkSizes[] | false
   icons?: 'lucide' | 'media' | 'both' | false
   disableLabel?: boolean
+  optional?: boolean
   dbName?: string
   overrides?: Partial<GroupField>
 }) => Field
@@ -73,9 +74,12 @@ export const link: LinkType = ({
   sizes,
   icons = 'both',
   disableLabel = false,
+  optional = false,
   dbName,
   overrides = {},
 } = {}) => {
+  const linkRequired = !optional
+
   const linkResult: GroupField = {
     name: 'link',
     type: 'group',
@@ -131,7 +135,7 @@ export const link: LinkType = ({
       },
       label: 'Document to link to',
       relationTo: ['pages'],
-      required: true,
+      required: linkRequired,
     },
     {
       name: 'url',
@@ -141,7 +145,7 @@ export const link: LinkType = ({
         condition: (_, siblingData) => siblingData?.type === 'custom',
       },
       label: 'Custom URL',
-      required: true,
+      required: linkRequired,
     },
   ]
 
@@ -166,13 +170,14 @@ export const link: LinkType = ({
             width: '50%',
           },
           label: 'Label',
-          required: true,
+          required: linkRequired,
         },
       ],
     })
   } else {
     linkResult.fields = [...linkResult.fields, ...linkTypes]
   }
+
 
   if (appearances !== false) {
     let appearanceOptionsToUse = [
