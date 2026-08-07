@@ -1,5 +1,6 @@
 import { CodeFieldValidation, GlobalConfig, TextFieldSingleValidation } from 'payload'
 import { anyone } from '@/access/anyone'
+import { isEditorOrAbove } from '@/access/isEditorOrAbove'
 import { revalidateGlobalSettings } from '@/globalSettings/hooks/revalidateGlobalSettings'
 import { validateSitemapXML } from '@/globalSettings/hooks/validateSitemapXML'
 import { validateMarkdown } from '@/globalSettings/hooks/validateMarkdown'
@@ -11,6 +12,7 @@ export const GlobalSettings: GlobalConfig = {
   label: 'Site Settings',
   access: {
     read: anyone,
+    update: isEditorOrAbove,
   },
   fields: [
     {

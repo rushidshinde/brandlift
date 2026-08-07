@@ -7,6 +7,9 @@ import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { revalidateRedirects } from '@/Plugins/hooks/revalidateRedirects'
 import { formatLocalizedUrl } from '@/utilities/locale'
 
+import { anyone } from '@/access/anyone'
+import { isEditorOrAbove } from '@/access/isEditorOrAbove'
+
 const generateTitle: GenerateTitle<Page> = ({ doc }) => {
   return doc?.title ? `${doc.title} | BrandLift` : 'BrandLift'
 }
@@ -25,6 +28,12 @@ export const plugins: Plugin[] = [
   redirectsPlugin({
     collections: ['pages'],
     overrides: {
+      access: {
+        create: isEditorOrAbove,
+        read: anyone,
+        update: isEditorOrAbove,
+        delete: isEditorOrAbove,
+      },
       admin: {
         defaultColumns: ['from', 'to.type', 'to.reference', 'to.url'],
       },
