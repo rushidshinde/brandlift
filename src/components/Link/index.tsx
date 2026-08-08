@@ -1,6 +1,8 @@
 'use client'
 
 import { icons } from 'lucide-react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { fontAwesomeIconsMap } from '@/fields/fontawesome'
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -23,8 +25,9 @@ export type CMSLinkType = {
   size?: ButtonProps['size'] | null
   type?: 'custom' | 'reference' | null
   url?: string | null
-  iconType?: 'none' | 'lucide' | 'media' | null
+  iconType?: 'none' | 'lucide' | 'fontawesome' | 'media' | null
   iconName?: string | null
+  faIconName?: string | null
   iconUpload?: Media | number | null
   iconPosition?: 'before' | 'after' | null
   locale?: string | null
@@ -43,6 +46,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     url,
     iconType,
     iconName,
+    faIconName,
     iconUpload,
     iconPosition = 'after',
     locale: localeFromProps,
@@ -69,6 +73,11 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
   const LucideIconComponent =
     iconType === 'lucide' && iconName ? (icons[iconName as keyof typeof icons] ?? null) : null
 
+  const targetFaName = faIconName || iconName
+  const faIcon =
+    iconType === 'fontawesome' && targetFaName ? (fontAwesomeIconsMap[targetFaName] ?? null) : null
+
+
   const mediaIconUrl =
     iconType === 'media' && iconUpload && typeof iconUpload === 'object'
       ? (iconUpload as Media).url
@@ -81,9 +90,12 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   const iconNode = LucideIconComponent ? (
     <LucideIconComponent className="size-4 shrink-0" aria-hidden="true" />
+  ) : faIcon ? (
+    <FontAwesomeIcon icon={faIcon} className="size-4 shrink-0" aria-hidden="true" />
   ) : mediaIconUrl ? (
     <img src={mediaIconUrl} alt={mediaIconAlt} className="size-4 shrink-0" />
   ) : null
+
 
   /* Ensure we don't break any styles set by richText */
   if (appearance === 'inline') {

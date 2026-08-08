@@ -1,5 +1,6 @@
 import type { Field } from 'payload'
 import { icons } from 'lucide-react'
+import { fontAwesomeIconOptions } from '@/fields/fontawesome'
 
 export type LucideIconName = keyof typeof icons
 
@@ -18,7 +19,7 @@ export const lucideIconOptions: { label: string; value: string }[] = lucideIconN
   }),
 )
 
-export type IconTypeOption = 'none' | 'lucide' | 'media'
+export type IconTypeOption = 'none' | 'lucide' | 'fontawesome' | 'media'
 
 export type IconFieldData = {
   iconType?: IconTypeOption | null
@@ -49,6 +50,7 @@ export const icon = (options: IconFieldOptions = {}): Field[] => {
 
   const iconTypeFieldName = getFieldName('iconType')
   const iconNameFieldName = getFieldName('iconName')
+  const faIconNameFieldName = getFieldName('faIconName')
   const iconUploadFieldName = getFieldName('iconUpload')
 
   return [
@@ -63,6 +65,7 @@ export const icon = (options: IconFieldOptions = {}): Field[] => {
           options: [
             { label: 'None', value: 'none' },
             { label: 'Lucide Icon', value: 'lucide' },
+            { label: 'Font Awesome', value: 'fontawesome' },
             { label: 'Media Upload', value: 'media' },
           ],
           admin: {
@@ -82,6 +85,17 @@ export const icon = (options: IconFieldOptions = {}): Field[] => {
           },
         },
         {
+          name: faIconNameFieldName,
+          type: 'select',
+          label: 'Font Awesome Icon',
+          options: fontAwesomeIconOptions,
+          admin: {
+            width,
+            description: 'Select an icon from Font Awesome',
+            condition: (_, siblingData) => siblingData?.[iconTypeFieldName] === 'fontawesome',
+          },
+        },
+        {
           name: iconUploadFieldName,
           type: 'upload',
           relationTo: 'media',
@@ -97,3 +111,5 @@ export const icon = (options: IconFieldOptions = {}): Field[] => {
     },
   ]
 }
+
+

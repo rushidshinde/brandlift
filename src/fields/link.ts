@@ -1,9 +1,10 @@
 import type { Field, GroupField } from 'payload'
 
 import { lucideIconOptions } from '@/fields/icon'
+import { fontAwesomeIconOptions } from '@/fields/fontawesome'
 import deepMerge from '@/utilities/deepMerge'
 
-export { lucideIconOptions }
+export { lucideIconOptions, fontAwesomeIconOptions }
 
 
 export type LinkAppearances = 'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link'
@@ -62,7 +63,7 @@ export const sizeOptions: Record<LinkSizes, { label: string; value: string }> = 
 type LinkType = (options?: {
   appearances?: LinkAppearances[] | false
   sizes?: LinkSizes[] | false
-  icons?: 'lucide' | 'media' | 'both' | false
+  icons?: 'lucide' | 'fontawesome' | 'media' | 'both' | 'all' | false
   disableLabel?: boolean
   optional?: boolean
   dbName?: string
@@ -226,17 +227,24 @@ export const link: LinkType = ({
   if (icons !== false) {
     const iconOptionsToUse: {
       label: string
-      value: 'none' | 'lucide' | 'media'
+      value: 'none' | 'lucide' | 'fontawesome' | 'media'
     }[] = [{ label: 'None', value: 'none' }]
 
-    if (icons === 'lucide' || icons === 'both') {
+    if (icons === 'lucide' || icons === 'both' || icons === 'all') {
       iconOptionsToUse.push({
         label: 'Lucide Icon',
         value: 'lucide',
       })
     }
 
-    if (icons === 'media' || icons === 'both') {
+    if (icons === 'fontawesome' || icons === 'both' || icons === 'all') {
+      iconOptionsToUse.push({
+        label: 'Font Awesome',
+        value: 'fontawesome',
+      })
+    }
+
+    if (icons === 'media' || icons === 'both' || icons === 'all') {
       iconOptionsToUse.push({
         label: 'Media Upload',
         value: 'media',
@@ -258,23 +266,34 @@ export const link: LinkType = ({
     })
 
     // Lucide icon
-    if (icons === 'lucide' || icons === 'both') {
+    if (icons === 'lucide' || icons === 'both' || icons === 'all') {
       linkResult.fields.push({
         name: 'iconName',
         type: 'select',
-        label: 'Icon',
+        label: 'Lucide Icon',
         options: lucideIconOptions,
         admin: {
-          description: 'Select a built-in icon to display.',
-          condition:
-            icons === 'both'
-              ? (_, siblingData) => siblingData?.iconType === 'lucide'
-              : (_, siblingData) =>
-                  siblingData?.appearance !== 'inline' &&
-                  siblingData?.iconType !== 'none',
+          description: 'Select a built-in Lucide icon to display.',
+          condition: (_, siblingData) => siblingData?.iconType === 'lucide',
         },
       })
     }
+
+    // Font Awesome icon
+    if (icons === 'fontawesome' || icons === 'both' || icons === 'all') {
+      linkResult.fields.push({
+        name: 'faIconName',
+        type: 'select',
+        label: 'Font Awesome Icon',
+        options: fontAwesomeIconOptions,
+        admin: {
+          description: 'Select a built-in Font Awesome icon to display.',
+          condition: (_, siblingData) => siblingData?.iconType === 'fontawesome',
+        },
+      })
+    }
+
+
 
     // Media upload
     if (icons === 'media' || icons === 'both') {

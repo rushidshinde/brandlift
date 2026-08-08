@@ -1,5 +1,7 @@
 import React from 'react'
 import { icons, type LucideProps } from 'lucide-react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { fontAwesomeIconsMap } from '@/fields/fontawesome'
 import { cn } from '@/lib/utils'
 import type { Media as MediaType } from '@/payload-types'
 import type { IconFieldData, IconTypeOption } from '@/fields/icon'
@@ -7,9 +9,9 @@ import type { IconFieldData, IconTypeOption } from '@/fields/icon'
 export type IconProps = Omit<LucideProps, 'ref'> & {
   /** Direct icon field object from Payload */
   icon?: IconFieldData | null
-  /** Direct icon source type: 'none' | 'lucide' | 'media' */
+  /** Direct icon source type: 'none' | 'lucide' | 'fontawesome' | 'media' */
   iconType?: IconTypeOption | null
-  /** Lucide icon name */
+  /** Lucide or Font Awesome icon name */
   iconName?: string | null
   /** Media upload object or ID */
   iconUpload?: MediaType | number | string | null
@@ -23,7 +25,7 @@ export type IconProps = Omit<LucideProps, 'ref'> & {
 
 /**
  * Compatible frontend component for rendering icons configured via Payload CMS `icon()` field.
- * Supports Lucide SVG icons (1,700+ options) and uploaded Media assets.
+ * Supports Lucide SVG icons, Font Awesome icons, and uploaded Media assets.
  */
 export const Icon: React.FC<IconProps> = ({
   icon,
@@ -37,7 +39,7 @@ export const Icon: React.FC<IconProps> = ({
   ...rest
 }) => {
   const iconType = propIconType ?? icon?.iconType ?? 'none'
-  const iconName = propIconName ?? icon?.iconName
+  const iconName = propIconName ?? icon?.iconName ?? (icon as any)?.faIconName
   const iconUpload = propIconUpload ?? icon?.iconUpload
 
   if (iconType === 'none' || !iconType) {
@@ -60,6 +62,25 @@ export const Icon: React.FC<IconProps> = ({
       />
     )
   }
+
+  if (iconType === 'fontawesome' && iconName) {
+    const faIcon = fontAwesomeIconsMap[iconName]
+    if (!faIcon) {
+      return null
+    }
+
+    return (
+      <FontAwesomeIcon
+        icon={faIcon}
+        className={cn('shrink-0', className)}
+        style={{
+          fontSize: size ? size : undefined,
+        }}
+        aria-hidden="true"
+      />
+    )
+  }
+
 
   if (iconType === 'media' && iconUpload) {
     const mediaObj = typeof iconUpload === 'object' ? (iconUpload as MediaType) : null
@@ -84,5 +105,6 @@ export const Icon: React.FC<IconProps> = ({
 
   return null
 }
+
 
 export default Icon
