@@ -22,6 +22,7 @@ import { FinalCTABlock } from '@/blocks/FinalCTA/Component'
 import { TimelineBlock } from '@/blocks/Timeline/Component'
 import { MissionVisionBlock } from '@/blocks/MissionVision/Component'
 import { CoreValuesBlock } from '@/blocks/CoreValues/Component'
+import { LeadershipBlock } from '@/blocks/Leadership/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -41,6 +42,8 @@ const blockComponents = {
   timeline: TimelineBlock,
   missionVision: MissionVisionBlock,
   coreValues: CoreValuesBlock,
+  leadership: LeadershipBlock,
+
 
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,

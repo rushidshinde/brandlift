@@ -39,6 +39,7 @@ import { FinalCTA } from '@/blocks/FinalCTA/config'
 import { Timeline } from '@/blocks/Timeline/config'
 import { MissionVision } from '@/blocks/MissionVision/config'
 import { CoreValues } from '@/blocks/CoreValues/config'
+import { Leadership } from '@/blocks/Leadership/config'
 
 
 export const Pages: CollectionConfig<'pages'> = {
@@ -95,7 +96,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, WhyChooseUs, Process, Process2, Stats, Testimonials, FAQ, FinalCTA, Timeline, MissionVision, CoreValues],
+              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, WhyChooseUs, Process, Process2, Stats, Testimonials, FAQ, FinalCTA, Timeline, MissionVision, CoreValues, Leadership],
 
               localized: true,
               required: true,
