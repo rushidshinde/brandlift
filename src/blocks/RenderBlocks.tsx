@@ -13,6 +13,7 @@ import { AboutBlock } from '@/blocks/About/Component'
 import { ServicesBlock } from '@/blocks/Services/Component'
 import { WhyBrandLiftBlock } from '@/blocks/WhyBrandLift/Component'
 import { ProcessBlock } from '@/blocks/Process/Component'
+import { Process2Block } from '@/blocks/Process2/Component'
 import { StatsBlock } from '@/blocks/Stats/Component'
 import { TestimonialsBlock } from '@/blocks/Testimonials/Component'
 import { FAQBlock } from '@/blocks/FAQ/Component'
@@ -30,6 +31,7 @@ const blockComponents = {
   services: ServicesBlock,
   whyBrandLift: WhyBrandLiftBlock,
   process: ProcessBlock,
+  process2: Process2Block,
   stats: StatsBlock,
   testimonials: TestimonialsBlock,
   faq: FAQBlock,
@@ -42,6 +44,7 @@ const blockComponents = {
   lowImpactHero: LowImpactHero,
   sliderHero: SliderHero,
 }
+
 
 
 const heroBlockTypes = ['aboutHero', 'brandLiftHero', 'highImpactHero', 'mediumImpactHero', 'lowImpactHero', 'sliderHero']

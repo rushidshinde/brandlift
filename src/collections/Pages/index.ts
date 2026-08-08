@@ -30,6 +30,7 @@ import { About } from '@/blocks/About/config'
 import { Services } from '@/blocks/Services/config'
 import { WhyBrandLift } from '@/blocks/WhyBrandLift/config'
 import { Process } from '@/blocks/Process/config'
+import { Process2 } from '@/blocks/Process2/config'
 import { Stats } from '@/blocks/Stats/config'
 import { Testimonials } from '@/blocks/Testimonials/config'
 import { FAQ } from '@/blocks/FAQ/config'
@@ -37,6 +38,7 @@ import { FinalCTA } from '@/blocks/FinalCTA/config'
 import { Timeline } from '@/blocks/Timeline/config'
 import { MissionVision } from '@/blocks/MissionVision/config'
 import { CoreValues } from '@/blocks/CoreValues/config'
+
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -92,7 +94,8 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, Process, Stats, Testimonials, FAQ, FinalCTA, Timeline, MissionVision, CoreValues],
+              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, Process, Process2, Stats, Testimonials, FAQ, FinalCTA, Timeline, MissionVision, CoreValues],
+
               localized: true,
               required: true,
               admin: {
