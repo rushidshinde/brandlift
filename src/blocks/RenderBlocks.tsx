@@ -12,6 +12,7 @@ import { TrustedByBlock } from '@/blocks/TrustedBy/Component'
 import { AboutBlock } from '@/blocks/About/Component'
 import { ServicesBlock } from '@/blocks/Services/Component'
 import { WhyBrandLiftBlock } from '@/blocks/WhyBrandLift/Component'
+import { WhyChooseUsBlock } from '@/blocks/WhyChooseUs/Component'
 import { ProcessBlock } from '@/blocks/Process/Component'
 import { Process2Block } from '@/blocks/Process2/Component'
 import { StatsBlock } from '@/blocks/Stats/Component'
@@ -30,6 +31,7 @@ const blockComponents = {
   about: AboutBlock,
   services: ServicesBlock,
   whyBrandLift: WhyBrandLiftBlock,
+  whyChooseUs: WhyChooseUsBlock,
   process: ProcessBlock,
   process2: Process2Block,
   stats: StatsBlock,
@@ -39,6 +41,7 @@ const blockComponents = {
   timeline: TimelineBlock,
   missionVision: MissionVisionBlock,
   coreValues: CoreValuesBlock,
+
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,

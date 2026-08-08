@@ -495,28 +495,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div>
-              <div className="grid gap-6 sm:grid-cols-2">
-                {stats.map((stat) => (
-                  <Card
-                    key={stat.label}
-                    className="rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur"
-                  >
-                    <CardContent className="p-8 lg:p-10">
-                      <div className="text-5xl font-semibold tracking-tighter md:text-6xl">
-                        {stat.number}
-                      </div>
-
-                      <div className="mt-3 text-sm text-white/60 md:text-base">
-                        {stat.label}
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              <Separator className="my-10 bg-white/10 lg:my-14" />
-
+            <div className="flex flex-col justify-center-safe">
               <div className="grid gap-6 md:grid-cols-2">
                 {[
                   "Strategy-first approach",
