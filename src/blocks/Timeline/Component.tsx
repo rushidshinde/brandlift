@@ -24,21 +24,21 @@ export const TimelineBlock: React.FC<TimelineBlockProps> = ({
   items,
 }) => {
   return (
-    <section className="border-y border-neutral-200 bg-neutral-50 py-28 lg:py-36">
+    <section className="border-y border-neutral-200 bg-neutral-50 py-24 lg:py-36">
       <div className="container">
         {(badgeText || heading || mutedHeading) && (
           <div className="mb-20">
             {badgeText && (
-              <p className="text-sm uppercase tracking-[0.25em] text-neutral-400">
+              <p className="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-neutral-500">
                 {badgeText}
               </p>
             )}
 
             {(heading || mutedHeading) && (
-              <h2 className="mt-5 text-5xl font-semibold tracking-tighter lg:text-7xl">
+              <h2 className="max-w-3xl text-4xl font-semibold tracking-tighter md:text-6xl lg:text-7xl">
                 {heading && <span>{heading} </span>}
                 {mutedHeading && (
-                  <span className="text-neutral-400 block sm:inline">{mutedHeading}</span>
+                  <span className="text-neutral-400 inline">{mutedHeading}</span>
                 )}
               </h2>
             )}
@@ -46,13 +46,13 @@ export const TimelineBlock: React.FC<TimelineBlockProps> = ({
         )}
 
         {Array.isArray(items) && items.length > 0 && (
-          <div className="space-y-12">
+          <div className="space-y-10 lg:space-y-12">
             {items.map((item, index) => {
               if (!item) return null
               return (
                 <div
                   key={item.id || index}
-                  className="grid gap-8 border-l-2 border-neutral-300 pl-8 lg:grid-cols-[180px_1fr]"
+                  className="grid gap-6 border-l-2 border-neutral-300 pl-6 sm:pl-8 lg:grid-cols-[180px_1fr] lg:gap-8"
                 >
                   <div>
                     {item.year && (
@@ -68,7 +68,7 @@ export const TimelineBlock: React.FC<TimelineBlockProps> = ({
                         <RichText
                           data={item.content}
                           enableGutter={false}
-                          className="max-w-2xl mx-0 prose-h3:text-2xl prose-h3:font-semibold prose-h3:mt-0 prose-h3:mb-3 prose-p:text-neutral-600 prose-p:leading-8 prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-4"
+                          className="max-w-2xl mx-0 prose-h3:text-2xl prose-h3:font-semibold prose-h3:tracking-tight prose-h3:mt-0 prose-h3:mb-3 prose-p:text-base prose-p:leading-7 lg:prose-p:text-lg lg:prose-p:leading-8 prose-p:text-neutral-600 prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-4"
                         />
                       </div>
                     )}
@@ -78,6 +78,7 @@ export const TimelineBlock: React.FC<TimelineBlockProps> = ({
             })}
           </div>
         )}
+
       </div>
     </section>
   )

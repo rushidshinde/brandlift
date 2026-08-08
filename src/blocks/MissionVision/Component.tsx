@@ -30,21 +30,21 @@ export const MissionVisionBlock: React.FC<MissionVisionBlockProps> = ({
   cards,
 }) => {
   return (
-    <section className="py-28 lg:py-40">
+    <section className="py-24 lg:py-36">
       <div className="container">
         {(badgeText || heading || mutedHeading) && (
           <div className="mb-16">
             {badgeText && (
-              <p className="text-sm font-medium uppercase tracking-[0.25em] text-neutral-400">
+              <p className="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-neutral-400">
                 {badgeText}
               </p>
             )}
 
             {(heading || mutedHeading) && (
-              <h2 className="mt-5 text-5xl font-semibold tracking-tighter lg:text-7xl">
+              <h2 className="mt-5 text-4xl font-semibold tracking-tighter md:text-6xl lg:text-7xl">
                 {heading && <span>{heading} </span>}
                 {mutedHeading && (
-                  <span className="text-neutral-400 block sm:inline">{mutedHeading}</span>
+                  <span className="text-neutral-400 inline">{mutedHeading}</span>
                 )}
               </h2>
             )}
@@ -57,7 +57,6 @@ export const MissionVisionBlock: React.FC<MissionVisionBlockProps> = ({
               if (!card) return null
               const isDark = card.theme === 'dark'
 
-
               return (
                 <div key={card.id || index} className={cn(isDark && 'dark')}>
                   <Card
@@ -66,22 +65,21 @@ export const MissionVisionBlock: React.FC<MissionVisionBlockProps> = ({
                       isDark && 'border-0 bg-neutral-950 text-white'
                     )}
                   >
-                    <CardContent className="p-12">
+                    <CardContent className="p-8 lg:p-12">
                       <Icon icon={card} className="h-10 w-10 text-foreground" size={40} />
 
-
                       {card.title && (
-                        <h3 className="mt-12 text-5xl font-semibold tracking-tight text-foreground">
+                        <h3 className="mt-8 text-3xl font-semibold tracking-tight text-foreground md:text-5xl lg:mt-12">
                           {card.title}
                         </h3>
                       )}
 
                       {card.description && (
-                        <div className="mt-8">
+                        <div className="mt-6 lg:mt-8">
                           <RichText
                             data={card.description}
                             enableGutter={false}
-                            className="prose-p:text-lg prose-p:leading-9 prose-p:text-muted-foreground prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-4"
+                            className="prose-p:text-base prose-p:leading-7 lg:prose-p:text-lg lg:prose-p:leading-9 prose-p:text-muted-foreground prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-4"
                           />
                         </div>
                       )}
@@ -92,6 +90,7 @@ export const MissionVisionBlock: React.FC<MissionVisionBlockProps> = ({
             })}
           </div>
         )}
+
       </div>
     </section>
   )

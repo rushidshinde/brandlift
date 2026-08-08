@@ -23,7 +23,7 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
   return (
     <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
       <div className="container">
-        <div className="grid gap-16 py-24 lg:grid-cols-2 lg:py-36">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 py-24 lg:py-36">
           {/* Left Column */}
           <div>
             {badgeText && (
@@ -33,10 +33,10 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
             )}
 
             {(heading || mutedHeading) && (
-              <h2 className="max-w-xl text-4xl font-semibold leading-tight tracking-[-0.04em] md:text-6xl">
+              <h2 className="text-4xl font-semibold leading-tight tracking-[-0.04em] md:text-6xl lg:text-7xl">
                 {heading && <span>{heading} </span>}
                 {mutedHeading && (
-                  <span className="text-neutral-400 block sm:inline">{mutedHeading}</span>
+                  <span className="text-neutral-400 inline">{mutedHeading}</span>
                 )}
               </h2>
             )}
@@ -48,9 +48,10 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
               <RichText
                 data={description}
                 enableGutter={false}
-                className="prose-p:text-xl prose-p:leading-9 prose-p:text-neutral-600 prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-6"
+                className="prose-p:text-lg prose-p:leading-8 lg:prose-p:text-xl lg:prose-p:leading-9 prose-p:text-neutral-600 prose-p:mt-0 prose-p:mb-0 [&_p+p]:mt-6"
               />
             )}
+
 
             {Array.isArray(links) && links.length > 0 && (
               <div className="mt-8 flex flex-wrap gap-4">

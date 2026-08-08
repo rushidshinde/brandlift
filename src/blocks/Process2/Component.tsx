@@ -43,27 +43,28 @@ export const Process2Block: React.FC<Process2BlockProps> = ({
   const desktopGridClass = gridColumnMap[columns || '5'] || 'lg:grid-cols-5'
 
   return (
-    <section id="process" className="py-28 lg:py-40 text-neutral-950">
+    <section id="process" className="py-24 lg:py-36 text-neutral-950">
       <div className="container">
         {/* Section Header (Centered layout matching old-demo/about page.tsx) */}
-        <div className="mb-24 text-center">
+        <div className="mb-20 text-center">
           {badgeText && (
-            <p className="text-sm uppercase tracking-[0.25em] text-neutral-400">
+            <p className="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-neutral-500">
               {badgeText}
             </p>
           )}
 
           {(heading || mutedHeading) && (
-            <h2 className="mt-6 text-5xl font-semibold tracking-tighter lg:text-7xl">
+            <h2 className="max-w-3xl mx-auto text-4xl font-semibold tracking-tighter md:text-6xl lg:text-7xl">
               {heading && <span>{heading}</span>}
-              {heading && mutedHeading && <br />}
-              {mutedHeading && <span className="text-neutral-400">{mutedHeading}</span>}
+              {mutedHeading && (
+                <span className="text-neutral-400 inline">{mutedHeading}</span>
+              )}
             </h2>
           )}
 
           {description && (
             <div className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-neutral-600">
-              <RichText data={description} enableGutter={false} className='prose-p:text-lg prose-p:leading-8'/>
+              <RichText data={description} enableGutter={false} className="prose-p:text-lg prose-p:leading-8"/>
             </div>
           )}
         </div>
@@ -78,7 +79,7 @@ export const Process2Block: React.FC<Process2BlockProps> = ({
                 step.number || (index + 1 < 10 ? `0${index + 1}` : `${index + 1}`)
 
               const cardContent = (
-                <div className="relative h-full bg-white p-10">
+                <div className="relative h-full bg-white p-8 lg:p-10">
                   {index !== stepList.length - 1 && (
                     <div className="absolute right-0 top-12 hidden h-px w-10 bg-neutral-300 lg:block" />
                   )}
@@ -94,23 +95,24 @@ export const Process2Block: React.FC<Process2BlockProps> = ({
                   </div>
 
                   {/* Step Number */}
-                  <div className="mt-10 text-sm font-medium uppercase tracking-[0.25em] text-neutral-400">
+                  <div className="mt-8 text-sm font-medium uppercase tracking-[0.2em] text-neutral-400 md:mt-10 md:tracking-[0.25em]">
                     {stepNumber}
                   </div>
 
                   {/* Step Title */}
-                  <h3 className="mt-3 text-3xl font-semibold">
+                  <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
                     {step.title}
                   </h3>
 
                   {/* Step Description */}
                   {step.description && (
-                    <p className="mt-5 leading-8 text-neutral-600">
+                    <p className="mt-4 leading-7 text-neutral-600 md:mt-5 lg:leading-8">
                       {step.description}
                     </p>
                   )}
                 </div>
               )
+
 
 
               if (step.link && step.link.url) {
