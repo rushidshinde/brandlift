@@ -41,8 +41,9 @@ export const getCustomLinkFeature = (
 
 export const defaultLexical = lexicalEditor({
   features: ({ defaultFeatures }) => {
+    const disabledKeys = ['link', 'relationship', 'checklist', 'checkList']
     return [
-      ...defaultFeatures.filter((feature) => feature.key !== 'link'),
+      ...defaultFeatures.filter((feature) => !disabledKeys.includes(feature.key)),
       getCustomLinkFeature(),
     ]
   },
