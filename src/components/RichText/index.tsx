@@ -21,9 +21,21 @@ const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   if (typeof value !== 'object') {
     throw new Error('Expected value to be an object')
   }
-  const slug = value.slug
-  return relationTo === 'posts' ? `/posts/${slug}` : `/${slug}`
+
+  const docObj = value as Record<string, any>
+
+  if (docObj.fullPath) {
+    const rawPath = String(docObj.fullPath)
+    return rawPath.startsWith('/') ? rawPath : `/${rawPath}`
+  }
+
+  const slug = docObj.slug || ''
+  if (relationTo === 'pages') {
+    return slug === 'homepage' || slug === 'index' ? '/' : `/${slug}`
+  }
+  return relationTo ? `/${relationTo}/${slug}` : `/${slug}`
 }
+
 
 const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) => ({
   ...defaultConverters,
