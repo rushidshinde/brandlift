@@ -19,6 +19,7 @@ import { StatsBlock } from '@/blocks/Stats/Component'
 import { TestimonialsBlock } from '@/blocks/Testimonials/Component'
 import { FAQBlock } from '@/blocks/FAQ/Component'
 import { FinalCTABlock } from '@/blocks/FinalCTA/Component'
+import { FinalCTA2Block } from '@/blocks/FinalCTA2/Component'
 import { TimelineBlock } from '@/blocks/Timeline/Component'
 import { MissionVisionBlock } from '@/blocks/MissionVision/Component'
 import { CoreValuesBlock } from '@/blocks/CoreValues/Component'
@@ -39,10 +40,12 @@ const blockComponents = {
   testimonials: TestimonialsBlock,
   faq: FAQBlock,
   finalCTA: FinalCTABlock,
+  finalCTA2: FinalCTA2Block,
   timeline: TimelineBlock,
   missionVision: MissionVisionBlock,
   coreValues: CoreValuesBlock,
   leadership: LeadershipBlock,
+
 
 
   highImpactHero: HighImpactHero,
