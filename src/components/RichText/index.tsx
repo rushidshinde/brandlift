@@ -10,6 +10,7 @@ import {
   RichText as ConvertRichText,
 } from '@payloadcms/richtext-lexical/react'
 import { cn } from '@/lib/utils'
+import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/Component'
 
 type NodeTypes =
   | DefaultNodeTypes
@@ -28,13 +29,12 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
   blocks: {
-    htmlEmbed: ({ node }: { node: { fields?: { html?: string } } }) => {
-      const htmlContent = node.fields?.html
-      if (!htmlContent) return null
-      return <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
-    },
+    htmlEmbed: ({ node }: { node: { fields?: { html?: string } } }) => (
+      <HTMLEmbedBlock html={node.fields?.html} />
+    ),
   },
 })
+
 
 
 type Props = {

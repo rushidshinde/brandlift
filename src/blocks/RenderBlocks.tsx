@@ -24,6 +24,7 @@ import { TimelineBlock } from '@/blocks/Timeline/Component'
 import { MissionVisionBlock } from '@/blocks/MissionVision/Component'
 import { CoreValuesBlock } from '@/blocks/CoreValues/Component'
 import { LeadershipBlock } from '@/blocks/Leadership/Component'
+import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -45,9 +46,7 @@ const blockComponents = {
   missionVision: MissionVisionBlock,
   coreValues: CoreValuesBlock,
   leadership: LeadershipBlock,
-
-
-
+  htmlEmbed: HTMLEmbedBlock,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,

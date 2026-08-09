@@ -214,6 +214,7 @@ export interface Page {
     | MissionVisionBlock
     | CoreValuesBlock
     | LeadershipBlock
+    | HTMLEmbedBlock
   )[];
   meta?: {
     title?: string | null;
@@ -75724,6 +75725,19 @@ export interface LeadershipBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HTMLEmbedBlock".
+ */
+export interface HTMLEmbedBlock {
+  /**
+   * Enter custom HTML, script tag, iframe, or embed code (Webflow HTML Embed style).
+   */
+  html: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'htmlEmbed';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -75990,6 +76004,7 @@ export interface PagesSelect<T extends boolean = true> {
         missionVision?: T | MissionVisionBlockSelect<T>;
         coreValues?: T | CoreValuesBlockSelect<T>;
         leadership?: T | LeadershipBlockSelect<T>;
+        htmlEmbed?: T | HTMLEmbedBlockSelect<T>;
       };
   meta?:
     | T
@@ -76685,6 +76700,15 @@ export interface LeadershipBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HTMLEmbedBlock_select".
+ */
+export interface HTMLEmbedBlockSelect<T extends boolean = true> {
+  html?: T;
   id?: T;
   blockName?: T;
 }
@@ -81860,19 +81884,6 @@ export interface TaskSchedulePublish {
     user?: (number | null) | User;
   };
   output?: unknown;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HTMLEmbedBlock".
- */
-export interface HTMLEmbedBlock {
-  /**
-   * Enter custom HTML, script tag, iframe, or embed code (Webflow HTML Embed style).
-   */
-  html: string;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'htmlEmbed';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
