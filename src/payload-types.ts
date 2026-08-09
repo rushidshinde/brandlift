@@ -81863,6 +81863,19 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HTMLEmbedBlock".
+ */
+export interface HTMLEmbedBlock {
+  /**
+   * Enter custom HTML, script tag, iframe, or embed code (Webflow HTML Embed style).
+   */
+  html: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'htmlEmbed';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {

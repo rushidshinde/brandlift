@@ -1,9 +1,11 @@
 import type { CollectionSlug, TextFieldSingleValidation } from 'payload'
 import {
+  BlocksFeature,
   LinkFeature,
   lexicalEditor,
   type LinkFields,
 } from '@payloadcms/richtext-lexical'
+import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/config'
 
 export const ALLOWED_INTERNAL_LINK_COLLECTIONS: CollectionSlug[] = ['pages']
 
@@ -45,6 +47,9 @@ export const defaultLexical = lexicalEditor({
     return [
       ...defaultFeatures.filter((feature) => !disabledKeys.includes(feature.key)),
       getCustomLinkFeature(),
+      BlocksFeature({
+        blocks: [HTMLEmbedBlock],
+      }),
     ]
   },
 })
