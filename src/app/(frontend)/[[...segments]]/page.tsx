@@ -6,6 +6,7 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { Loader } from '@/components/Loader'
 import { HeaderNav } from '@/navigation/header/frontend'
 import { FooterNav } from '@/navigation/footer/frontend'
+import { AnnouncementBar } from '@/components/AnnouncementBar'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import {
   isNonDefaultLocale,
@@ -177,9 +178,17 @@ async function PageContent({ locale, cleanPath }: { locale: TypedLocale; cleanPa
 
   const disableHeader = pageDoc.advanced?.navigation?.disableHeader
   const disableFooter = pageDoc.advanced?.navigation?.disableFooter
+  const announcementBar = pageDoc.advanced?.announcementBar
+  const showAnnouncementBar = Boolean(announcementBar?.enableAnnouncementBar && announcementBar?.content)
 
   return (
     <Fragment>
+      {showAnnouncementBar && (
+        <AnnouncementBar
+          content={announcementBar?.content}
+          theme={announcementBar?.theme}
+        />
+      )}
       {!disableHeader && <HeaderNav currentLocale={locale} />}
       <main className="min-h-screen">
         {draft && <LivePreviewListener />}
@@ -189,6 +198,7 @@ async function PageContent({ locale, cleanPath }: { locale: TypedLocale; cleanPa
     </Fragment>
   )
 }
+
 
 export default async function Pages({ params }: PageProps) {
   const { segments } = await params

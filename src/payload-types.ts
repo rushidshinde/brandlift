@@ -258,6 +258,31 @@ export interface Page {
        */
       disableFooter: boolean;
     };
+    announcementBar?: {
+      /**
+       * Check this box to show a top announcement bar above the header navigation on this page.
+       */
+      enableAnnouncementBar?: boolean | null;
+      /**
+       * Enter your announcement text and inline link using the editor.
+       */
+      content?: {
+        root: {
+          type: string;
+          children: {
+            type: any;
+            version: number;
+            [k: string]: unknown;
+          }[];
+          direction: ('ltr' | 'rtl') | null;
+          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+          indent: number;
+          version: number;
+        };
+        [k: string]: unknown;
+      } | null;
+      theme?: ('dark' | 'light') | null;
+    };
   };
   publishedAt?: string | null;
   /**
@@ -75995,6 +76020,13 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               disableHeader?: T;
               disableFooter?: T;
+            };
+        announcementBar?:
+          | T
+          | {
+              enableAnnouncementBar?: T;
+              content?: T;
+              theme?: T;
             };
       };
   publishedAt?: T;

@@ -1,4 +1,9 @@
 import { CodeFieldValidation, CollectionConfig, type TextFieldSingleValidation } from 'payload'
+import {
+  FixedToolbarFeature,
+  InlineToolbarFeature,
+  lexicalEditor,
+} from '@payloadcms/richtext-lexical'
 import { isEditorOrAbove } from '@/access/isEditorOrAbove'
 import { isAdminOrAbove } from '@/access/isAdminOrAbove'
 import { anyone } from '@/access/anyone'
@@ -264,9 +269,58 @@ export const Pages: CollectionConfig<'pages'> = {
                 },
               ],
             },
+            {
+              name: 'announcementBar',
+              label: 'Announcement Bar Settings',
+              type: 'group',
+              fields: [
+                {
+                  name: 'enableAnnouncementBar',
+                  type: 'checkbox',
+                  defaultValue: false,
+                  label: 'Enable Announcement Bar',
+                  admin: {
+                    description:
+                      'Check this box to show a top announcement bar above the header navigation on this page.',
+                  },
+                },
+                {
+                  name: 'content',
+                  type: 'richText',
+                  label: 'Announcement Content',
+                  localized: true,
+                  admin: {
+                    condition: (_, siblingData) => Boolean(siblingData?.enableAnnouncementBar),
+                    description: 'Enter your announcement text and inline link using the editor.',
+                  },
+                  editor: lexicalEditor({
+                    features: ({ rootFeatures }) => [
+                      ...rootFeatures,
+                      FixedToolbarFeature(),
+                      InlineToolbarFeature(),
+                    ],
+                  }),
+                },
+                {
+                  name: 'theme',
+                  type: 'select',
+                  label: 'Bar Theme',
+                  defaultValue: 'dark',
+                  options: [
+                    { label: 'Dark (Dark Background, White Text)', value: 'dark' },
+                    { label: 'Light (Light Background, Dark Text)', value: 'light' },
+                  ],
+
+                  admin: {
+                    condition: (_, siblingData) => Boolean(siblingData?.enableAnnouncementBar),
+                  },
+                },
+              ],
+            },
           ],
         },
       ],
+
     },
     {
       name: 'publishedAt',
