@@ -163,11 +163,7 @@
   }
 }
 
-@layer utilities {
-  .container {
-    @apply w-full mx-auto px-5;
-  }
-
+@layer components {
   .prose h1,
   .prose-h1 {
     @apply font-heading text-4xl font-semibold tracking-tight leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl;
@@ -220,4 +216,11 @@
   .prose-code {
     @apply rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-sm font-medium dark:bg-neutral-800;
   }
-}
+}
+
+@layer utilities {
+  .container {
+    @apply w-full mx-auto px-5;
+  }
+}
+
