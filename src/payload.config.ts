@@ -1,5 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { defaultLexical } from '@/fields/defaultLexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -33,7 +33,8 @@ export default buildConfig({
     defaultLocale: 'en-IN',
     fallback: true,
   },
-  editor: lexicalEditor(),
+  editor: defaultLexical,
+
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
