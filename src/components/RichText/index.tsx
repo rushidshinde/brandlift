@@ -11,6 +11,7 @@ import {
 } from '@payloadcms/richtext-lexical/react'
 import { cn } from '@/lib/utils'
 import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/Component'
+import { YouTubeBlock } from '@/blocks/YouTube/Component'
 
 type NodeTypes =
   | DefaultNodeTypes
@@ -44,8 +45,12 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
     htmlEmbed: ({ node }: { node: { fields?: { html?: string } } }) => (
       <HTMLEmbedBlock html={node.fields?.html} />
     ),
+    youtube: ({ node }: { node: { fields?: any } }) => (
+      <YouTubeBlock {...node.fields} />
+    ),
   },
 })
+
 
 
 

@@ -81887,6 +81887,28 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "YouTubeBlock".
+ */
+export interface YouTubeBlock {
+  /**
+   * Paste full YouTube video URL (e.g. youtube.com/watch?v=..., youtu.be/..., shorts/...) or 11-character Video ID.
+   */
+  url: string;
+  title?: string | null;
+  aspectRatio?: ('16/9' | '9/16' | '4/3' | '1/1') | null;
+  controls?: boolean | null;
+  autoplay?: boolean | null;
+  mute?: boolean | null;
+  loop?: boolean | null;
+  rel?: boolean | null;
+  startTime?: number | null;
+  endTime?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'youtube';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
