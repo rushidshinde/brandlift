@@ -47,6 +47,7 @@ import { MissionVision } from '@/blocks/MissionVision/config'
 import { CoreValues } from '@/blocks/CoreValues/config'
 import { Leadership } from '@/blocks/Leadership/config'
 import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/config'
+import { TableBlock } from '@/blocks/Table/config'
 
 
 export const Pages: CollectionConfig<'pages'> = {
@@ -103,7 +104,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, WhyChooseUs, Process, Process2, Stats, Testimonials, FAQ, FinalCTA, FinalCTA2, Timeline, MissionVision, CoreValues, Leadership, HTMLEmbedBlock],
+              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, WhyChooseUs, Process, Process2, Stats, Testimonials, FAQ, FinalCTA, FinalCTA2, Timeline, MissionVision, CoreValues, Leadership, HTMLEmbedBlock, TableBlock],
               localized: true,
               required: true,
               admin: {

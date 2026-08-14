@@ -215,6 +215,7 @@ export interface Page {
     | CoreValuesBlock
     | LeadershipBlock
     | HTMLEmbedBlock
+    | TableBlock
   )[];
   meta?: {
     title?: string | null;
@@ -75834,6 +75835,79 @@ export interface HTMLEmbedBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TableBlock".
+ */
+export interface TableBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
+  badgeText?: string | null;
+  heading?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Optional caption text displayed at the bottom of the table.
+   */
+  caption?: string | null;
+  columns?:
+    | {
+        label: string;
+        align?: ('left' | 'center' | 'right') | null;
+        width?: string | null;
+        fontWeight?: ('normal' | 'medium' | 'semibold' | 'bold') | null;
+        wrapText?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  rows?:
+    | {
+        cells?:
+          | {
+              content?: string | null;
+              /**
+               * Leave blank to inherit column alignment
+               */
+              align?: ('' | 'left' | 'center' | 'right') | null;
+              /**
+               * Leave blank for default
+               */
+              fontWeight?: ('' | 'normal' | 'medium' | 'semibold' | 'bold') | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  enableFooter?: boolean | null;
+  footerCells?:
+    | {
+        content?: string | null;
+        fontWeight?: ('normal' | 'medium' | 'semibold' | 'bold') | null;
+        id?: string | null;
+      }[]
+    | null;
+  striped?: boolean | null;
+  bordered?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'table';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -76101,6 +76175,7 @@ export interface PagesSelect<T extends boolean = true> {
         coreValues?: T | CoreValuesBlockSelect<T>;
         leadership?: T | LeadershipBlockSelect<T>;
         htmlEmbed?: T | HTMLEmbedBlockSelect<T>;
+        table?: T | TableBlockSelect<T>;
       };
   meta?:
     | T
@@ -76829,6 +76904,52 @@ export interface LeadershipBlockSelect<T extends boolean = true> {
 export interface HTMLEmbedBlockSelect<T extends boolean = true> {
   sectionId?: T;
   html?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TableBlock_select".
+ */
+export interface TableBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  badgeText?: T;
+  heading?: T;
+  description?: T;
+  caption?: T;
+  columns?:
+    | T
+    | {
+        label?: T;
+        align?: T;
+        width?: T;
+        fontWeight?: T;
+        wrapText?: T;
+        id?: T;
+      };
+  rows?:
+    | T
+    | {
+        cells?:
+          | T
+          | {
+              content?: T;
+              align?: T;
+              fontWeight?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  enableFooter?: T;
+  footerCells?:
+    | T
+    | {
+        content?: T;
+        fontWeight?: T;
+        id?: T;
+      };
+  striped?: T;
+  bordered?: T;
   id?: T;
   blockName?: T;
 }

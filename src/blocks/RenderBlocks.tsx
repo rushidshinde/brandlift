@@ -25,6 +25,7 @@ import { MissionVisionBlock } from '@/blocks/MissionVision/Component'
 import { CoreValuesBlock } from '@/blocks/CoreValues/Component'
 import { LeadershipBlock } from '@/blocks/Leadership/Component'
 import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/Component'
+import { TableBlock } from '@/blocks/Table/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -47,6 +48,7 @@ const blockComponents = {
   coreValues: CoreValuesBlock,
   leadership: LeadershipBlock,
   htmlEmbed: HTMLEmbedBlock,
+  table: TableBlock,
   highImpactHero: HighImpactHero,
   mediumImpactHero: MediumImpactHero,
   lowImpactHero: LowImpactHero,
