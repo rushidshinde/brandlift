@@ -8,15 +8,17 @@ import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 
 export interface HighImpactHeroProps {
+  sectionId?: string | null
   richText?: DefaultTypedEditorState | null
   links?: Array<{ link: Record<string, any>; id?: string | null }> | null
   alignment?: 'center' | 'left' | 'right' | null
   media?: MediaType | number | null
 }
 
-export const HighImpactHero: React.FC<HighImpactHeroProps> = ({ richText, links, media }) => {
+export const HighImpactHero: React.FC<HighImpactHeroProps> = ({ sectionId, richText, links, media }) => {
   return (
     <div
+      id={sectionId || undefined}
       className="relative mt-[-10.4rem] flex items-center justify-center text-white"
       data-theme="dark"
     >

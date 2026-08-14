@@ -18,12 +18,14 @@ export interface TestimonialItem {
 }
 
 export interface TestimonialsBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   richText?: DefaultTypedEditorState | null
   items?: TestimonialItem[] | null
 }
 
 export const TestimonialsBlock: React.FC<TestimonialsBlockProps> = ({
+  sectionId,
   badgeText,
   richText,
   items,
@@ -31,7 +33,7 @@ export const TestimonialsBlock: React.FC<TestimonialsBlockProps> = ({
   const testimonialList = Array.isArray(items) ? items : []
 
   return (
-    <section className="bg-white text-neutral-950">
+    <section id={sectionId || undefined} className="bg-white text-neutral-950">
       <div className="container">
         <div className="py-24 lg:py-36">
           {(badgeText || richText) && (

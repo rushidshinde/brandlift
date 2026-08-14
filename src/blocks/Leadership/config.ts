@@ -5,6 +5,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import { link } from '@/fields/link'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const Leadership: Block = {
   slug: 'leadership',
@@ -21,6 +22,7 @@ export const Leadership: Block = {
     group: 'Content',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

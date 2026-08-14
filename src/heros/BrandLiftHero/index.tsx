@@ -10,6 +10,7 @@ import { ImageMedia } from '@/components/Media/ImageMedia'
 import RichText from '@/components/RichText'
 
 export interface BrandLiftHeroProps {
+  sectionId?: string | null
   badgeText?: string | null
   showBadgeIcon?: boolean | null
   badgeIconType?: 'default' | 'media' | 'svg' | null
@@ -23,6 +24,7 @@ export interface BrandLiftHeroProps {
 }
 
 export const BrandLiftHero: React.FC<BrandLiftHeroProps> = ({
+  sectionId,
   badgeText,
   showBadgeIcon = true,
   badgeIconType = 'default',
@@ -35,7 +37,7 @@ export const BrandLiftHero: React.FC<BrandLiftHeroProps> = ({
   media,
 }) => {
   return (
-    <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
+    <section id={sectionId || undefined} className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
       <div className="container">
         <div className="py-20 lg:py-32">
           <div className="max-w-5xl">

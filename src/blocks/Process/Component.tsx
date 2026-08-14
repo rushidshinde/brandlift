@@ -12,12 +12,14 @@ export interface ProcessStep {
 }
 
 export interface ProcessBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   richText?: DefaultTypedEditorState | null
   steps?: ProcessStep[] | null
 }
 
 export const ProcessBlock: React.FC<ProcessBlockProps> = ({
+  sectionId,
   badgeText,
   richText,
   steps,
@@ -25,7 +27,7 @@ export const ProcessBlock: React.FC<ProcessBlockProps> = ({
   const stepList = Array.isArray(steps) ? steps : []
 
   return (
-    <section id="process" className="border-y border-neutral-200 bg-neutral-50 text-neutral-950">
+    <section id={sectionId || undefined} className="border-y border-neutral-200 bg-neutral-50 text-neutral-950">
       <div className="container">
         <div className="py-24 lg:py-36">
           <div className="mb-20">

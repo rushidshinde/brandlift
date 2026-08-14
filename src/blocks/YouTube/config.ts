@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const YouTubeBlock: Block = {
   slug: 'youtube',
@@ -15,6 +16,7 @@ export const YouTubeBlock: Block = {
     group: 'Embeds',
   },
   fields: [
+    sectionIdField,
     {
       name: 'url',
       type: 'text',

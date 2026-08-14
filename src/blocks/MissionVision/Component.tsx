@@ -17,6 +17,7 @@ export interface MissionVisionCard extends IconFieldData {
 
 
 export interface MissionVisionBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   mutedHeading?: string | null
@@ -24,13 +25,14 @@ export interface MissionVisionBlockProps {
 }
 
 export const MissionVisionBlock: React.FC<MissionVisionBlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   mutedHeading,
   cards,
 }) => {
   return (
-    <section className="py-24 lg:py-36">
+    <section id={sectionId || undefined} className="py-24 lg:py-36">
       <div className="container">
         {(badgeText || heading || mutedHeading) && (
           <div className="mb-16">

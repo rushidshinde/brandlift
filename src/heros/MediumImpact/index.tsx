@@ -7,17 +7,18 @@ import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 
 export interface MediumImpactHeroProps {
+  sectionId?: string | null
   richText?: DefaultTypedEditorState | null
   links?: Array<{ link: Record<string, any>; id?: string | null }> | null
   alignment?: 'center' | 'left' | 'right' | null
   media?: MediaType | number | null
 }
 
-export const MediumImpactHero: React.FC<MediumImpactHeroProps> = ({ links, media, richText }) => {
+export const MediumImpactHero: React.FC<MediumImpactHeroProps> = ({ sectionId, links, media, richText }) => {
   const caption = typeof media === 'object' && media && 'caption' in media ? (media as Record<string, any>).caption : null
 
   return (
-    <div className="">
+    <div id={sectionId || undefined} className="">
       <div className="container mb-8">
         {richText && <RichText className="mb-6" data={richText} enableGutter={false} />}
 

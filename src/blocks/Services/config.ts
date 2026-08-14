@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 import { link } from '@/fields/link'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const Services: Block = {
   slug: 'services',
@@ -15,6 +16,7 @@ export const Services: Block = {
     group: 'Features & Services',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

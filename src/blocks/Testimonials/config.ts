@@ -5,6 +5,7 @@ import {
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const Testimonials: Block = {
   slug: 'testimonials',
@@ -20,6 +21,7 @@ export const Testimonials: Block = {
     group: 'Social Proof',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

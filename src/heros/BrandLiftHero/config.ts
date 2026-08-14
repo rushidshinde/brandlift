@@ -6,6 +6,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import { link } from '@/fields/link'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const BrandLiftHero: Block = {
   slug: 'brandLiftHero',
@@ -21,6 +22,7 @@ export const BrandLiftHero: Block = {
     group: 'Heros',
   },
   fields: [
+    sectionIdField,
     // Badge Group
     {
       name: 'badgeText',

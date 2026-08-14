@@ -7,12 +7,14 @@ import { ImageMedia } from '@/components/Media/ImageMedia'
 import RichText from '@/components/RichText'
 
 export interface TrustedByBlockProps {
+  sectionId?: string | null
   heading?: DefaultTypedEditorState | null
   logos?: Array<MediaType | number> | null
   speed?: number | null
 }
 
 export const TrustedByBlock: React.FC<TrustedByBlockProps> = ({
+  sectionId,
   heading,
   logos,
   speed = 25,
@@ -23,7 +25,7 @@ export const TrustedByBlock: React.FC<TrustedByBlockProps> = ({
   const animationDuration = `${speed || 25}s`
 
   return (
-    <section className="relative overflow-hidden border-b border-neutral-200 bg-white py-12 md:py-16 text-neutral-950">
+    <section id={sectionId || undefined} className="relative overflow-hidden border-b border-neutral-200 bg-white py-12 md:py-16 text-neutral-950">
       <div className="container">
         {heading && (
           <div className="mb-8 text-center uppercase tracking-[0.2em] text-neutral-400 [&_p]:m-0 [&_p]:text-xs [&_p]:font-medium">

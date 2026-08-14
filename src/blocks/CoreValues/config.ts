@@ -6,6 +6,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 import { icon } from '@/fields/icon'
 import { link } from '@/fields/link'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const CoreValues: Block = {
   slug: 'coreValues',
@@ -22,6 +23,7 @@ export const CoreValues: Block = {
     group: 'Content',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

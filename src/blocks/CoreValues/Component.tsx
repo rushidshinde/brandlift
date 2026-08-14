@@ -17,6 +17,7 @@ export interface CoreValuesItem extends IconFieldData {
 }
 
 export interface CoreValuesBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   mutedHeading?: string | null
@@ -25,6 +26,7 @@ export interface CoreValuesBlockProps {
 }
 
 export const CoreValuesBlock: React.FC<CoreValuesBlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   mutedHeading,
@@ -32,7 +34,7 @@ export const CoreValuesBlock: React.FC<CoreValuesBlockProps> = ({
   items,
 }) => {
   return (
-    <section className="border-y border-neutral-200 bg-neutral-50 py-24 lg:py-36">
+    <section id={sectionId || undefined} className="border-y border-neutral-200 bg-neutral-50 py-24 lg:py-36">
       <div className="container">
         {(badgeText || heading || mutedHeading || description) && (
           <div className="mb-20 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

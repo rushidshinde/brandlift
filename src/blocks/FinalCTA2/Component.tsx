@@ -15,6 +15,7 @@ export interface FinalCTA2StatItem {
 }
 
 export interface FinalCTA2BlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   description?: DefaultTypedEditorState | null
@@ -91,6 +92,7 @@ function StatCounter({
 }
 
 export const FinalCTA2Block: React.FC<FinalCTA2BlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   description,
@@ -107,7 +109,7 @@ export const FinalCTA2Block: React.FC<FinalCTA2BlockProps> = ({
     : 'mt-20 grid gap-8 border-t border-white/10 pt-10 md:grid-cols-3 lg:mt-28'
 
   return (
-    <section className="dark relative overflow-hidden bg-neutral-950 py-28 text-white lg:py-44">
+    <section id={sectionId || undefined} className="dark relative overflow-hidden bg-neutral-950 py-28 text-white lg:py-44">
       {/* Background Concentric Circles Graphic */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute left-1/2 top-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/5 lg:h-162.5 lg:w-162.5" />

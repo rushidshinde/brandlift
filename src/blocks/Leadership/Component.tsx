@@ -27,6 +27,7 @@ export interface LeadershipMember {
 }
 
 export interface LeadershipBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   mutedHeading?: string | null
@@ -35,6 +36,7 @@ export interface LeadershipBlockProps {
 }
 
 export const LeadershipBlock: React.FC<LeadershipBlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   mutedHeading,
@@ -44,7 +46,7 @@ export const LeadershipBlock: React.FC<LeadershipBlockProps> = ({
   const memberList = Array.isArray(members) ? members : []
 
   return (
-    <section className="py-24 text-neutral-950 lg:py-36">
+    <section id={sectionId || undefined} className="py-24 text-neutral-950 lg:py-36">
       <div className="container">
         {/* Header Section */}
         {(badgeText || heading || mutedHeading || description) && (

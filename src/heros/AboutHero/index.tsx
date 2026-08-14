@@ -9,6 +9,7 @@ import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 
 export interface AboutHeroProps {
+  sectionId?: string | null
   badgeText?: string | null
   title?: string | null
   titleHighlight?: string | null
@@ -21,6 +22,7 @@ export interface AboutHeroProps {
 }
 
 export const AboutHero: React.FC<AboutHeroProps> = ({
+  sectionId,
   badgeText,
   title,
   titleHighlight,
@@ -34,7 +36,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({
   const isImageMode = rightSideType === 'image' && media && typeof media === 'object'
 
   return (
-    <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
+    <section id={sectionId || undefined} className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
       {/* Background Subtle Radial Gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,.04),transparent_40%)] pointer-events-none" />
 

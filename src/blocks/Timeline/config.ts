@@ -5,6 +5,7 @@ import {
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const Timeline: Block = {
   slug: 'timeline',
@@ -21,6 +22,7 @@ export const Timeline: Block = {
     group: 'Content',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

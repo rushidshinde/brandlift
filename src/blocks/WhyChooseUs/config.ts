@@ -5,6 +5,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import { icon } from '@/fields/icon'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const WhyChooseUs: Block = {
   slug: 'whyChooseUs',
@@ -21,6 +22,7 @@ export const WhyChooseUs: Block = {
     group: 'Features & Services',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

@@ -6,6 +6,7 @@ import { CMSLink } from '@/components/Link'
 import RichText from '@/components/RichText'
 
 export interface AboutBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   mutedHeading?: string | null
@@ -14,6 +15,7 @@ export interface AboutBlockProps {
 }
 
 export const AboutBlock: React.FC<AboutBlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   mutedHeading,
@@ -21,7 +23,7 @@ export const AboutBlock: React.FC<AboutBlockProps> = ({
   links,
 }) => {
   return (
-    <section className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
+    <section id={sectionId || undefined} className="relative overflow-hidden border-b border-neutral-200 bg-white text-neutral-950">
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 py-24 lg:py-36">
           {/* Left Column */}

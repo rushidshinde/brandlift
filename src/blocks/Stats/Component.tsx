@@ -14,6 +14,7 @@ export interface StatItem {
 }
 
 export interface StatsBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   richText?: DefaultTypedEditorState | null
   stats?: StatItem[] | null
@@ -87,6 +88,7 @@ function StatCounter({
 }
 
 export const StatsBlock: React.FC<StatsBlockProps> = ({
+  sectionId,
   badgeText,
   richText,
   stats,
@@ -94,7 +96,7 @@ export const StatsBlock: React.FC<StatsBlockProps> = ({
   const statList = Array.isArray(stats) ? stats : []
 
   return (
-    <section className="bg-white text-neutral-950">
+    <section id={sectionId || undefined} className="bg-white text-neutral-950">
       <div className="container">
         <div className="py-24 lg:py-32">
           {(badgeText || richText) && (

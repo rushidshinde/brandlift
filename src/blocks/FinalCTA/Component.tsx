@@ -11,12 +11,14 @@ export interface FinalCTALink {
 }
 
 export interface FinalCTABlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   richText?: DefaultTypedEditorState | null
   links?: FinalCTALink[] | null
 }
 
 export const FinalCTABlock: React.FC<FinalCTABlockProps> = ({
+  sectionId,
   badgeText,
   richText,
   links,
@@ -24,7 +26,7 @@ export const FinalCTABlock: React.FC<FinalCTABlockProps> = ({
   const linkList = Array.isArray(links) ? links : []
 
   return (
-    <section id="contact" className="bg-neutral-950 text-white">
+    <section id={sectionId || undefined} className="bg-neutral-950 text-white">
       <div className="container">
         <div className="py-28 lg:py-44">
           <div className="max-w-5xl">

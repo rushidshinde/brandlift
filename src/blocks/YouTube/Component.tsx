@@ -5,6 +5,7 @@ import { YouTubeEmbed } from '@next/third-parties/google'
 import { cn } from '@/lib/utils'
 
 export interface YouTubeBlockProps {
+  sectionId?: string | null
   url?: string | null
   title?: string | null
   aspectRatio?: '16/9' | '9/16' | '4/3' | '1/1' | null
@@ -40,6 +41,7 @@ const aspectRatioClasses: Record<string, string> = {
 }
 
 export const YouTubeBlock: React.FC<YouTubeBlockProps> = ({
+  sectionId,
   url,
   title,
   aspectRatio = '16/9',
@@ -70,7 +72,7 @@ export const YouTubeBlock: React.FC<YouTubeBlockProps> = ({
   const activeAspectClass = aspectRatioClasses[aspectRatio || '16/9'] || aspectRatioClasses['16/9']
 
   return (
-    <div className={cn('youtube-block-container my-6 w-full', className)}>
+    <div id={sectionId || undefined} className={cn('youtube-block-container my-6 w-full', className)}>
       <div
         className={cn(
           'relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-950 shadow-md dark:border-neutral-800',

@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const HTMLEmbedBlock: Block = {
   slug: 'htmlEmbed',
@@ -15,6 +16,7 @@ export const HTMLEmbedBlock: Block = {
     group: 'Embeds',
   },
   fields: [
+    sectionIdField,
     {
       name: 'html',
       type: 'code',

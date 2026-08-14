@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { sectionIdField } from '@/fields/sectionId'
 
 import {
   FixedToolbarFeature,
@@ -21,6 +22,7 @@ export const Process: Block = {
     group: 'Features & Services',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

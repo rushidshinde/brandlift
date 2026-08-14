@@ -17,12 +17,14 @@ export interface FAQItem {
 }
 
 export interface FAQBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   richText?: DefaultTypedEditorState | null
   items?: FAQItem[] | null
 }
 
 export const FAQBlock: React.FC<FAQBlockProps> = ({
+  sectionId,
   badgeText,
   richText,
   items,
@@ -30,7 +32,7 @@ export const FAQBlock: React.FC<FAQBlockProps> = ({
   const faqList = Array.isArray(items) ? items : []
 
   return (
-    <section className="border-y border-neutral-200 bg-neutral-50 text-neutral-950">
+    <section id={sectionId || undefined} className="border-y border-neutral-200 bg-neutral-50 text-neutral-950">
       <div className="container">
         <div className="grid gap-16 py-24 lg:grid-cols-2 lg:py-36">
           <div>

@@ -13,6 +13,7 @@ export interface WhyChooseUsItem extends IconFieldData {
 }
 
 export interface WhyChooseUsBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   mutedHeading?: string | null
@@ -21,6 +22,7 @@ export interface WhyChooseUsBlockProps {
 }
 
 export const WhyChooseUsBlock: React.FC<WhyChooseUsBlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   mutedHeading,
@@ -30,7 +32,7 @@ export const WhyChooseUsBlock: React.FC<WhyChooseUsBlockProps> = ({
   const itemList = Array.isArray(items) ? items : []
 
   return (
-    <section className="overflow-hidden bg-neutral-950 py-24 text-white lg:py-36">
+    <section id={sectionId || undefined} className="overflow-hidden bg-neutral-950 py-24 text-white lg:py-36">
       <div className="container">
         <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           {/* Left Header Column */}

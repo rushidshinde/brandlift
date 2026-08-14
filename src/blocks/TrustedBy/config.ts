@@ -5,6 +5,7 @@ import {
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const TrustedBy: Block = {
   slug: 'trustedBy',
@@ -20,6 +21,7 @@ export const TrustedBy: Block = {
     group: 'Social Proof',
   },
   fields: [
+    sectionIdField,
     {
       name: 'heading',
       type: 'richText',

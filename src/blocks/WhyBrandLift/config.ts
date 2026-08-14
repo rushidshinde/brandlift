@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const WhyBrandLift: Block = {
   slug: 'whyBrandLift',
@@ -14,6 +15,7 @@ export const WhyBrandLift: Block = {
     group: 'Features & Services',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

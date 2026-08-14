@@ -1,6 +1,7 @@
 import type { Block } from 'payload'
 import { FixedToolbarFeature, HeadingFeature, InlineToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { linkGroup } from '@/fields/linkGroup'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const SliderHero: Block = {
   slug: 'sliderHero',
@@ -16,6 +17,7 @@ export const SliderHero: Block = {
     group: 'Heros',
   },
   fields: [
+    sectionIdField,
     {
       name: 'slide',
       labels: {

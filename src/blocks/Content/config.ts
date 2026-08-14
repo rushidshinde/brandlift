@@ -6,6 +6,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import { link } from '@/fields/link'
+import { sectionIdField } from '@/fields/sectionId'
 
 const columnFields: Field[] = [
   {
@@ -68,6 +69,7 @@ export const Content: Block = {
     group: 'Content',
   },
   fields: [
+    sectionIdField,
     {
       name: 'columns',
       type: 'array',

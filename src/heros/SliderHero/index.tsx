@@ -13,6 +13,7 @@ import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 
 export interface SliderHeroProps {
+  sectionId?: string | null
   slide?: Array<{
     richText?: DefaultTypedEditorState | null
     links?: Array<{ link: Record<string, any>; id?: string | null }> | null
@@ -24,7 +25,7 @@ export interface SliderHeroProps {
   delay?: number | null
 }
 
-export const SliderHero: React.FC<SliderHeroProps> = ({ slide, timeCount, delay, autoplay }) => {
+export const SliderHero: React.FC<SliderHeroProps> = ({ sectionId, slide, timeCount, delay, autoplay }) => {
   const progressCircle = useRef<SVGSVGElement | null>(null)
   const progressContent = useRef<HTMLSpanElement | null>(null)
   const onAutoplayTimeLeft = (swiper: SwiperCore, time: number, progress: number) => {
@@ -43,7 +44,7 @@ export const SliderHero: React.FC<SliderHeroProps> = ({ slide, timeCount, delay,
   }
   const slideChangeDelay = typeof delay === 'number' && delay ? delay : 5
   return (
-    <section className="w-full">
+    <section id={sectionId || undefined} className="w-full">
       <Swiper
         slidesPerView={1}
         spaceBetween={0}

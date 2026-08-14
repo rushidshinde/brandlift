@@ -10,6 +10,7 @@ export interface WhyBrandLiftItem {
 }
 
 export interface WhyBrandLiftBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   mutedHeading?: string | null
@@ -17,6 +18,7 @@ export interface WhyBrandLiftBlockProps {
 }
 
 export const WhyBrandLiftBlock: React.FC<WhyBrandLiftBlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   mutedHeading,
@@ -25,7 +27,7 @@ export const WhyBrandLiftBlock: React.FC<WhyBrandLiftBlockProps> = ({
   const itemList = Array.isArray(items) ? items : []
 
   return (
-    <section className="bg-white text-neutral-950">
+    <section id={sectionId || undefined} className="bg-white text-neutral-950">
       <div className="container">
         <div className="grid gap-16 py-24 lg:grid-cols-2 lg:py-36">
           {/* Left Sticky Column */}

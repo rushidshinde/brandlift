@@ -1,6 +1,7 @@
 import type { Block } from 'payload'
 import { FixedToolbarFeature, HeadingFeature, InlineToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { linkGroup } from '@/fields/linkGroup'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const MediumImpactHero: Block = {
   slug: 'mediumImpactHero',
@@ -16,6 +17,7 @@ export const MediumImpactHero: Block = {
     group: 'Heros',
   },
   fields: [
+    sectionIdField,
     {
       name: 'richText',
       type: 'richText',

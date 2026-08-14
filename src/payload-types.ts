@@ -318,6 +318,10 @@ export interface Page {
  * via the `definition` "AboutHeroBlock".
  */
 export interface AboutHeroBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   title: string;
   titleHighlight?: string | null;
@@ -4749,6 +4753,10 @@ export interface AboutHeroBlock {
  * via the `definition` "BrandLiftHeroBlock".
  */
 export interface BrandLiftHeroBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   showBadgeIcon?: boolean | null;
   badgeIconType?: ('default' | 'media' | 'svg') | null;
@@ -9176,6 +9184,10 @@ export interface BrandLiftHeroBlock {
  * via the `definition` "HighImpactHeroBlock".
  */
 export interface HighImpactHeroBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   richText?: {
     root: {
       type: string;
@@ -13602,6 +13614,10 @@ export interface HighImpactHeroBlock {
  * via the `definition` "MediumImpactHeroBlock".
  */
 export interface MediumImpactHeroBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   richText?: {
     root: {
       type: string;
@@ -18028,6 +18044,10 @@ export interface MediumImpactHeroBlock {
  * via the `definition` "LowImpactHeroBlock".
  */
 export interface LowImpactHeroBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   richText?: {
     root: {
       type: string;
@@ -18052,6 +18072,10 @@ export interface LowImpactHeroBlock {
  * via the `definition` "SliderHeroBlock".
  */
 export interface SliderHeroBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   slide?:
     | {
         richText?: {
@@ -22495,6 +22519,10 @@ export interface SliderHeroBlock {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   columns?:
     | {
         size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
@@ -26921,6 +26949,10 @@ export interface ContentBlock {
  * via the `definition` "TrustedByBlock".
  */
 export interface TrustedByBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   heading?: {
     root: {
       type: string;
@@ -26950,6 +26982,10 @@ export interface TrustedByBlock {
  * via the `definition` "AboutBlock".
  */
 export interface AboutBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading: string;
   mutedHeading?: string | null;
@@ -31377,6 +31413,10 @@ export interface AboutBlock {
  * via the `definition` "ServicesBlock".
  */
 export interface ServicesBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading: string;
   description?: string | null;
@@ -35793,6 +35833,10 @@ export interface ServicesBlock {
  * via the `definition` "WhyBrandLiftBlock".
  */
 export interface WhyBrandLiftBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading: string;
   mutedHeading?: string | null;
@@ -35816,6 +35860,10 @@ export interface WhyBrandLiftBlock {
  * via the `definition` "WhyChooseUsBlock".
  */
 export interface WhyChooseUsBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading?: string | null;
   mutedHeading?: string | null;
@@ -40222,6 +40270,10 @@ export interface WhyChooseUsBlock {
  * via the `definition` "ProcessBlock".
  */
 export interface ProcessBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   richText?: {
     root: {
@@ -40258,6 +40310,10 @@ export interface ProcessBlock {
  * via the `definition` "Process2Block".
  */
 export interface Process2Block {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading?: string | null;
   mutedHeading?: string | null;
@@ -49063,6 +49119,10 @@ export interface Process2Block {
  * via the `definition` "StatsBlock".
  */
 export interface StatsBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   richText?: {
     root: {
@@ -49101,6 +49161,10 @@ export interface StatsBlock {
  * via the `definition` "TestimonialsBlock".
  */
 export interface TestimonialsBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   richText?: {
     root: {
@@ -49135,6 +49199,10 @@ export interface TestimonialsBlock {
  * via the `definition` "FAQBlock".
  */
 export interface FAQBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   richText?: {
     root: {
@@ -49181,6 +49249,10 @@ export interface FAQBlock {
  * via the `definition` "FinalCTABlock".
  */
 export interface FinalCTABlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   richText?: {
     root: {
@@ -53606,6 +53678,10 @@ export interface FinalCTABlock {
  * via the `definition` "FinalCTA2Block".
  */
 export interface FinalCTA2Block {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading?: string | null;
   description?: {
@@ -58058,6 +58134,10 @@ export interface FinalCTA2Block {
  * via the `definition` "TimelineBlock".
  */
 export interface TimelineBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading: string;
   mutedHeading?: string | null;
@@ -58091,6 +58171,10 @@ export interface TimelineBlock {
  * via the `definition` "MissionVisionBlock".
  */
 export interface MissionVisionBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading?: string | null;
   mutedHeading?: string | null;
@@ -62498,6 +62582,10 @@ export interface MissionVisionBlock {
  * via the `definition` "CoreValuesBlock".
  */
 export interface CoreValuesBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading?: string | null;
   mutedHeading?: string | null;
@@ -71298,6 +71386,10 @@ export interface CoreValuesBlock {
  * via the `definition` "LeadershipBlock".
  */
 export interface LeadershipBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   badgeText?: string | null;
   heading?: string | null;
   mutedHeading?: string | null;
@@ -75729,6 +75821,10 @@ export interface LeadershipBlock {
  */
 export interface HTMLEmbedBlock {
   /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
+  /**
    * Enter custom HTML, script tag, iframe, or embed code (Webflow HTML Embed style).
    */
   html: string;
@@ -76065,6 +76161,7 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "AboutHeroBlock_select".
  */
 export interface AboutHeroBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   title?: T;
   titleHighlight?: T;
@@ -76102,6 +76199,7 @@ export interface AboutHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "BrandLiftHeroBlock_select".
  */
 export interface BrandLiftHeroBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   showBadgeIcon?: T;
   badgeIconType?: T;
@@ -76135,6 +76233,7 @@ export interface BrandLiftHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "HighImpactHeroBlock_select".
  */
 export interface HighImpactHeroBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   richText?: T;
   links?:
     | T
@@ -76167,6 +76266,7 @@ export interface HighImpactHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "MediumImpactHeroBlock_select".
  */
 export interface MediumImpactHeroBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   richText?: T;
   links?:
     | T
@@ -76199,6 +76299,7 @@ export interface MediumImpactHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "LowImpactHeroBlock_select".
  */
 export interface LowImpactHeroBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   richText?: T;
   id?: T;
   blockName?: T;
@@ -76208,6 +76309,7 @@ export interface LowImpactHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "SliderHeroBlock_select".
  */
 export interface SliderHeroBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   slide?:
     | T
     | {
@@ -76248,6 +76350,7 @@ export interface SliderHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "ContentBlock_select".
  */
 export interface ContentBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   columns?:
     | T
     | {
@@ -76280,6 +76383,7 @@ export interface ContentBlockSelect<T extends boolean = true> {
  * via the `definition` "TrustedByBlock_select".
  */
 export interface TrustedByBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   heading?: T;
   logos?: T;
   speed?: T;
@@ -76291,6 +76395,7 @@ export interface TrustedByBlockSelect<T extends boolean = true> {
  * via the `definition` "AboutBlock_select".
  */
 export interface AboutBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76324,6 +76429,7 @@ export interface AboutBlockSelect<T extends boolean = true> {
  * via the `definition` "ServicesBlock_select".
  */
 export interface ServicesBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   description?: T;
@@ -76363,6 +76469,7 @@ export interface ServicesBlockSelect<T extends boolean = true> {
  * via the `definition` "WhyBrandLiftBlock_select".
  */
 export interface WhyBrandLiftBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76382,6 +76489,7 @@ export interface WhyBrandLiftBlockSelect<T extends boolean = true> {
  * via the `definition` "WhyChooseUsBlock_select".
  */
 export interface WhyChooseUsBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76404,6 +76512,7 @@ export interface WhyChooseUsBlockSelect<T extends boolean = true> {
  * via the `definition` "ProcessBlock_select".
  */
 export interface ProcessBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   richText?: T;
   steps?:
@@ -76422,6 +76531,7 @@ export interface ProcessBlockSelect<T extends boolean = true> {
  * via the `definition` "Process2Block_select".
  */
 export interface Process2BlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76461,6 +76571,7 @@ export interface Process2BlockSelect<T extends boolean = true> {
  * via the `definition` "StatsBlock_select".
  */
 export interface StatsBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   richText?: T;
   stats?:
@@ -76481,6 +76592,7 @@ export interface StatsBlockSelect<T extends boolean = true> {
  * via the `definition` "TestimonialsBlock_select".
  */
 export interface TestimonialsBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   richText?: T;
   items?:
@@ -76500,6 +76612,7 @@ export interface TestimonialsBlockSelect<T extends boolean = true> {
  * via the `definition` "FAQBlock_select".
  */
 export interface FAQBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   richText?: T;
   items?:
@@ -76517,6 +76630,7 @@ export interface FAQBlockSelect<T extends boolean = true> {
  * via the `definition` "FinalCTABlock_select".
  */
 export interface FinalCTABlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   richText?: T;
   links?:
@@ -76548,6 +76662,7 @@ export interface FinalCTABlockSelect<T extends boolean = true> {
  * via the `definition` "FinalCTA2Block_select".
  */
 export interface FinalCTA2BlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   description?: T;
@@ -76591,6 +76706,7 @@ export interface FinalCTA2BlockSelect<T extends boolean = true> {
  * via the `definition` "TimelineBlock_select".
  */
 export interface TimelineBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76609,6 +76725,7 @@ export interface TimelineBlockSelect<T extends boolean = true> {
  * via the `definition` "MissionVisionBlock_select".
  */
 export interface MissionVisionBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76632,6 +76749,7 @@ export interface MissionVisionBlockSelect<T extends boolean = true> {
  * via the `definition` "CoreValuesBlock_select".
  */
 export interface CoreValuesBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76669,6 +76787,7 @@ export interface CoreValuesBlockSelect<T extends boolean = true> {
  * via the `definition` "LeadershipBlock_select".
  */
 export interface LeadershipBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   badgeText?: T;
   heading?: T;
   mutedHeading?: T;
@@ -76708,6 +76827,7 @@ export interface LeadershipBlockSelect<T extends boolean = true> {
  * via the `definition` "HTMLEmbedBlock_select".
  */
 export interface HTMLEmbedBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   html?: T;
   id?: T;
   blockName?: T;
@@ -81890,6 +82010,10 @@ export interface TaskSchedulePublish {
  * via the `definition` "YouTubeBlock".
  */
 export interface YouTubeBlock {
+  /**
+   * HTML anchor ID for deep linking (e.g. enter "About Us" to link via #about-us). Spaces & special characters are auto-slugified.
+   */
+  sectionId?: string | null;
   /**
    * Paste full YouTube video URL (e.g. youtube.com/watch?v=..., youtu.be/..., shorts/...) or 11-character Video ID.
    */

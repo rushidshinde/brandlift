@@ -5,6 +5,7 @@ import {
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const FAQ: Block = {
   slug: 'faq',
@@ -20,6 +21,7 @@ export const FAQ: Block = {
     group: 'FAQ',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

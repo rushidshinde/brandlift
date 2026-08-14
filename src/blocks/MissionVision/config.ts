@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 import { icon } from '@/fields/icon'
+import { sectionIdField } from '@/fields/sectionId'
 import {
   FixedToolbarFeature,
   HeadingFeature,
@@ -22,6 +23,7 @@ export const MissionVision: Block = {
     group: 'Content',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

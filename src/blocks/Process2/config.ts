@@ -6,6 +6,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 import { icon } from '@/fields/icon'
 import { link } from '@/fields/link'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const Process2: Block = {
   slug: 'process2',
@@ -22,6 +23,7 @@ export const Process2: Block = {
     group: 'Features & Services',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',

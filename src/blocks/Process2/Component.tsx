@@ -16,6 +16,7 @@ export interface Process2Step extends IconFieldData {
 }
 
 export interface Process2BlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   mutedHeading?: string | null
@@ -32,6 +33,7 @@ const gridColumnMap: Record<string, string> = {
 }
 
 export const Process2Block: React.FC<Process2BlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   mutedHeading,
@@ -43,7 +45,7 @@ export const Process2Block: React.FC<Process2BlockProps> = ({
   const desktopGridClass = gridColumnMap[columns || '5'] || 'lg:grid-cols-5'
 
   return (
-    <section id="process" className="py-24 lg:py-36 text-neutral-950">
+    <section id={sectionId || undefined} className="py-24 lg:py-36 text-neutral-950">
       <div className="container">
         {/* Section Header (Centered layout matching old-demo/about page.tsx) */}
         <div className="mb-20 text-center">

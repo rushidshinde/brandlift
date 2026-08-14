@@ -13,6 +13,7 @@ export interface ServiceItem {
 }
 
 export interface ServicesBlockProps {
+  sectionId?: string | null
   badgeText?: string | null
   heading?: string | null
   description?: string | null
@@ -20,6 +21,7 @@ export interface ServicesBlockProps {
 }
 
 export const ServicesBlock: React.FC<ServicesBlockProps> = ({
+  sectionId,
   badgeText,
   heading,
   description,
@@ -28,7 +30,7 @@ export const ServicesBlock: React.FC<ServicesBlockProps> = ({
   const serviceList = Array.isArray(items) ? items : []
 
   return (
-    <section id="services" className="bg-neutral-950 text-white">
+    <section id={sectionId || undefined} className="bg-neutral-950 text-white">
       <div className="container">
         <div className="py-24 lg:py-36">
           <div className="mb-20 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

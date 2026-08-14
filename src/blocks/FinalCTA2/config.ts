@@ -6,6 +6,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import { linkGroup } from '@/fields/linkGroup'
+import { sectionIdField } from '@/fields/sectionId'
 
 export const FinalCTA2: Block = {
   slug: 'finalCTA2',
@@ -22,6 +23,7 @@ export const FinalCTA2: Block = {
     group: 'Call to Action',
   },
   fields: [
+    sectionIdField,
     {
       name: 'badgeText',
       type: 'text',
