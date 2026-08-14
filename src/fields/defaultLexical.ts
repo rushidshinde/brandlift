@@ -7,6 +7,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/config'
 import { YouTubeBlock } from '@/blocks/YouTube/config'
+import { RichTextTableBlock } from '@/blocks/Table/config'
 
 export const ALLOWED_INTERNAL_LINK_COLLECTIONS: CollectionSlug[] = ['pages']
 
@@ -49,7 +50,7 @@ export const defaultLexical = lexicalEditor({
       ...defaultFeatures.filter((feature) => !disabledKeys.includes(feature.key)),
       getCustomLinkFeature(),
       BlocksFeature({
-        blocks: [HTMLEmbedBlock, YouTubeBlock],
+        blocks: [HTMLEmbedBlock, YouTubeBlock, RichTextTableBlock],
       }),
     ]
   },

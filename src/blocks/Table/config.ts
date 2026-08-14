@@ -1,4 +1,4 @@
-import type { Block } from 'payload'
+import type { Block, Field } from 'payload'
 import {
   FixedToolbarFeature,
   HeadingFeature,
@@ -6,6 +6,175 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import { sectionIdField } from '@/fields/sectionId'
+
+const tableFields: Field[] = [
+  {
+    name: 'caption',
+    type: 'text',
+    label: 'Table Caption',
+    localized: true,
+    admin: {
+      description: 'Optional caption text displayed at the bottom of the table.',
+    },
+  },
+  {
+    name: 'columns',
+    type: 'array',
+    label: 'Table Columns (Header)',
+    minRows: 1,
+    fields: [
+      {
+        name: 'label',
+        type: 'text',
+        label: 'Header Label (TH)',
+        required: true,
+        localized: true,
+      },
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'align',
+            type: 'select',
+            label: 'Alignment',
+            defaultValue: 'left',
+            options: [
+              { label: 'Left', value: 'left' },
+              { label: 'Center', value: 'center' },
+              { label: 'Right', value: 'right' },
+            ],
+          },
+          {
+            name: 'width',
+            type: 'text',
+            label: 'Width (e.g. 200px, 25%, auto)',
+            admin: {
+              placeholder: 'e.g. 200px or 25%',
+            },
+          },
+          {
+            name: 'fontWeight',
+            type: 'select',
+            label: 'Font Weight',
+            defaultValue: 'medium',
+            options: [
+              { label: 'Normal (400)', value: 'normal' },
+              { label: 'Medium (500)', value: 'medium' },
+              { label: 'Semibold (600)', value: 'semibold' },
+              { label: 'Bold (700)', value: 'bold' },
+            ],
+          },
+          {
+            name: 'wrapText',
+            type: 'checkbox',
+            label: 'Allow Text Wrap',
+            defaultValue: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'rows',
+    type: 'array',
+    label: 'Table Rows (TR)',
+    fields: [
+      {
+        name: 'cells',
+        type: 'array',
+        label: 'Row Cells (TD)',
+        fields: [
+          {
+            name: 'content',
+            type: 'text',
+            label: 'Cell Content',
+            localized: true,
+          },
+          {
+            type: 'row',
+            fields: [
+              {
+                name: 'align',
+                type: 'select',
+                label: 'Alignment Override',
+                admin: {
+                  description: 'Leave blank to inherit column alignment',
+                },
+                options: [
+                  { label: 'Inherit from Column', value: '' },
+                  { label: 'Left', value: 'left' },
+                  { label: 'Center', value: 'center' },
+                  { label: 'Right', value: 'right' },
+                ],
+              },
+              {
+                name: 'fontWeight',
+                type: 'select',
+                label: 'Font Weight Override',
+                admin: {
+                  description: 'Leave blank for default',
+                },
+                options: [
+                  { label: 'Default (Normal)', value: '' },
+                  { label: 'Normal (400)', value: 'normal' },
+                  { label: 'Medium (500)', value: 'medium' },
+                  { label: 'Semibold (600)', value: 'semibold' },
+                  { label: 'Bold (700)', value: 'bold' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'enableFooter',
+    type: 'checkbox',
+    label: 'Enable Table Footer (TFOOT)',
+    defaultValue: false,
+  },
+  {
+    name: 'footerCells',
+    type: 'array',
+    label: 'Footer Cells',
+    admin: {
+      condition: (_, siblingData) => Boolean(siblingData?.enableFooter),
+    },
+    fields: [
+      {
+        name: 'content',
+        type: 'text',
+        label: 'Footer Cell Content',
+        localized: true,
+      },
+      {
+        name: 'fontWeight',
+        type: 'select',
+        label: 'Font Weight',
+        defaultValue: 'semibold',
+        options: [
+          { label: 'Normal (400)', value: 'normal' },
+          { label: 'Medium (500)', value: 'medium' },
+          { label: 'Semibold (600)', value: 'semibold' },
+          { label: 'Bold (700)', value: 'bold' },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'striped',
+    type: 'checkbox',
+    label: 'Striped Alternating Rows',
+    defaultValue: false,
+  },
+  {
+    name: 'bordered',
+    type: 'checkbox',
+    label: 'Cell Borders',
+    defaultValue: true,
+  },
+]
 
 export const TableBlock: Block = {
   slug: 'table',
@@ -49,171 +218,21 @@ export const TableBlock: Block = {
         ],
       }),
     },
-    {
-      name: 'caption',
-      type: 'text',
-      label: 'Table Caption',
-      localized: true,
-      admin: {
-        description: 'Optional caption text displayed at the bottom of the table.',
-      },
-    },
-    {
-      name: 'columns',
-      type: 'array',
-      label: 'Table Columns (Header)',
-      minRows: 1,
-      fields: [
-        {
-          name: 'label',
-          type: 'text',
-          label: 'Header Label (TH)',
-          required: true,
-          localized: true,
-        },
-        {
-          type: 'row',
-          fields: [
-            {
-              name: 'align',
-              type: 'select',
-              label: 'Alignment',
-              defaultValue: 'left',
-              options: [
-                { label: 'Left', value: 'left' },
-                { label: 'Center', value: 'center' },
-                { label: 'Right', value: 'right' },
-              ],
-            },
-            {
-              name: 'width',
-              type: 'text',
-              label: 'Width (e.g. 200px, 25%, auto)',
-              admin: {
-                placeholder: 'e.g. 200px or 25%',
-              },
-            },
-            {
-              name: 'fontWeight',
-              type: 'select',
-              label: 'Font Weight',
-              defaultValue: 'medium',
-              options: [
-                { label: 'Normal (400)', value: 'normal' },
-                { label: 'Medium (500)', value: 'medium' },
-                { label: 'Semibold (600)', value: 'semibold' },
-                { label: 'Bold (700)', value: 'bold' },
-              ],
-            },
-            {
-              name: 'wrapText',
-              type: 'checkbox',
-              label: 'Allow Text Wrap',
-              defaultValue: true,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'rows',
-      type: 'array',
-      label: 'Table Rows (TR)',
-      fields: [
-        {
-          name: 'cells',
-          type: 'array',
-          label: 'Row Cells (TD)',
-          fields: [
-            {
-              name: 'content',
-              type: 'text',
-              label: 'Cell Content',
-              localized: true,
-            },
-            {
-              type: 'row',
-              fields: [
-                {
-                  name: 'align',
-                  type: 'select',
-                  label: 'Alignment Override',
-                  admin: {
-                    description: 'Leave blank to inherit column alignment',
-                  },
-                  options: [
-                    { label: 'Inherit from Column', value: '' },
-                    { label: 'Left', value: 'left' },
-                    { label: 'Center', value: 'center' },
-                    { label: 'Right', value: 'right' },
-                  ],
-                },
-                {
-                  name: 'fontWeight',
-                  type: 'select',
-                  label: 'Font Weight Override',
-                  admin: {
-                    description: 'Leave blank for default',
-                  },
-                  options: [
-                    { label: 'Default (Normal)', value: '' },
-                    { label: 'Normal (400)', value: 'normal' },
-                    { label: 'Medium (500)', value: 'medium' },
-                    { label: 'Semibold (600)', value: 'semibold' },
-                    { label: 'Bold (700)', value: 'bold' },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'enableFooter',
-      type: 'checkbox',
-      label: 'Enable Table Footer (TFOOT)',
-      defaultValue: false,
-    },
-    {
-      name: 'footerCells',
-      type: 'array',
-      label: 'Footer Cells',
-      admin: {
-        condition: (_, siblingData) => Boolean(siblingData?.enableFooter),
-      },
-      fields: [
-        {
-          name: 'content',
-          type: 'text',
-          label: 'Footer Cell Content',
-          localized: true,
-        },
-        {
-          name: 'fontWeight',
-          type: 'select',
-          label: 'Font Weight',
-          defaultValue: 'semibold',
-          options: [
-            { label: 'Normal (400)', value: 'normal' },
-            { label: 'Medium (500)', value: 'medium' },
-            { label: 'Semibold (600)', value: 'semibold' },
-            { label: 'Bold (700)', value: 'bold' },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'striped',
-      type: 'checkbox',
-      label: 'Striped Alternating Rows',
-      defaultValue: false,
-    },
-    {
-      name: 'bordered',
-      type: 'checkbox',
-      label: 'Cell Borders',
-      defaultValue: true,
-    },
+    ...tableFields,
   ],
 }
+
+export const RichTextTableBlock: Block = {
+  slug: 'richTextTable',
+  dbName: 'rt_tbl',
+  interfaceName: 'RichTextTableBlock',
+  labels: {
+    singular: 'Table',
+    plural: 'Tables',
+  },
+  admin: {
+    group: 'Content',
+  },
+  fields: tableFields,
+}
+

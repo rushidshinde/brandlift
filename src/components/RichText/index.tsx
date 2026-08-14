@@ -12,6 +12,7 @@ import {
 import { cn } from '@/lib/utils'
 import { HTMLEmbedBlock } from '@/blocks/HTMLEmbed/Component'
 import { YouTubeBlock } from '@/blocks/YouTube/Component'
+import { TableOnly } from '@/blocks/Table/Component'
 
 type NodeTypes =
   | DefaultNodeTypes
@@ -47,6 +48,9 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
     ),
     youtube: ({ node }: { node: { fields?: any } }) => (
       <YouTubeBlock {...node.fields} />
+    ),
+    richTextTable: ({ node }: { node: { fields?: any } }) => (
+      <TableOnly {...node.fields} />
     ),
   },
 })

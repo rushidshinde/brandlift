@@ -82154,6 +82154,58 @@ export interface YouTubeBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextTableBlock".
+ */
+export interface RichTextTableBlock {
+  /**
+   * Optional caption text displayed at the bottom of the table.
+   */
+  caption?: string | null;
+  columns?:
+    | {
+        label: string;
+        align?: ('left' | 'center' | 'right') | null;
+        width?: string | null;
+        fontWeight?: ('normal' | 'medium' | 'semibold' | 'bold') | null;
+        wrapText?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  rows?:
+    | {
+        cells?:
+          | {
+              content?: string | null;
+              /**
+               * Leave blank to inherit column alignment
+               */
+              align?: ('' | 'left' | 'center' | 'right') | null;
+              /**
+               * Leave blank for default
+               */
+              fontWeight?: ('' | 'normal' | 'medium' | 'semibold' | 'bold') | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  enableFooter?: boolean | null;
+  footerCells?:
+    | {
+        content?: string | null;
+        fontWeight?: ('normal' | 'medium' | 'semibold' | 'bold') | null;
+        id?: string | null;
+      }[]
+    | null;
+  striped?: boolean | null;
+  bordered?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richTextTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {

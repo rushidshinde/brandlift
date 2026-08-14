@@ -31,11 +31,7 @@ const fontWeightClasses: Record<string, string> = {
   bold: 'font-bold',
 }
 
-export const TableBlock: React.FC<TableBlockProps> = ({
-  sectionId,
-  badgeText,
-  heading,
-  description,
+export const TableOnly: React.FC<TableBlockProps> = ({
   caption,
   columns,
   rows,
@@ -49,6 +45,124 @@ export const TableBlock: React.FC<TableBlockProps> = ({
   const footerList = Array.isArray(footerCells) ? footerCells : []
 
   if (colList.length === 0) return null
+
+  return (
+    <div className="my-6 w-full overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs dark:border-neutral-800 dark:bg-neutral-900">
+      <Table className="w-full text-sm m-0!">
+        {caption && <TableCaption>{caption}</TableCaption>}
+
+        {/* Table Header */}
+        <TableHeader className="bg-neutral-100/80 dark:bg-neutral-800/80">
+          <TableRow className="border-b border-neutral-200 dark:border-neutral-800">
+            {colList.map((col, index) => {
+              const alignClass = alignClasses[col.align || 'left'] || 'text-left'
+              const weightClass = fontWeightClasses[col.fontWeight || 'medium'] || 'font-medium'
+              const wrapClass = col.wrapText === false ? 'whitespace-nowrap' : 'whitespace-normal'
+              const widthStyle = col.width ? { width: col.width, minWidth: col.width } : undefined
+
+              return (
+                <TableHead
+                  key={col.id || index}
+                  style={widthStyle}
+                  className={cn(
+                    'py-4 px-4 font-medium text-neutral-900 dark:text-neutral-100',
+                    alignClass,
+                    weightClass,
+                    wrapClass,
+                    bordered && 'border-r last:border-r-0 border-neutral-200 dark:border-neutral-800',
+                  )}
+                >
+                  {col.label}
+                </TableHead>
+              )
+            })}
+          </TableRow>
+        </TableHeader>
+
+        {/* Table Body */}
+        <TableBody>
+          {rowList.map((row, rowIndex) => {
+            const isEven = rowIndex % 2 === 0
+            const rowCells = Array.isArray(row.cells) ? row.cells : []
+
+            return (
+              <TableRow
+                key={row.id || rowIndex}
+                className={cn(
+                  'border-b border-neutral-200 transition-colors hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-800/50',
+                  striped && !isEven && 'bg-neutral-50/60 dark:bg-neutral-800/30',
+                )}
+              >
+                {colList.map((col, colIndex) => {
+                  const cell = rowCells[colIndex]
+                  const cellAlign = cell?.align || col.align || 'left'
+                  const alignClass = alignClasses[cellAlign] || 'text-left'
+
+                  const cellWeight = cell?.fontWeight || col.fontWeight || 'normal'
+                  const weightClass = fontWeightClasses[cellWeight] || 'font-normal'
+
+                  const wrapClass = col.wrapText === false ? 'whitespace-nowrap' : 'whitespace-normal'
+                  const widthStyle = col.width ? { width: col.width, minWidth: col.width } : undefined
+
+                  return (
+                    <TableCell
+                      key={cell?.id || colIndex}
+                      style={widthStyle}
+                      className={cn(
+                        'py-3.5 px-4 text-neutral-700 dark:text-neutral-300',
+                        alignClass,
+                        weightClass,
+                        wrapClass,
+                        bordered && 'border-r last:border-r-0 border-neutral-200 dark:border-neutral-800',
+                      )}
+                    >
+                      {cell?.content ?? ''}
+                    </TableCell>
+                  )
+                })}
+              </TableRow>
+            )
+          })}
+        </TableBody>
+
+        {/* Table Footer */}
+        {enableFooter && (
+          <TableFooter className="bg-neutral-100/90 dark:bg-neutral-800/90 border-t border-neutral-200 dark:border-neutral-800">
+            <TableRow>
+              {colList.map((col, colIndex) => {
+                const footerCell = footerList[colIndex]
+                const alignClass = alignClasses[col.align || 'left'] || 'text-left'
+                const weightClass =
+                  fontWeightClasses[footerCell?.fontWeight || 'semibold'] || 'font-semibold'
+                const wrapClass = col.wrapText === false ? 'whitespace-nowrap' : 'whitespace-normal'
+                const widthStyle = col.width ? { width: col.width, minWidth: col.width } : undefined
+
+                return (
+                  <TableCell
+                    key={footerCell?.id || colIndex}
+                    style={widthStyle}
+                    className={cn(
+                      'py-3.5 px-4 text-neutral-900 dark:text-neutral-100',
+                      alignClass,
+                      weightClass,
+                      wrapClass,
+                      bordered && 'border-r last:border-r-0 border-neutral-200 dark:border-neutral-800',
+                    )}
+                  >
+                    {footerCell?.content ?? ''}
+                  </TableCell>
+                )
+              })}
+            </TableRow>
+          </TableFooter>
+        )}
+      </Table>
+    </div>
+  )
+}
+
+export const TableBlock: React.FC<TableBlockProps> = (props) => {
+  const { sectionId, badgeText, heading, description } = props
 
   return (
     <section
@@ -77,118 +191,8 @@ export const TableBlock: React.FC<TableBlockProps> = ({
           </div>
         )}
 
-        {/* Responsive Table Wrapper */}
-        <div className="relative w-full overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs dark:border-neutral-800 dark:bg-neutral-900">
-          <Table className="w-full text-sm">
-            {caption && <TableCaption>{caption}</TableCaption>}
-
-            {/* Table Header */}
-            <TableHeader className="bg-neutral-100/80 dark:bg-neutral-800/80">
-              <TableRow className="border-b border-neutral-200 dark:border-neutral-800">
-                {colList.map((col, index) => {
-                  const alignClass = alignClasses[col.align || 'left'] || 'text-left'
-                  const weightClass = fontWeightClasses[col.fontWeight || 'medium'] || 'font-medium'
-                  const wrapClass = col.wrapText === false ? 'whitespace-nowrap' : 'whitespace-normal'
-                  const widthStyle = col.width ? { width: col.width, minWidth: col.width } : undefined
-
-                  return (
-                    <TableHead
-                      key={col.id || index}
-                      style={widthStyle}
-                      className={cn(
-                        'py-4 px-4 font-medium text-neutral-900 dark:text-neutral-100',
-                        alignClass,
-                        weightClass,
-                        wrapClass,
-                        bordered && 'border-r last:border-r-0 border-neutral-200 dark:border-neutral-800',
-                      )}
-                    >
-                      {col.label}
-                    </TableHead>
-                  )
-                })}
-              </TableRow>
-            </TableHeader>
-
-            {/* Table Body */}
-            <TableBody>
-              {rowList.map((row, rowIndex) => {
-                const isEven = rowIndex % 2 === 0
-                const rowCells = Array.isArray(row.cells) ? row.cells : []
-
-                return (
-                  <TableRow
-                    key={row.id || rowIndex}
-                    className={cn(
-                      'border-b border-neutral-200 transition-colors hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-800/50',
-                      striped && !isEven && 'bg-neutral-50/60 dark:bg-neutral-800/30',
-                    )}
-                  >
-                    {colList.map((col, colIndex) => {
-                      const cell = rowCells[colIndex]
-                      const cellAlign = cell?.align || col.align || 'left'
-                      const alignClass = alignClasses[cellAlign] || 'text-left'
-
-                      const cellWeight = cell?.fontWeight || col.fontWeight || 'normal'
-                      const weightClass = fontWeightClasses[cellWeight] || 'font-normal'
-
-                      const wrapClass = col.wrapText === false ? 'whitespace-nowrap' : 'whitespace-normal'
-                      const widthStyle = col.width ? { width: col.width, minWidth: col.width } : undefined
-
-                      return (
-                        <TableCell
-                          key={cell?.id || colIndex}
-                          style={widthStyle}
-                          className={cn(
-                            'py-3.5 px-4 text-neutral-700 dark:text-neutral-300',
-                            alignClass,
-                            weightClass,
-                            wrapClass,
-                            bordered && 'border-r last:border-r-0 border-neutral-200 dark:border-neutral-800',
-                          )}
-                        >
-                          {cell?.content ?? ''}
-                        </TableCell>
-                      )
-                    })}
-                  </TableRow>
-                )
-              })}
-            </TableBody>
-
-            {/* Table Footer */}
-            {enableFooter && (
-              <TableFooter className="bg-neutral-100/90 dark:bg-neutral-800/90 border-t border-neutral-200 dark:border-neutral-800">
-                <TableRow>
-                  {colList.map((col, colIndex) => {
-                    const footerCell = footerList[colIndex]
-                    const alignClass = alignClasses[col.align || 'left'] || 'text-left'
-                    const weightClass =
-                      fontWeightClasses[footerCell?.fontWeight || 'semibold'] || 'font-semibold'
-                    const wrapClass = col.wrapText === false ? 'whitespace-nowrap' : 'whitespace-normal'
-                    const widthStyle = col.width ? { width: col.width, minWidth: col.width } : undefined
-
-                    return (
-                      <TableCell
-                        key={footerCell?.id || colIndex}
-                        style={widthStyle}
-                        className={cn(
-                          'py-3.5 px-4 text-neutral-900 dark:text-neutral-100',
-                          alignClass,
-                          weightClass,
-                          wrapClass,
-                          bordered && 'border-r last:border-r-0 border-neutral-200 dark:border-neutral-800',
-                        )}
-                      >
-                        {footerCell?.content ?? ''}
-                      </TableCell>
-                    )
-                  })}
-                </TableRow>
-              </TableFooter>
-            )}
-          </Table>
-        </div>
+        {/* Table Element */}
+        <TableOnly {...props} />
       </div>
     </section>
   )
