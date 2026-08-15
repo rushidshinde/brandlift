@@ -6,6 +6,7 @@ import { Page } from '@/payload-types'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { revalidateRedirects } from '@/Plugins/hooks/revalidateRedirects'
 import { formatLocalizedUrl } from '@/utilities/locale'
+import siteActivity from '@brandlift/payload-loggs'
 
 import { anyone } from '@/access/anyone'
 import { isEditorOrAbove } from '@/access/isEditorOrAbove'
@@ -22,6 +23,7 @@ const generateURL: GenerateURL<Page> = ({ doc, locale }) => {
 }
 
 export const plugins: Plugin[] = [
+  siteActivity(),
   seoPlugin({
     generateTitle,
     generateURL,

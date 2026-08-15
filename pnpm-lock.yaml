@@ -11,6 +11,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.6.0
         version: 1.6.0(@date-fns/tz@1.2.0)(@types/react@19.2.14)(date-fns@4.4.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@brandlift/payload-loggs':
+        specifier: 1.1.0
+        version: 1.1.0(payload@3.86.0(graphql@16.14.2)(typescript@5.7.3))
       '@fortawesome/fontawesome-svg-core':
         specifier: ^7.3.1
         version: 7.3.1
@@ -401,6 +404,12 @@ packages:
 
   '@borewit/text-codec@0.2.2':
     resolution: {integrity: sha512-DDaRehssg1aNrH4+2hnj1B7vnUGEjU6OIlyRdkMd0aUdIUvKXrJfXsy8LVtXAy7DRvYVluWbMspsRhz2lcW0mQ==}
+
+  '@brandlift/payload-loggs@1.1.0':
+    resolution: {integrity: sha512-/z+SebFQIQA/Fg/mncKa/twWaYy7awgSVCl9S7h8bkNJZJV1JpRRsYruc8LmVjtoZUdAfJMTpZVMWD6qe9Qsjw==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      payload: ^3.76.1
 
   '@csstools/color-helpers@6.1.0':
     resolution: {integrity: sha512-064IFJdjTfUqnjpCVpMOdbr8FLQBhinbZj6yRv2An2E41O/pLEXqfFRWqGq/SxlE5PEUYTlvWsG2r8MswAVvkg==}
@@ -6739,6 +6748,10 @@ snapshots:
       '@types/react': 19.2.14
 
   '@borewit/text-codec@0.2.2': {}
+
+  '@brandlift/payload-loggs@1.1.0(payload@3.86.0(graphql@16.14.2)(typescript@5.7.3))':
+    dependencies:
+      payload: 3.86.0(graphql@16.14.2)(typescript@5.7.3)
 
   '@csstools/color-helpers@6.1.0': {}
 
