@@ -30,6 +30,7 @@ import { LowImpactHero } from '@/heros/LowImpact/config'
 import { SliderHero } from '@/heros/SliderHero/config'
 import { BrandLiftHero } from '@/heros/BrandLiftHero/config'
 import { AboutHero } from '@/heros/AboutHero/config'
+import { ServicesHero } from '@/heros/ServicesHero/config'
 import { TrustedBy } from '@/blocks/TrustedBy/config'
 import { About } from '@/blocks/About/config'
 import { Services } from '@/blocks/Services/config'
@@ -104,7 +105,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [AboutHero, BrandLiftHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, WhyChooseUs, Process, Process2, Stats, Testimonials, FAQ, FinalCTA, FinalCTA2, Timeline, MissionVision, CoreValues, Leadership, HTMLEmbedBlock, TableBlock],
+              blocks: [AboutHero, BrandLiftHero, ServicesHero, HighImpactHero, MediumImpactHero, LowImpactHero, SliderHero, Content, TrustedBy, About, Services, WhyBrandLift, WhyChooseUs, Process, Process2, Stats, Testimonials, FAQ, FinalCTA, FinalCTA2, Timeline, MissionVision, CoreValues, Leadership, HTMLEmbedBlock, TableBlock],
               localized: true,
               required: true,
               admin: {
