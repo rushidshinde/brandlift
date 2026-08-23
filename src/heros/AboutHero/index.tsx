@@ -85,7 +85,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({
                         <CMSLink
                           key={index}
                           {...link}
-                          className="rounded-full px-8 inline-flex items-center text-base font-medium h-14"
+                          className="rounded-full inline-flex items-center text-base font-medium"
                         />
                       )
                     })}

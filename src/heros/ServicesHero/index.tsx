@@ -94,7 +94,7 @@ export const ServicesHero: React.FC<ServicesHeroProps> = ({
                 <div className="flex items-start md:justify-end">
                   <CMSLink
                     {...ctaLink}
-                    className="rounded-full px-8 inline-flex items-center text-base font-medium h-14"
+                    className="rounded-full inline-flex items-center text-base font-medium"
                   />
                 </div>
               )}

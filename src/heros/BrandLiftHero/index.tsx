@@ -91,7 +91,7 @@ export const BrandLiftHero: React.FC<BrandLiftHeroProps> = ({
               {ctaLink && (ctaLink.url || ctaLink.reference || ctaLink.label) && (
                 <CMSLink
                   {...ctaLink}
-                  className="h-14 rounded-full px-8 inline-flex items-center text-base font-medium"
+                  className="rounded-full inline-flex items-center text-base font-medium"
                 />
               )}
             </div>

@@ -153,7 +153,7 @@ export const FinalCTA2Block: React.FC<FinalCTA2BlockProps> = ({
                   <CMSLink
                     key={index}
                     {...linkItem}
-                    className="h-14 rounded-full px-8 text-base font-medium inline-flex items-center"
+                    className="rounded-full text-base font-medium inline-flex items-center"
                   />
                 )
               })}
