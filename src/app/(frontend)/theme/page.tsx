@@ -171,7 +171,7 @@ export default function HomePage() {
           <div className="flex h-20 items-center justify-between">
             <Link
               href="/"
-              className="text-2xl font-bold tracking-[-0.05em]"
+              className="text-2xl font-bold tracking-tighter"
             >
               BrandLift<span className="text-neutral-400">.</span>
             </Link>
@@ -275,11 +275,11 @@ export default function HomePage() {
 
           {/* Decorative visual */}
           <div className="pb-8">
-            <div className="relative h-[320px] overflow-hidden rounded-[2rem] bg-neutral-950 lg:h-[520px]">
+            <div className="relative h-80 overflow-hidden rounded-[2rem] bg-neutral-950 lg:h-130">
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="h-[420px] w-[420px] rounded-full border border-white/20 lg:h-[650px] lg:w-[650px]" />
-                <div className="absolute h-[280px] w-[280px] rounded-full border border-white/20 lg:h-[450px] lg:w-[450px]" />
-                <div className="absolute h-[140px] w-[140px] rounded-full bg-white lg:h-[220px] lg:w-[220px]" />
+                <div className="h-105 w-105 rounded-full border border-white/20 lg:h-162.5 lg:w-162.5" />
+                <div className="absolute h-70 w-70 rounded-full border border-white/20 lg:h-112.5 lg:w-112.5" />
+                <div className="absolute h-35 w-35 rounded-full bg-white lg:h-55 lg:w-55" />
               </div>
 
               <div className="absolute bottom-6 left-6 text-sm text-white/60">
@@ -361,7 +361,7 @@ export default function HomePage() {
                   What we do
                 </p>
 
-                <h2 className="max-w-3xl text-5xl font-semibold tracking-[-0.05em] md:text-7xl">
+                <h2 className="max-w-3xl text-5xl font-semibold tracking-tighter md:text-7xl">
                   Everything your brand needs to move forward.
                 </h2>
               </div>
@@ -418,7 +418,7 @@ export default function HomePage() {
                 Why BrandLift
               </p>
 
-              <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.05em] md:text-7xl">
+              <h2 className="text-5xl font-semibold leading-[0.95] tracking-tighter md:text-7xl">
                 Strategy without creativity is invisible.
                 <br />
                 <span className="text-neutral-400">
@@ -533,7 +533,7 @@ export default function HomePage() {
                   Selected work
                 </p>
 
-                <h2 className="text-5xl font-semibold tracking-[-0.05em] md:text-7xl">
+                <h2 className="text-5xl font-semibold tracking-tighter md:text-7xl">
                   Work that works.
                 </h2>
               </div>
@@ -552,7 +552,7 @@ export default function HomePage() {
                 <Link
                   href="/work"
                   key={study.title}
-                  className={`group flex min-h-[550px] flex-col justify-between rounded-3xl p-8 transition-transform hover:-translate-y-2 lg:p-10 ${study.className}`}
+                  className={`group flex min-h-137.5 flex-col justify-between rounded-3xl p-8 transition-transform hover:-translate-y-2 lg:p-10 ${study.className}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sm opacity-60">
@@ -567,7 +567,7 @@ export default function HomePage() {
                     </h3>
 
                     <div className="mt-10 border-t border-current/20 pt-6">
-                      <div className="text-5xl font-semibold tracking-[-0.05em]">
+                      <div className="text-5xl font-semibold tracking-tighter">
                         {study.result}
                       </div>
                       <div className="mt-2 text-sm opacity-60">
@@ -591,7 +591,7 @@ export default function HomePage() {
                 Client stories
               </p>
 
-              <h2 className="max-w-3xl text-5xl font-semibold tracking-[-0.05em] md:text-7xl">
+              <h2 className="max-w-3xl text-5xl font-semibold tracking-tighter md:text-7xl">
                 Don&apos;t just take our word for it.
               </h2>
             </div>
@@ -634,7 +634,7 @@ export default function HomePage() {
                 FAQ
               </p>
 
-              <h2 className="text-5xl font-semibold tracking-[-0.05em] md:text-6xl">
+              <h2 className="text-5xl font-semibold tracking-tighter md:text-6xl">
                 Questions?
                 <br />
                 We have answers.
@@ -704,7 +704,7 @@ export default function HomePage() {
               <div className="lg:col-span-2">
                 <Link
                   href="/"
-                  className="text-3xl font-bold tracking-[-0.05em]"
+                  className="text-3xl font-bold tracking-tighter"
                 >
                   BrandLift<span className="text-white/30">.</span>
                 </Link>
